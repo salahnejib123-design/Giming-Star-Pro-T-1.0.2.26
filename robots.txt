@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://master-ludo-w-seven.vercel.app/sitemap.xml
+Sitemap: https://master-ludo-w-seven.vercel.app/sitemap-master-ludo-ws.xml
