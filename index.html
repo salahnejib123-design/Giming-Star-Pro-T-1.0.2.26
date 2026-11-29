@@ -41,7 +41,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;600;700&display=swap"></noscript>
 <style>#verFloat{position:fixed;left:6px;bottom:4px;z-index:9999;font:600 10px/1 system-ui,sans-serif;color:#fff;opacity:.55;pointer-events:none;text-shadow:0 1px 2px #000}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+/* 1.0.3.41: event guide (a character explains the main buttons once) */
+.guide{position:fixed;inset:0;z-index:120;background:rgba(4,6,26,.35);display:flex;align-items:flex-end;padding:16px;cursor:pointer;animation:gIn .25s ease both}
+.guide.out{opacity:0;transition:opacity .25s}
+.guide.g-r{justify-content:flex-end}
+.guide.g-l{justify-content:flex-start}
+.g-wrap{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+.g-img{width:128px;height:auto;flex:0 0 auto;transform-origin:50% 100%;animation:gBob 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.g-card{background:#fbfbff;color:#1b2140;border-radius:16px;padding:12px 14px;width:min(270px,58vw);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:.86rem;line-height:1.55;animation:gPop .35s ease both}
+.g-title{margin:0 0 6px;font-weight:700}
+.g-list{margin:0;padding-inline-start:18px}
+.g-hint{margin:8px 0 0;font-size:.74rem;opacity:.7}
+@keyframes gIn{from{opacity:0}}
+@keyframes gPop{from{opacity:0;transform:scale(.92)}}
+@keyframes gBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@media (prefers-reduced-motion: reduce){.guide,.g-img,.g-card{animation:none}}
+</style>
 <style>
 /* Layout: bright blue stage with slow sunburst rays, glossy candy buttons, deep-blue panels.
    Game screen is a fixed full-viewport layer: board (with player cards + dice outside the board) + side panel. */
@@ -1979,7 +1995,7 @@ if (false) module.exports = { TRACK, HOME, START, SYM, FIN, absIdx, isSafe, newG
 
 const APP_NAME = 'Master Ludo';       // fixed English name: never translated
 const ONESIGNAL_APP_ID = 'a65eeca1-05fa-40ae-a172-ddbd75fc14f0';   // OneSignal app id (public)
-const APP_VERSION = '1.0.3.40';
+const APP_VERSION = '1.0.3.41';
 /* ===== App infrastructure: storage, audio, helpers ===== */
 const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\">\n<defs>\n<radialGradient id=\"lbg\" cx=\"50%\" cy=\"32%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#6ccaff\"/><stop offset=\"0.5\" stop-color=\"#1f7be6\"/><stop offset=\"1\" stop-color=\"#0a2c80\"/></radialGradient>\n<linearGradient id=\"lstar\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff6b0\"/><stop offset=\"0.5\" stop-color=\"#ffcf2e\"/><stop offset=\"1\" stop-color=\"#f29a00\"/></linearGradient>\n<linearGradient id=\"lpawn\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff8a95\"/><stop offset=\"0.55\" stop-color=\"#ef3347\"/><stop offset=\"1\" stop-color=\"#a5132b\"/></linearGradient>\n<linearGradient id=\"lgloss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient>\n<filter id=\"lsh\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\"><feDropShadow dx=\"0\" dy=\"10\" stdDeviation=\"9\" flood-color=\"#04174f\" flood-opacity=\"0.55\"/></filter>\n</defs>\n<rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#lbg)\"/>\n<g opacity=\"0.16\" fill=\"#fff\"><path d=\"M256 256 L120 -20 L200 -20Z\"/><path d=\"M256 256 L330 -20 L410 -20Z\"/><path d=\"M256 256 L532 120 L532 200Z\"/><path d=\"M256 256 L-20 330 L-20 410Z\"/><path d=\"M256 256 L390 532 L310 532Z\"/><path d=\"M256 256 L60 532 L140 532Z\"/></g>\n<rect x=\"9\" y=\"9\" width=\"494\" height=\"494\" rx=\"104\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\"0.7\" stroke-width=\"7\"/>\n<path d=\"M24 150 Q24 24 150 24 H362 Q488 24 488 150 Q256 120 24 150Z\" fill=\"url(#lgloss)\" opacity=\"0.5\"/>\n<g filter=\"url(#lsh)\">\n<polygon points=\"256,46 305,168 436,176 335,260 368,388 256,318 144,388 177,260 76,176 207,168\" fill=\"url(#lstar)\" stroke=\"#b36b00\" stroke-width=\"9\" stroke-linejoin=\"round\"/>\n</g>\n<polygon points=\"256,86 291,176 387,182 313,243 337,336 256,285\" fill=\"#fff\" opacity=\"0.22\"/>\n<g filter=\"url(#lsh)\" stroke=\"#6a0e20\" stroke-width=\"8\" stroke-linejoin=\"round\" fill=\"url(#lpawn)\">\n<circle cx=\"256\" cy=\"232\" r=\"38\"/>\n<rect x=\"218\" y=\"268\" width=\"76\" height=\"17\" rx=\"8.5\"/>\n<path d=\"M226 285 Q242 330 232 380 L280 380 Q270 330 286 285 Z\"/>\n<ellipse cx=\"256\" cy=\"392\" rx=\"66\" ry=\"19\"/>\n</g>\n<ellipse cx=\"243\" cy=\"219\" rx=\"12\" ry=\"9\" fill=\"#fff\" opacity=\"0.7\"/>\n<g filter=\"url(#lsh)\"><rect x=\"332\" y=\"330\" width=\"126\" height=\"126\" rx=\"30\" fill=\"#fff\" stroke=\"#1d4fb0\" stroke-width=\"8\"/></g>\n<g fill=\"#1b2f7a\"><circle cx=\"364\" cy=\"362\" r=\"12\"/><circle cx=\"426\" cy=\"362\" r=\"12\"/><circle cx=\"395\" cy=\"393\" r=\"12\"/><circle cx=\"364\" cy=\"424\" r=\"12\"/><circle cx=\"426\" cy=\"424\" r=\"12\"/></g>\n</svg>";
 const PCOL = ['#ef3347', '#1fb85a', '#ffc21a', '#2b7de9'];
@@ -7308,6 +7324,7 @@ const displayName = () => { const s = session(); return s ? (s.guest ? T('ضيف
 const DUCK_BY_SCREEN = { 's-game': 0.16, 's-chess': 0.16 };   // 1.0.3.33: the song is at its natural volume everywhere, muted only in Ludo and chess
 function show(id) {
   Sound.screen = id;
+  if (id === 's-menu') setTimeout(maybeGuide, 500);   // 1.0.3.41: the guide appears on the main menu (after sign-in too)
   ['s-login', 's-menu', 's-game', 's-chess', 's-arcade', 's-play'].forEach((s) => { $(s).hidden = s !== id; });
   Sound.duck = DUCK_BY_SCREEN[id] != null ? DUCK_BY_SCREEN[id] : 1; Sound.applyVolumes(); Sound.syncSong();
   window.scrollTo(0, 0);
@@ -8797,7 +8814,7 @@ function enterApp(ev) {
   if (tap) { Sound.sfx('click'); notifAsk(); }
   if (tap && settings.fsAuto === true) enterFS();       // must start inside the user gesture
   FS.entered = true; $('splash').classList.add('out'); setTimeout(() => { $('splash').hidden = true; }, 260); updateGate();
-  setTimeout(ensureUpdate, 450); setTimeout(tryFollowGrant, 700);
+  setTimeout(ensureUpdate, 450); setTimeout(tryFollowGrant, 700); setTimeout(maybeGuide, 900);
   setTimeout(() => { try { if (getWallet().lastDaily !== dayStr(new Date())) sysNotify(T('المكافأة اليومية'), T('خذ مكافأتك اليوم'), 'daily'); } catch (e) { /* ignore */ } }, 2500);
   if (session()) afterLogin(); else show('s-login');
 }
@@ -8823,6 +8840,33 @@ enterApp.t = setTimeout(() => enterApp(), 7400);   // safety net, a little after
 document.addEventListener('pointerdown', () => { if (settings.fsAuto === true && FS.entered && !FS.blocked && !document.fullscreenElement && fsSupported()) enterFS(); }, true);
 
 /* ---------- language switching (live) ---------- */
+/* 1.0.3.41: the guide character appears once on the main menu and explains the buttons */
+const GUIDE_KEY = 'ml_guide_seen_v1';
+function guideSeen() { try { return localStorage.getItem(GUIDE_KEY) === '1'; } catch (e) { return true; } }
+function markGuide() { try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) { /* private window: it may show again, which is fine */ } }
+function maybeGuide() {
+  if (guideSeen() || Sound.screen !== 's-menu' || document.querySelector('.guide')) return;
+  const right = LANG === 'ar';
+  const g = document.createElement('div');
+  g.className = 'guide ' + (right ? 'g-r' : 'g-l');
+  const img = document.createElement('img');
+  img.className = 'g-img'; img.src = 'assets/creatures/fuzzy.png'; img.alt = ''; img.draggable = false;
+  const card = document.createElement('div');
+  card.className = 'g-card'; card.setAttribute('role', 'dialog');
+  const title = document.createElement('p'); title.className = 'g-title'; title.textContent = T('مرحباً! هذه فائدة كل زر:');
+  const ul = document.createElement('ul'); ul.className = 'g-list';
+  ['لعب مع روبوت: تلعب ضد الذكاء الاصطناعي', 'أونلاين: تلعب مع أصدقائك', 'الشطرنج: لعبة الملوك', 'صالة الألعاب: ألعاب ممتعة قصيرة'].forEach((t) => {
+    const li = document.createElement('li'); li.textContent = T(t); ul.appendChild(li);
+  });
+  const hint = document.createElement('p'); hint.className = 'g-hint'; hint.textContent = T('اضغط في أي مكان للإغلاق');
+  card.append(title, ul, hint);
+  const wrap = document.createElement('div'); wrap.className = 'g-wrap';
+  if (right) wrap.append(card, img); else wrap.append(img, card);
+  g.appendChild(wrap);
+  const close = () => { markGuide(); g.classList.add('out'); setTimeout(() => g.remove(), 260); };
+  g.addEventListener('click', close);
+  document.body.appendChild(g);
+}
 function relang() {
   applyLangDir(); if (LANG === 'ar') i18nCapture($('app')); i18nApplyStatic(); renderVer();
   ['agBack', 'agHubBack'].forEach((i) => { $(i).textContent = LANGS[LANG].dir === 'rtl' ? '›' : '‹'; });
@@ -9307,6 +9351,8 @@ Object.assign(I18N.en,{"Master Ludo هي الشركة الرئيسية المط�
 Object.assign(I18N.fr,{"Master Ludo هي الشركة الرئيسية المطورة للعبة، ويديرها Salah.Nejb.650. صنع اللعبة من الفكرة إلى التنفيذ، وأضاف إليها ميزات كثيرة: قواعد النرد والشطرنج كاملة، وصالة ألعاب بعدة ألعاب مصغّرة، ونظام إنجازات ومهام يومية، وسجلاً للمباريات، ومظهراً زجاجياً داكناً، وتثبيتاً على الهاتف ولعباً بدون إنترنت. ويواصل تطويرها باستمرار لتبقى تجربة ممتعة لكل اللاعبين.": "Master Ludo est la société principale qui développe le jeu, dirigée par Salah.Nejb.650. Il a créé le jeu de l’idée à la réalisation et y a ajouté de nombreuses fonctions : règles complètes du Ludo et des échecs, une salle de jeux avec plusieurs mini-jeux, succès et tâches quotidiennes, historique des parties, un design en verre sombre, installation sur téléphone et jeu hors connexion. Le développement se poursuit pour que le jeu reste agréable pour tous les joueurs.", "Master Ludo WS تنشر التحديثات الرسمية للعبة، ويديرها Taqi.nejib.660. تتولى نشر الإصدارات الجديدة وتجهيزها للاعبين، ومتابعة الأخطاء وتصحيحها، وضمان وصول كل تحديث في وقته وبسلاسة، حتى يبقى التطبيق دائماً بأحدث نسخة.": "Master Ludo WS publie les mises à jour officielles du jeu, dirigée par Taqi Najib (Taqi.nejib.660). Elle prépare et livre les nouvelles versions aux joueurs, suit les bugs et les corrige, et veille à ce que chaque mise à jour arrive à temps et sans heurts, pour que l’application reste toujours à sa dernière version."});
 Object.assign(I18N.en,{"الإصدار 1.0.3.37: الشركة الرئيسية Master Ludo يديرها Salah.Nejb.650، وفريق Master Ludo WS الذي ينشر التحديثات يديره Taqi.nejib.660، وخفض صوت موسيقى الألعاب قليلاً": "Version 1.0.3.37: the main company Master Ludo is managed by Salah.Nejb.650, the Master Ludo WS team that publishes updates is managed by Taqi Najib, and the game music is slightly quieter"});
 Object.assign(I18N.fr,{"الإصدار 1.0.3.37: الشركة الرئيسية Master Ludo يديرها Salah.Nejb.650، وفريق Master Ludo WS الذي ينشر التحديثات يديره Taqi.nejib.660، وخفض صوت موسيقى الألعاب قليلاً": "Version 1.0.3.37 : la société principale Master Ludo est dirigée par Salah.Nejb.650, l’équipe Master Ludo WS qui publie les mises à jour est dirigée par Taqi Najib, et la musique des jeux est un peu plus basse"});
+Object.assign(I18N.en,{"مرحباً! هذه فائدة كل زر:": "Hi! Here is what each button does:", "لعب مع روبوت: تلعب ضد الذكاء الاصطناعي": "Play vs Bot: play against the AI", "أونلاين: تلعب مع أصدقائك": "Online: play with your friends", "الشطرنج: لعبة الملوك": "Chess: the game of kings", "صالة الألعاب: ألعاب ممتعة قصيرة": "Arcade: short fun games", "اضغط في أي مكان للإغلاق": "Tap anywhere to close"});
+Object.assign(I18N.fr,{"مرحباً! هذه فائدة كل زر:": "Bonjour ! Voici à quoi sert chaque bouton :", "لعب مع روبوت: تلعب ضد الذكاء الاصطناعي": "Jouer contre un robot : affrontez l’IA", "أونلاين: تلعب مع أصدقائك": "En ligne : jouez avec vos amis", "الشطرنج: لعبة الملوك": "Échecs : le jeu des rois", "صالة الألعاب: ألعاب ممتعة قصيرة": "Salle de jeux : petits jeux amusants", "اضغط في أي مكان للإغلاق": "Touchez n’importe où pour fermer"});
 if (LANG !== 'ar') relang();
 </script>
 <div id="verFloat" dir="ltr">v1.0.2.59</div>
