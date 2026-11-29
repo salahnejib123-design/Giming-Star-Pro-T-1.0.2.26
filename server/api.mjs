@@ -302,6 +302,12 @@ export default async (req) => {
       return json(200, { ok: true });
     }
 
+    // 1.0.3.50: the signed-in player deletes the account permanently (the database removes everything linked to it)
+    if (path === "delete-account" && req.method === "POST") {
+      await pool.query("SELECT delete_account($1)", [uid]);
+      return json(200, { ok: true });
+    }
+
     if (path === "move" && req.method === "POST") {
       return json(200, await handleMove(uid, await req.json()));
     }
