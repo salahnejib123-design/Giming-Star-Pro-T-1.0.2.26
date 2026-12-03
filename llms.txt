@@ -173,6 +173,18 @@ Official address: https://master-ludo-w-seven.vercel.app/
 2. Press "Install the game on the home screen" in the settings, or use your browser's "Add to Home screen" option.
 3. Open the game from its icon. It opens in full screen, and works without internet after the first visit.
 
+### Pause a match and leave it
+1. During a match, press the menu button at the top to open the pause menu.
+2. Choose to continue the match, or to leave it. When you leave an online match, the game asks you to confirm first.
+
+### Read the rules
+1. From the main menu, press the "Rules and symbols" tile.
+2. Read the rules of the game you want. Close the screen to go back.
+
+### Check your daily tasks and achievements
+1. Press the daily tasks tile on the main menu. The tasks renew every day.
+2. Press the achievements tile on the main menu to see the goals you have reached and the ones still to reach.
+
 ### Turn on phone notifications
 1. Open the notifications screen from the main menu.
 2. Press "Enable phone notifications" and allow notifications in your browser.
@@ -180,6 +192,17 @@ Official address: https://master-ludo-w-seven.vercel.app/
 ### Play without internet
 1. Open the game once while connected.
 2. Later, open it without internet. Guest play, the arcade and the computer games work as usual.
+
+## Official channels
+- TikTok: https://www.tiktok.com/@master_ludo_w_seven
+- YouTube: https://www.youtube.com/@Master-Ludo-0
+- Website: https://master-ludo-w-seven.vercel.app/
+- These channels are also listed in the Info screen in the settings.
+
+## Free and without advertisements
+- Master Ludo ws is free to play.
+- The game does not show advertisements.
+- The game combines Ludo, chess and an arcade hall with 11 games in one place.
 
 ## Technology
 
