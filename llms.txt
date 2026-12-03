@@ -193,6 +193,11 @@ Official address: https://master-ludo-w-seven.vercel.app/
 1. Open the game once while connected.
 2. Later, open it without internet. Guest play, the arcade and the computer games work as usual.
 
+## How to try the game
+- Open https://master-ludo-w-seven.vercel.app/ in a web browser on a phone or a computer.
+- Choose "Guest mode" to play right away, with no account needed.
+- Ludo against the computer and the arcade games are available straight away.
+
 ## Official channels
 - TikTok: https://www.tiktok.com/@master_ludo_w_seven
 - YouTube: https://www.youtube.com/@Master-Ludo-0
