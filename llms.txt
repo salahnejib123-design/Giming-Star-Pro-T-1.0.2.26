@@ -80,6 +80,10 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Guest play, the arcade and the computer games work without an internet connection.
 - Online features work again as soon as the connection is back.
 
+### Graphics and colours
+- The game has a colourful interface, with its own graphics for the board, the pieces and the creature pictures.
+- The graphics are the same in the app, in the offline copy and on the public page.
+
 ### Languages, screens and installation
 - Arabic (right to left), English and French. All screens are translated.
 - Designed for phones in portrait mode. The installed app opens in full screen.
