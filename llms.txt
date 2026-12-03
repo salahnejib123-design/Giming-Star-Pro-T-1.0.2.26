@@ -137,6 +137,11 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Online server: Node.js (JavaScript).
 - Database: PostgreSQL, which stores accounts, friends, challenges, matches and rankings.
 
+## Search and sitemap
+
+- The game publishes a sitemap for search engines: https://master-ludo-w-seven.vercel.app/sitemap-master-ludo-ws.xml, referenced from https://master-ludo-w-seven.vercel.app/robots.txt.
+- The sitemap has been submitted to Google Search Console.
+
 ## Company
 
 - Master Ludo ws is a company-owned project. The publisher is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
