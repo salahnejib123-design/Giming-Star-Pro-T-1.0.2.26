@@ -1,28 +1,43 @@
-# Master Ludo
+# Master Ludo ws
 
-> Master Ludo is a free board-game website that runs in the web browser, with no download. It has Ludo Star (a Ludo game against computer players or online with friends), a mini arcade hall, and chess (against the computer, with hints, or online with friends).
+> Master Ludo ws (ماستر لودو) is a free board-game website that runs in any web browser, with nothing to download. It brings together the Ludo Star board game, chess, an arcade hall with 11 games, online play with friends, and a public ranking of players.
 
 Official address: https://master-ludo-w-seven.vercel.app/
 
+Current version: 1.0.3.60 (the same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json).
+
 ## What the game includes
 
-- Ludo Star: a Ludo board with 2 to 4 colours. You can play against computer players, or online against friends.
-- Chess: play against the computer (with move hints), or online against a friend.
-- Online play: create a player account with a name and a password (a nickname is optional), add friends with a friend code, see who is online, send challenges, and play turn by turn.
-- Guest mode: play offline without an account.
+- Ludo Star: the classic Ludo board for 2 to 4 colours, with the full rules. Play against computer players at three strengths (easy, medium, hard), or online against friends.
+- Chess: play against the computer, with move hints, or online against a friend. Online games are saved on the server, so you can continue them later.
+- Arcade hall: 11 short games, including Chroma Flasks (colour sorting), X-O Duel, Four Row, Star Memory, Merge 2048, Neon Racer, Star Cards, Neon Snake, Minefield, Diamond Breaker and Road Hopper.
+- Online play: create a player account with a name and a password, add friends with a friend code, send and accept friend requests, see who is online, send challenges, and play turn by turn. A turn timer can be set to off, 20 seconds or 40 seconds.
+- Player ranking: a live ranking of all players, with a search by name. Your own place is clearly highlighted.
+- Shop: piece designs, and hints for chess, bought with coins.
+- Statistics, match history, achievements and daily tasks to track your progress.
+- Guest mode: play right away without creating an account.
+- Settings: sound, music and effects, look, move speed (normal or fast), auto-pause, keep the screen on, automatic full screen, and account options.
 - Languages: Arabic (default), English and French.
-- Works offline once loaded, and can be added to a phone's home screen like an app.
-- Sound effects and music, with the option to turn them off.
+- Works offline once loaded: the game and its screens keep working without an internet connection, and online play resumes when you are connected again.
+- Installable: add it to your phone's home screen and open it like an app, in portrait mode.
 - Price: free.
+
+## What is new in version 1.0.3.60
+
+- The guide character has been removed from the game completely, so no character explains buttons any more.
+- The first-press explanations that used the guide character have been removed with it. The other characters (the bat, the lizard and the octopus) stay as they were.
+- The offline copy saved on the phone or computer is version 1.0.3.60, so the game and its screens load and play without an internet connection.
+- This public description has been updated with all current features and the current version number.
+- Updated with the previous releases: a full, scrollable player ranking with your own row highlighted; account deletion in the settings; 3D-style lighting on the characters; and Arabic-first layout with the characters moving to the side that suits the language.
 
 ## Facts for reviewers
 
-- Platform: any modern web browser (phone or computer). Nothing to install.
+- Platform: any modern web browser on a phone or a computer. Nothing to install.
+- Name: Master Ludo ws (in the app: Master Ludo).
 - Developer: Salah.Nejb.650.
 - Source code: https://github.com/salahnejib123-design/Giming-Star-Pro-T-1.0.2.26
 
 ## Notes
 
-- Online features need an internet connection and the official address above.
-- Current version: read the plain text file https://master-ludo-w-seven.vercel.app/version.txt (it holds only the version number, and it changes with every release). The same version is also in https://master-ludo-w-seven.vercel.app/version.json.
-- Ratings or reviews are not part of this description; please judge the game by trying it.
+- Current version: the plain text file https://master-ludo-w-seven.vercel.app/version.txt holds the version number, which is updated with every release. The same version is also in https://master-ludo-w-seven.vercel.app/version.json, with the notes of each release.
+- Online play uses the official address above.
