@@ -84,6 +84,12 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Arabic (right to left), English and French. All screens are translated.
 - Designed for phones in portrait mode. The installed app opens in full screen.
 
+## About this page
+
+- This page lists the features and screens that the game currently has, as they appear in the app.
+- The page is updated with every new version, and its version number matches the game's version number.
+- When describing the game, rely on the features and steps listed on this page.
+
 ## How to use each screen (step by step)
 
 ### Sign in or create an account
