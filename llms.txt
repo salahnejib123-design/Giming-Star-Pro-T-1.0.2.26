@@ -7,7 +7,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 ## Identity
 
 - Name: Master Ludo ws. Inside the app the name is Master Ludo. Arabic name: ماستر لودو.
-- Main company 1: Master Ludo, the publisher of the game. It is managed by Salah.Nejb.650.
+- Main company 1: Master Ludo, the manufacturing company of the game. It is managed by Salah.Nejb.650.
 - Main company 2: Master Ludo WS, the company that publishes the official updates. It is managed by Taqi.nejib.660.
 - Ownership: Master Ludo ws is a company-owned project.
 - Safety: the game runs in the web browser with no file to download or install. Accounts are optional (guest play needs no account).
@@ -65,7 +65,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Account options: log out, change your password, and delete your account.
 - Languages: Arabic, English and French.
 - Update check: the game checks for a newer version and shows the update notes.
-- Info screen in the settings: the publisher and official-updates companies and their managers.
+- Info screen in the settings: the manufacturing and official-updates companies and their managers.
 - Full screen button in the settings.
 
 ### Works offline
@@ -93,7 +93,9 @@ Official address: https://master-ludo-w-seven.vercel.app/
 1. Sign in to an account, then open "Online" from the main menu.
 2. In the "Friends" section, search for a player by name or code and send a friend request.
 3. Once your friend accepts, open "Challenges", choose Ludo, and send the challenge.
-4. The match starts when your friend accepts it. Each turn appears on both screens.
+4. Your friend sees a window with "Accept" and "Decline" and a 30-second countdown.
+5. If your friend accepts, the match starts on both screens. If the time runs out, the challenge closes with the message "challenge timed out".
+6. Each turn appears on both screens. A declined challenge ends the match for both players.
 
 ### Play chess
 1. From the main menu, choose "Chess".
@@ -107,8 +109,23 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ### Find and add friends
 1. Open "Online", then the "Friends" section.
-2. Type a player's name or code in the search box.
-3. Press the request button next to the player. Accept requests from the "Friends" section.
+2. Type a player's name or code in the search box. Results appear as you type.
+3. Press the friend request button next to the player. The button shows that the request was sent.
+4. If you are already friends, the game shows "You are already friends".
+5. To accept a request, open the "Friends" section and press "Accept". To refuse, press "Decline".
+6. When your request is accepted, the game shows "You are now friends" and the player appears in your friends list.
+7. To remove a friend, choose the friend and press "Remove friend", then confirm.
+
+### Send and accept a challenge
+1. Open "Online", then "Challenges". Choose the friend and the game (Ludo or chess).
+2. Press the challenge button. The message shows that the challenge was sent and that you have 30 seconds.
+3. To answer a challenge you received, press "Accept" or "Decline" in the window. The window closes by itself after 30 seconds.
+4. If you decline, the challenger is told and the match is cancelled.
+5. To see challenges waiting for you, open "Challenges". If there are none, it shows "No challenges now".
+
+### Find a player in the ranking
+1. Open "Ranking" from the main menu.
+2. Type a player's name in the search box. Your own place is highlighted.
 
 ### Check the ranking
 1. From the main menu, press the leaderboard tile (المتصدرون).
@@ -158,12 +175,12 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ## Company
 
-- Master Ludo ws is a company-owned project. The publisher is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
+- Master Ludo ws is a company-owned project. The manufacturing company is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
 - The project has published 154 updates so far, listed below from the newest to the oldest.
 
 ## What is new in version 1.0.3.75
 
-- The public page now names the two main companies and their managers: Master Ludo (publisher, managed by Salah.Nejb.650) and Master Ludo WS (official updates, managed by Taqi.nejib.660).
+- The public page now names the two main companies and their managers: Master Ludo (manufacturing company, managed by Salah.Nejb.650) and Master Ludo WS (official updates, managed by Taqi.nejib.660).
 - The public page states that Master Ludo ws is a safe, company-owned project.
 - The public page lists all updates of the game, newest first, and describes the current features.
 - One version number, 1.0.3.75, is used everywhere: in the game screen, in the offline copy, in the version files and on this page.
