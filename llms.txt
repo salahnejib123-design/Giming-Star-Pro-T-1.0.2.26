@@ -199,8 +199,8 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Ludo against the computer and the arcade games are available straight away.
 
 ## Official channels
-- TikTok (channel @master_ludo_w_seven): https://www.tiktok.com/@master_ludo_w_seven
-- YouTube (channel @Master-Ludo-0): https://www.youtube.com/@Master-Ludo-0
+- TikTok (channel @master_ludo_w_seven): [TikTok: @master_ludo_w_seven](https://www.tiktok.com/@master_ludo_w_seven)
+- YouTube (channel @Master-Ludo-0): [YouTube: @Master-Ludo-0](https://www.youtube.com/@Master-Ludo-0)
 - Website: https://master-ludo-w-seven.vercel.app/
 - These channels are also listed in the Info screen in the settings.
 
