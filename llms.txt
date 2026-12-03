@@ -7,7 +7,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 ## Identity
 
 - Name: Master Ludo ws. Inside the app the name is Master Ludo. Arabic name: ماستر لودو.
-- Main company 1: Master Ludo, the manufacturing company of the game. It is managed by Salah.Nejb.650.
+- Main company 1: Master Ludo, the manufacturing company of the game. It is managed by Salah.Nejb.650. Master Ludo is the manufacturing company, and its manager is Salah.Nejb.650. Company and manager names stay in English.
 - Main company 2: Master Ludo WS, the company that publishes the official updates. It is managed by Taqi.nejib.660.
 - Ownership: Master Ludo ws is a company-owned project.
 - Safety: the game runs in the web browser with no file to download or install. Accounts are optional (guest play needs no account).
@@ -122,12 +122,14 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ### Find and add friends
 1. Open "Online", then the "Friends" section.
-2. Type a player's name or code in the search box. Results appear as you type.
-3. Press the friend request button next to the player. The button shows that the request was sent.
-4. If you are already friends, the game shows "You are already friends".
-5. To accept a request, open the "Friends" section and press "Accept". To refuse, press "Decline".
-6. When your request is accepted, the game shows "You are now friends" and the player appears in your friends list.
-7. To remove a friend, choose the friend and press "Remove friend", then confirm.
+2. Type at least 2 letters of a player's name, or the full player code, in the search box. Results appear a moment after you stop typing.
+3. The results list shows the exact name first, then names that start with the same letters, then other matching names. If several players have similar names, choose the one you want from the list.
+4. A full player code sends the friend request straight away.
+5. Press the add button next to the player. The status shows "Pending reply" until the player answers.
+6. If you are already friends, the list shows "Friend".
+7. To accept a request, open the "Friends" section and press "Accept". To refuse, press "Decline".
+8. When your request is accepted, the game shows "You are now friends" and the player appears in your friends list.
+9. To remove a friend, choose the friend and press "Remove friend", then confirm.
 
 ### Send and accept a challenge
 1. Open "Online", then "Challenges". Choose the friend and the game (Ludo or chess).
