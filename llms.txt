@@ -14,7 +14,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Price: free.
 - Platforms: any modern web browser on a phone or a computer. It can also be added to a phone's home screen and opened like an app, in portrait mode.
 - Languages: Arabic (default), English and French.
-- Current version: 1.0.3.80. The same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json.
+- Current version: 1.0.3.85. The same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json.
 
 ## What the game includes (complete feature list)
 
@@ -223,16 +223,17 @@ Official address: https://master-ludo-w-seven.vercel.app/
 ## Company
 
 - Master Ludo ws is a company-owned project. The manufacturing company is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
-- The project has published 155 updates so far, listed below from the newest to the oldest.
+- The project has published 156 updates so far, listed below from the newest to the oldest.
 
-## What is new in version 1.0.3.80
+## What is new in version 1.0.3.85
 
-- The chess hint button now reads "Buy" with the price 30 beside it when you have no hints left, so it stays on one line.
-- In Chroma Flasks, the restart level and extra tube buttons are wider, clearer and spaced apart, so their text is easy to read.
-- Every screen shows the version number 1.0.3.80: the game, the offline copy and the version files.
+- The player search messages and the "Search again" button are translated into English, French, Spanish and Korean.
+- New texts in the game are translated into English, French, Spanish and Korean, including the buy-hint button.
+- The version number 1.0.3.85 is shown on every screen, in the offline copy and on this page.
 
 ## Full update history (newest first)
 
+- Version 1.0.3.85: the player search messages and the search-again button are translated, and the version number is 1.0.3.85 on every screen
 - Version 1.0.3.80: the chess hint buy button shows the price beside a short "Buy" label, and the Chroma Flasks restart and extra tube buttons are clearer and more spaced
 - Version 1.0.3.75: the public page of the game shows the developer company, the publisher company, the current version number and all updates; one version number is used in the app, the offline copy, the version files and the public page
 - Version 1.0.3.60: the guide character is removed from the game for good, and the public page of the game is updated
