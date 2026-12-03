@@ -20,8 +20,10 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ### Ludo Star
 - The classic Ludo board for 2 to 4 colours, with the complete Ludo rules.
+- Each player has a colour of their own, shown on the board.
+- Roll the dice by tapping it. A 6 brings a piece out of the base onto the track.
 - Play against computer players at three strengths: easy, medium and hard.
-- Play online against friends, turn by turn, with a turn timer (off, 20 seconds or 40 seconds).
+- Play online against friends, turn by turn, with a turn timer that can be set to off, 20 seconds or 40 seconds.
 - Move speed: normal or fast.
 
 ### Chess
@@ -30,14 +32,13 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Resume a saved game, restart a game, or resign an online game.
 
 ### Arcade hall: 11 games
-- Chroma Flasks (colour sorting), X-O Duel, Four Row, Star Memory, Merge 2048, Neon Racer, Star Cards, Neon Snake, Minefield, Diamond Breaker, Road Hopper.
+- Chroma Flasks (colour sorting), X-O Duel, Four Row, Star Memory, Merge 2048, Neon Racer, Star Cards, Neon Snake, Minefield, Diamond Breaker and Road Hopper.
+- Each game opens with its rules, and some game cards show your best score.
 
-### Online play and accounts
-- Create a player account with a name and a password. A nickname is optional.
-- Log in, log out, change your password, and delete your account permanently from the settings.
-- Guest mode: play without an account.
-- Friends: add friends with a friend code, send and accept or decline friend requests, and see who is online.
-- Challenges: challenge a friend and play the match online.
+### Online play, accounts and friends
+- Create a player account with a name and a password, or play as a guest.
+- Friends: find a player by name or by code, send a friend request, and accept or decline requests.
+- Challenges: challenge a friend to Ludo or chess and play the match online.
 - Live ranking of all players, with a search by name. Your own place is highlighted.
 - Notifications for challenges and friend requests, on the phone when you allow them.
 
@@ -50,17 +51,85 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Sound, music and effects, each can be turned on or off.
 - Appearance options.
 - Turn timer, auto-pause, keep the screen on, move speed, and automatic full screen.
+- Account options: log out, change your password, and delete your account.
 - Languages: Arabic, English and French.
-- Install the game on your home screen and open it like an app.
 
 ### Works offline
-- After the first visit, the game files are saved on the device.
+- After the first visit, the game is saved on the device.
 - Guest play, the arcade and the computer games work without an internet connection.
-- Online features work when the connection is back.
+- Online features work again as soon as the connection is back.
 
-### Languages and screens
-- Arabic (right to left), English and French. The screens are translated.
+### Languages, screens and installation
+- Arabic (right to left), English and French. All screens are translated.
 - Designed for phones in portrait mode. The installed app opens in full screen.
+
+## How to use each screen (step by step)
+
+### Sign in or create an account
+1. On the first screen, choose "Sign in / Create account" to use an account, or "Guest mode" to play right away.
+2. To create an account, enter a name and a password. Each field shows its minimum length.
+3. To sign in again, enter the same name and password. Your saved progress comes back with your account, on any device.
+
+### Play Ludo against the computer
+1. From the main menu, choose "Ludo vs bot".
+2. Choose the number of players and the difficulty (easy, medium or hard).
+3. Press "Start". Tap the dice to roll, then tap a piece to move it.
+
+### Play Ludo online against a friend
+1. Sign in to an account, then open "Online" from the main menu.
+2. In the "Friends" section, search for a player by name or code and send a friend request.
+3. Once your friend accepts, open "Challenges", choose Ludo, and send the challenge.
+4. The match starts when your friend accepts it. Each turn appears on both screens.
+
+### Play chess
+1. From the main menu, choose "Chess".
+2. Choose "Start" for a new game. To continue a saved game, choose "Resume".
+3. For a hint, press the hint button. Hints cost coins; buy them in the shop.
+
+### Play an arcade game
+1. From the main menu, open the arcade hall.
+2. Choose a game card. Read its rules, then press play.
+3. Some cards show your best score after you play.
+
+### Find and add friends
+1. Open "Online", then the "Friends" section.
+2. Type a player's name or code in the search box.
+3. Press the request button next to the player. Accept requests from the "Friends" section.
+
+### Check the ranking
+1. From the main menu, press the leaderboard tile (المتصدرون).
+2. Use the search box to find a player by name. Your own place is highlighted.
+
+### Buy from the shop and top up coins
+1. Open the shop from the main menu to buy piece designs and chess hints with coins.
+2. To get more coins, open the top-up screen from inside the game.
+
+### Look at your statistics and history
+1. Open "My stats" from the main menu.
+2. See your games and wins, your match history, your achievements and your daily tasks.
+
+### Change sound, look and game settings
+1. Open "Settings" from the main menu.
+2. Use the tabs: Sound, Play, Look and Account.
+3. In "Play", set the turn timer, auto-pause, keep the screen on, move speed and automatic full screen.
+
+### Change your password, log out or delete your account
+1. Open "Settings", then the "Account" tab.
+2. To change the password, use "Change password".
+3. To log out, press "Log out". To delete your account permanently, press "Delete account" and confirm.
+
+### Install the game on your phone
+1. Open the game in your phone's browser.
+2. Press "Install the game on the home screen" in the settings, or use your browser's "Add to Home screen" option.
+3. Open the game from its icon. It opens in full screen, and works without internet after the first visit.
+
+### Turn on phone notifications
+1. Open the notifications screen from the main menu.
+2. Press "Enable phone notifications" and allow notifications in your browser.
+
+### Play without internet
+1. Open the game once while connected.
+2. Later, open it without internet. Guest play, the arcade and the computer games work as usual.
 
 ## Technology
 
@@ -70,7 +139,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ## Company
 
-- Master Ludo ws is a company-owned project. It is published by Master Ludo and its official updates are published by Master Ludo WS, as described above.
+- Master Ludo ws is a company-owned project. The publisher is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
 - The project has published 154 updates so far, listed below from the newest to the oldest.
 
 ## What is new in version 1.0.3.75
