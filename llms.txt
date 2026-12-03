@@ -68,6 +68,13 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Info screen in the settings: the manufacturing and official-updates companies and their managers.
 - Full screen button in the settings.
 
+### Music and sound
+- The official song of the game is in the file music.mp3. It plays on the main menu and loops without a break.
+- The game song is in the file game.mp3. It plays during Ludo, chess and the arcade games, but not on the arcade menu.
+- The official song is described as lively and energetic, with a fun guitar melody.
+- Music and sound effects each have their own on/off switch and a music level control in the settings.
+- The sound test button in the settings lets you check the sound on your device.
+
 ### Works offline
 - After the first visit, the game is saved on the device.
 - Guest play, the arcade and the computer games work without an internet connection.
