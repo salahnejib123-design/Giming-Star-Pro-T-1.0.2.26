@@ -7,8 +7,8 @@ Official address: https://master-ludo-w-seven.vercel.app/
 ## Identity
 
 - Name: Master Ludo ws. Inside the app the name is Master Ludo. Arabic name: ماستر لودو.
-- Developer company: Master Ludo, which develops the game.
-- Publisher company: Master Ludo WS, which publishes the official releases and updates.
+- Main company 1: Master Ludo, the publisher of the game. It is managed by Salah.Nejb.650.
+- Main company 2: Master Ludo WS, the company that publishes the official updates. It is managed by Taqi.nejib.660.
 - Ownership: Master Ludo ws is a company-owned project.
 - Safety: the game runs in the web browser with no file to download or install. Accounts are optional (guest play needs no account).
 - Price: free.
@@ -32,7 +32,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ## What is new in version 1.0.3.75
 
-- The public page of the game now names the two companies: Master Ludo (developer) and Master Ludo WS (publisher).
+- The public page now names the two main companies and their managers: Master Ludo (publisher, managed by Salah.Nejb.650) and Master Ludo WS (official updates, managed by Taqi.nejib.660).
 - The public page states that Master Ludo ws is a safe, company-owned project.
 - The public page lists all updates of the game, newest first, and describes the current features.
 - One version number, 1.0.3.75, is used everywhere: in the game screen, in the offline copy, in the version files and on this page.
