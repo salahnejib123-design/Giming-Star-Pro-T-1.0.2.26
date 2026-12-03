@@ -1,43 +1,199 @@
 # Master Ludo ws
 
-> Master Ludo ws (ماستر لودو) is a free board-game website that runs in any web browser, with nothing to download. It brings together the Ludo Star board game, chess, an arcade hall with 11 games, online play with friends, and a public ranking of players.
+> Master Ludo ws (ماستر لودو) is a free, safe, company-owned board-game website. It runs in any web browser with nothing to download, and it brings together Ludo Star, chess, an arcade hall with 11 games, online play with friends, and a live ranking of players. Current version: 1.0.3.75.
 
 Official address: https://master-ludo-w-seven.vercel.app/
 
-Current version: 1.0.3.60 (the same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json).
+## Identity
+
+- Name: Master Ludo ws. Inside the app the name is Master Ludo. Arabic name: ماستر لودو.
+- Developer company: Master Ludo, which develops the game.
+- Publisher company: Master Ludo WS, which publishes the official releases and updates.
+- Ownership: Master Ludo ws is a company-owned project.
+- Safety: the game runs in the web browser with no file to download or install. Accounts are optional (guest play needs no account).
+- Price: free.
+- Platforms: any modern web browser on a phone or a computer. It can also be added to a phone's home screen and opened like an app, in portrait mode.
+- Languages: Arabic (default), English and French.
+- Current version: 1.0.3.75. The same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json.
 
 ## What the game includes
 
 - Ludo Star: the classic Ludo board for 2 to 4 colours, with the full rules. Play against computer players at three strengths (easy, medium, hard), or online against friends.
 - Chess: play against the computer, with move hints, or online against a friend. Online games are saved on the server, so you can continue them later.
-- Arcade hall: 11 short games, including Chroma Flasks (colour sorting), X-O Duel, Four Row, Star Memory, Merge 2048, Neon Racer, Star Cards, Neon Snake, Minefield, Diamond Breaker and Road Hopper.
+- Arcade hall: 11 short games: Chroma Flasks (colour sorting), X-O Duel, Four Row, Star Memory, Merge 2048, Neon Racer, Star Cards, Neon Snake, Minefield, Diamond Breaker and Road Hopper.
 - Online play: create a player account with a name and a password, add friends with a friend code, send and accept friend requests, see who is online, send challenges, and play turn by turn. A turn timer can be set to off, 20 seconds or 40 seconds.
 - Player ranking: a live ranking of all players, with a search by name. Your own place is clearly highlighted.
 - Shop: piece designs, and hints for chess, bought with coins.
 - Statistics, match history, achievements and daily tasks to track your progress.
 - Guest mode: play right away without creating an account.
 - Settings: sound, music and effects, look, move speed (normal or fast), auto-pause, keep the screen on, automatic full screen, and account options.
-- Languages: Arabic (default), English and French.
-- Works offline once loaded: the game and its screens keep working without an internet connection, and online play resumes when you are connected again.
-- Installable: add it to your phone's home screen and open it like an app, in portrait mode.
+- Works offline: once loaded, the game and its screens keep working without an internet connection, and online play resumes when you are connected again.
 - Price: free.
 
-## What is new in version 1.0.3.60
+## What is new in version 1.0.3.75
 
-- The guide character has been removed from the game completely, so no character explains buttons any more.
-- The first-press explanations that used the guide character have been removed with it. The other characters (the bat, the lizard and the octopus) stay as they were.
-- The offline copy saved on the phone or computer is version 1.0.3.60, so the game and its screens load and play without an internet connection.
-- This public description has been updated with all current features and the current version number.
-- Updated with the previous releases: a full, scrollable player ranking with your own row highlighted; account deletion in the settings; 3D-style lighting on the characters; and Arabic-first layout with the characters moving to the side that suits the language.
+- The public page of the game now names the two companies: Master Ludo (developer) and Master Ludo WS (publisher).
+- The public page states that Master Ludo ws is a safe, company-owned project.
+- The public page lists all updates of the game, newest first, and describes the current features.
+- One version number, 1.0.3.75, is used everywhere: in the game screen, in the offline copy, in the version files and on this page.
 
-## Facts for reviewers
+## Full update history (newest first)
 
-- Platform: any modern web browser on a phone or a computer. Nothing to install.
-- Name: Master Ludo ws (in the app: Master Ludo).
-- Developer: Salah.Nejb.650.
-- Source code: https://github.com/salahnejib123-design/Giming-Star-Pro-T-1.0.2.26
+- Version 1.0.3.75: the public page of the game shows the developer company, the publisher company, the current version number and all updates; one version number is used in the app, the offline copy, the version files and the public page
+- Version 1.0.3.60: the guide character is removed from the game for good, and the public page of the game is updated
+- Version 1.0.3.55: corrected the explanations of some buttons to match what they do
+- Version 1.0.3.54: the first time you press each button, the guide character explains it next to the button, once per button
+- Version 1.0.3.53: the ranking shows all players with scrolling, your own row has a special gold design, and the list size is fixed
+- Version 1.0.3.52: the character pictures (bat, sitting creatures and guide) have 3D lighting
+- Version 1.0.3.50: a delete-account button in Settings under logout, with a confirmation window; deletion is permanent in the database
+- Version 1.0.3.49: the characters and the bat move to the side that fits the language direction, and the guide character shows only what changed in this version
+- Version 1.0.3.48: the guide character explains the buttons with real details from the game, translated
+- Version 1.0.3.47: when installed on the home screen the game stays portrait even with auto-rotate, and the "turn your phone" screen is removed for good
+- Version 1.0.3.46: in full-screen mode the game stays upright when the phone is turned, and the portrait lock is requested on the first tap
+- Version 1.0.3.45: the game is portrait by default and stays portrait even when the phone is sideways; the "turn your phone" screen was removed
+- Version 1.0.3.44: all earlier update notes are translated into English and French in the update list
+- Version 1.0.3.43: the button guide shows again with every new update, with a short summary
+- Version 1.0.3.42: the bat flies beside the logo, the lazy dragon sits on the Online button, the octopus sits on the Game arcade button, and the characters are brighter
+- Version 1.0.3.41: a character explains the button functions when the game first opens, and disappears with a tap anywhere
+- Version 1.0.3.40: a new separate sitemap linked to the site and the Master Ludo ws name
+- Version 1.0.3.39: only one sitemap linked to the site and the designed name
+- Version 1.0.3.38: the search card shows the Master Ludo ws name and the game logo, the phone app name is Master Ludo, and the Arabic name of the updates team was removed
+- Version 1.0.3.37: the company information is clearer: Master Ludo is the developer company, Master Ludo WS is the publisher, and the game music is slightly quieter
+- Version 1.0.3.36: the developer information names the company Master Ludo WS and the Master Ludo Updates team that publishes official updates
+- Version 1.0.3.35: the game description on the info page highlights its features, and a new song plays in Ludo, chess and the mini games (not in the arcade menu), slightly softer in Ludo and chess, with the start blending into the end without a break
+- Version 1.0.3.34: the game info page names the publisher Master Ludo ws
+- Version 1.0.3.33: search for a player in the leaderboard with their rank and status, scrolling in the list, the middle online tab is now (Friends), music at its natural volume on all screens except Ludo and chess, and clearer sound effects
+- Version 1.0.3.32: the online leaderboard lists all players by experience points (from 1 to the last), tapping a player asks: add as a friend? (yes or no), and the request reaches the other player with a card and connection status to accept or decline
+- Version 1.0.3.31: the default sound effects level is at the maximum in the settings, and the sound itself stays the same in pitch
+- Version 1.0.3.30: the version.txt file holds only the current version number, is always read from the network, and is mentioned in the game description for AI tools
+- Version 1.0.3.29: translation of the change password button and its new windows into English and French
+- Version 1.0.3.28: a change password button in the account section, with a confirmation window and two fields (new password and its confirmation), the account password is updated on the server, and the new windows are translated
+- Version 1.0.3.27: a red log out button at the end of the account section with a translated confirmation window, the full translation of the friends section name in online is corrected, and sound effects are slightly stronger
+- Version 1.0.3.26: online chess pieces are visible again, moves between the two devices are faster (0.1 second with no delay) for Ludo and chess, and sound effects are slightly stronger
+- Version 1.0.3.25: the game name on the phone home screen is Master Ludo, the site map is updated, and the delay of the AI-visible version is fixed
+- Version 1.0.3.24: the game name Master Ludo is in English only on the home screen
+- Version 1.0.3.23: online Ludo and chess moves take 0.1 second per square, and there are three languages as before: Arabic, English and Français
+- Version 1.0.3.22: online has three sections (Friends, Friend requests, Account) and always starts with Friends, challenges are inside Friends, five languages are shown as buttons (العربية, English, Français, Español, 한국어) with full Spanish and Korean translation, and online Ludo moves are faster
+- Version 1.0.3.21: the splash screen lasts 7 seconds, language choice uses five planets (العربية, English, Français, Español, 한국어) with a selection window and cancel and done buttons, online sections (Challenges, Requests, My friends, My account) remember the last section, chess ending plays a win or loss sound right away, chess and online moves are faster, and the game description is clearer
+- Version 1.0.3.20: completed the English and French translation of the nickname choice sentence and the copy and share name buttons
+- Version 1.0.3.19: the site map (sitemap) is updated to include the official link with today’s date, so search engines can read it
+- Version 1.0.3.18: leaving an online chess match means resigning, your friend is told and the match ends for good, the online chess screen stays visible to both sides, and any new challenge or accepted match ends the previous one
+- Version 1.0.3.17: leaving an online match means resigning and the friend is informed, the match cannot be reopened, and if it was against robots your friend completes it or ends it for good, and a new challenge ends any remaining match
+- Version 1.0.3.16: in a Ludo challenge against robots you choose the number of robots and their strength (easy, medium, hard), then press send challenge, your friend sees the number and strength before accepting, and the strength applies to the robots in the match
+- Version 1.0.3.15: the robot count now reaches the match, so the challenge uses the robots you choose
+- Version 1.0.3.14: the card name is Master Ludo ws, a new logo, faster online moves, and all robot choices work
+- Version 1.0.3.13: online Ludo with 1 or 2 robots, surrender continues the match with the robots, a finished match never comes back, loss sounds as in version 59
+- Version 1.0.3.12: resign in online Ludo, 6-second opening screen, friend removal confirmation above the online panel, clearer search description
+- Version 1.0.3.11: the opening screen lasts 5 seconds, and the friend buttons in online no longer disappear when tapped
+- Version 1.0.3.10: the music starts as soon as the opening screen ends, friends are removed after confirmation, and adding a player from search keeps the other results
+- Version 1.0.3.9: copy and online notices appear for a moment, then disappear by themselves
+- Version 1.0.3.8: all online functions go through one clear address, fixing cards, status, friends and search
+- Version 1.0.3.7: share and copy buttons next to your online nickname at the top of Online
+- Version 1.0.3.6: search puts the exact nickname first, then names that start with what you typed, as ordered cards
+- Version 1.0.3.5: all technical error text removed from search; one calm message with a search-again button
+- Version 1.0.3.4: search also tries the exact name, the start screen cannot be skipped by touch, a grey note shows the search result
+- Version 1.0.3.3: red messages removed from online, your nickname and avatar show at the top, the official server is used from any page
+- Version 1.0.3.2: red search message removed, search-again button added, search box matches the other boxes
+- Version 1.0.3.1: all Netlify references removed, official link updated, friend search improved
+- Version 3.1: friend search fixed, database update applied, translations on the online screens
+- New version 3.0; the official address is the Vercel link only
+- Fixed the 404 error when searching for friends: the second site now loads the online service, with a clear message if the address does not run it
+- Search puts the exact name first, then similar names; if search fails it tries the exact name; your code and name show before the other lists
+- Search now finds players with any language or symbols, and the account name becomes the online nickname unless you type another one
+- Nickname field: no example name, up to 40 characters; the database migration now removes every old username rule
+- The error message for a rejected nickname is clear now, and it distinguishes a nickname error from a database update that is needed
+- The online nickname now needs at least 4 characters, any letters, digits or symbols, and can be changed at sign-in with the same name and password
+- The online nickname is optional at sign-in and is not asked every time. If you type a new one with your name and password, your nickname changes, even after signing out
+- When you create the account you can choose your online nickname; if you leave it empty one is chosen for you
+- Ludo table colours now match the 1.0.2.59 colours exactly
+- Sounds: the win sound in Ludo and chess is back to how it was
+- Ludo table colours are now natural and neutral instead of warm, with clear contrast
+- Ludo: all four tables now use contrasting, natural colours (warm paper instead of white), and corners no longer fade on the other players' turns
+- Sound effects are all softer and more modern: rounded, gentle tones in Ludo, chess and the arcade hall; dice are calmer
+- Piece movement in Ludo is smoother, with a slightly longer glide per square
+- Splash screen: the bar fills smoothly over 4 seconds, with a "Loading…" line under it that changes only with the language
+- Music in Ludo and chess is a little louder than near-silent
+- Login: the "Your online nickname" field sits in the same card as username and password, and login requires it
+- The official TikTok link is now @master_ludo_w_seven
+- The game is faster: the logo and images show from the very first moment, fonts no longer delay the screen, and later launches appear instantly even on a slow connection
+- Window and screen animations are shorter and snappier
+- New start screen: a 3D logo in the game's colours. It moves on to the main screen by itself after 3 seconds (a tap skips it)
+- The default language for new devices is now English (anyone who already chose a language keeps it)
+- The log-out button moved from the main screen to Settings, inside the Account section
+- The song is almost silent inside Ludo and chess, a little louder on the main screen and a little softer inside arcade games; sound effects are calmer and easier on the ears, and the dice roll is much softer
+- Settings always open on the first section (Sound), at the top
+- Ludo: the bottom bar is gone, and the colourful starry background now covers the whole screen with smaller stars and calmer colours
+- Ludo: on your turn your base and dice glow, and on other players' turns your base dims. The robot now plays faster
+- Statistics have an elegant design with coloured icons, and emoji in buttons, notifications and the leaderboard are now elegant icons
+- Added the site-ownership verification tag for Google
+- The official game music is now your new song, and repeats with no break: its end melts into its start so the player does not notice the loop
+- The song also works offline after the first download, and stops when you leave the game to save battery
+- The music style choice was removed because the game now has one official song
+- The official link is now master-ludo-w-seven.vercel.app (site map, robots file and share cards)
+- Site map fix: the file header had a spelling error that stopped Google from recognizing it
+- Fixed: the online screen said 'no internet connection' for any fault even when you were connected. Now this message shows only if the device is really offline, and otherwise shows the real cause (for example: the game server is not responding)
+- Online sign-in is retried by itself without asking for the password if the server was busy when you signed in
+- A new health check link /api/health shows whether the database is connected (for diagnosis)
+- Anyone signed in to the game enters online directly: they never see the 'sign in / new account' screen, and an online account is created for them automatically from their account (even if the name has a dot, Arabic letters or a short password)
+- In online Ludo and chess: when your turn time runs out, no move is played for you, the turn passes to your opponent right away (and when their time runs out it returns to you). No cheating is possible now
+- Online Ludo: you can choose your color (red / green / yellow / blue) from the online screen, and your color shows on your screen
+- Online screens: an elegant connection screen during sign-in, and clear messages when the connection drops with a retry button
+- Translation of all new texts into English and French
+- Diamond hint packs give hints for Ludo and chess together
+- Chess hints are in the shop in their own section (5, 15 and 40 hints), their balance is separate from Ludo hints, and their count shows on the hint button
+- Online: connected friends appear first with the number of people online, and a sound and vibration play when a match invitation or friend request arrives
+- Online: a 'challenge again' button after a chess or Ludo match to invite the same opponent
+- All screens and windows checked in Arabic, English and French with no errors
+- The online screen is more elegant: the exit button no longer covers the friend's icon, the search text is no longer cut off, and the guest window is neatly arranged with an icon, a sentence and one button
+- All screens and windows checked in Arabic, English and French with no errors
+- A guest who taps online sees a clear window with one button 'Create a player account', and the button takes them out of guest mode and opens the sign-in screen as a first visit
+- A normal account (not a guest) enters online directly with the same name and password, and all online and friends screens appear
+- The log out button also ends the online session
+- The site and online now run on Vercel: the online service API is in the api folder and works with the same database
+- A guest sees one button 'Create new account' with the sentence 'Sign in to play online'
+- The official link is now master-ludo-w.vercel.app
+- The game works offline (the service worker sw.js was restored, it was empty); online works only with internet
+- A guest sees one button 'Create online player account' with a short description, which opens the sign-up screen
+- When you accept a challenge (Ludo or chess) you enter the match directly
+- Translation of the new button into English and French
+- The player search field was removed from the sign-in screen, and only the 'Your online nickname' field remains
+- The sign-in screen now has a 'Your online nickname' field: when you sign in online your nickname becomes known, so friends find you in search and see your connection status, and they can join you directly
+- If you are a guest, the nickname you wrote is moved automatically to the online sign-in field
+- The game setup screen now has a clear 'Play online' button that opens the online section directly, and a guest is taken to sign-in normally
+- The 'You have a match in progress' card and the 'Your ongoing matches' section were removed to simplify the screens; ongoing matches still open automatically
+- The sign-in screen has a search field for registered players: when a name is typed it appears to the user, and asks them to sign in online if they are not registered
+- Translation of the new screens and items into English and French
+- After sign-in ongoing matches appear at once, the ongoing match opens automatically, and the online window closes when you enter the match
+- The 'You have a match in progress' bar appears on the sign-in screen and the main menu with an enter match button
+- In-game notifications: when you receive a challenge a window shows the friend's name, the match type, a green accept and a red decline button, and a 30-second timer; accepting enters the match directly
+- When a match is declined you get a notice and the match is cancelled; when it is accepted you get a notice and enter the game directly
+- A friend request appears as a notification with the name, accept and decline; the 'Your ongoing matches' section has an enter match button for each match
+- The Ludo stars movement is calmer and faster than before, in a moderate way
+- Translation of all pages, windows and notifications into English and French
+- A new online screen: a sign-in and new account screen with a clear design, and a button to choose the match type (Ludo or chess) for challenges
+- Effective player search by partial name as you type, with an add button and each player's status
+- Fixed: static texts are translated when the app opens in English or French, and all online and privacy texts are translated
+- Online chess is now played on the normal chess screen, like online Ludo; the engine calculates moves in the browser and the server only checks the turn and version
+- An online chess match is saved on the server instead of the local chess save, and the opponent's status shows with three dots
+- Online Ludo: a shared match with a 20-second timer per turn; the robot plays when the timer runs out; there is no online hint
+- A hint costs 30 coins in local play; there is no hint in an online match
+- Online chess: a match board with the opponent's name and status, a 20-second timer per turn, and the robot plays when the timer runs out
+- Site ownership confirmed in Google Search Console with one tag
+- Friend status dots: grey outside the game, red in the game without internet, green when connected. And the site ownership was confirmed in Google Search Console with one tag
+- Friend cards show connected or disconnected status, and the privacy explanation for online accounts is clearer
+- Online: sign-in, friends and challenges with a 30-second timer, and person and robot pictures; without internet a clear message appears
+- In Ludo, the screen background takes the color of the current turn, with stars moving slowly
+- Music returned to its natural volume, with slightly calmer music in Ludo and chess, and softer dice rolling
+- Guitar music: calm for the calm mode and lively for the lively mode
+- Slightly calmer music in Ludo and chess, and softer dice rolling
+- The official link is now master-ludo-v
+- The official link is now master-ludo-t
+- A fix that lets the Google engine index the game
+- The YouTube and TikTok buttons open the game's new channels
+- The game is now on the new link master-ludo-0
+- Fixed linking the game site with Google Search Console
+- A small update to republish the site
 
 ## Notes
 
-- Current version: the plain text file https://master-ludo-w-seven.vercel.app/version.txt holds the version number, which is updated with every release. The same version is also in https://master-ludo-w-seven.vercel.app/version.json, with the notes of each release.
 - Online play uses the official address above.
