@@ -25,11 +25,14 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Play against computer players at three strengths: easy, medium and hard.
 - Play online against friends, turn by turn, with a turn timer that can be set to off, 20 seconds or 40 seconds.
 - Move speed: normal or fast.
+- Pause menu during a match, to leave or continue the game.
+- Rules screen with the game rules, opened from the main menu.
 
 ### Chess
 - Play against the computer, with move hints. Hints are bought with coins in the shop.
 - Play online against a friend. Online games are saved on the server, so you can resume them later.
 - Resume a saved game, restart a game, or resign an online game.
+- On the chess setup screen, a resume button continues the saved game.
 
 ### Arcade hall: 11 games
 - Chroma Flasks (colour sorting), X-O Duel, Four Row, Star Memory, Merge 2048, Neon Racer, Star Cards, Neon Snake, Minefield, Diamond Breaker and Road Hopper.
@@ -44,15 +47,26 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ### Shop, coins and progress
 - Shop: piece designs and chess hints, bought with coins.
+- Shop categories: free pieces (Classic Pawn, Shiny Ball, Cone), chess pieces (Pawn, Knight, Bishop, Rook, Queen, King), special pieces (Star, Heart, Bolt, Shield, Diamond, Crown) and gem pieces (Crescent, Flame, Clover Leaf, Jewel, Golden Hexagon).
+- Chess hints are a separate purchase in the shop.
 - Coins can be topped up from inside the game.
-- Statistics, match history, achievements and daily tasks.
+- Statistics and match history, which you can clear from the settings.
+- Achievements: goals to reach as you play.
+- Daily tasks: tasks renew every day.
+- Daily login streak: a counter of the days you sign in on consecutive days.
 
 ### Settings
 - Sound, music and effects, each can be turned on or off.
 - Appearance options.
+- Sound test button to check the sound on your device.
+- Reset settings to the defaults in one tap.
+- Phone notifications: a button to allow notifications on the phone.
 - Turn timer, auto-pause, keep the screen on, move speed, and automatic full screen.
 - Account options: log out, change your password, and delete your account.
 - Languages: Arabic, English and French.
+- Update check: the game checks for a newer version and shows the update notes.
+- Info screen in the settings: the publisher and official-updates companies and their managers.
+- Full screen button in the settings.
 
 ### Works offline
 - After the first visit, the game is saved on the device.
