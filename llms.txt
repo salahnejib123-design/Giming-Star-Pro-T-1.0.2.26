@@ -16,19 +16,62 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Languages: Arabic (default), English and French.
 - Current version: 1.0.3.75. The same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json.
 
-## What the game includes
+## What the game includes (complete feature list)
 
-- Ludo Star: the classic Ludo board for 2 to 4 colours, with the full rules. Play against computer players at three strengths (easy, medium, hard), or online against friends.
-- Chess: play against the computer, with move hints, or online against a friend. Online games are saved on the server, so you can continue them later.
-- Arcade hall: 11 short games: Chroma Flasks (colour sorting), X-O Duel, Four Row, Star Memory, Merge 2048, Neon Racer, Star Cards, Neon Snake, Minefield, Diamond Breaker and Road Hopper.
-- Online play: create a player account with a name and a password, add friends with a friend code, send and accept friend requests, see who is online, send challenges, and play turn by turn. A turn timer can be set to off, 20 seconds or 40 seconds.
-- Player ranking: a live ranking of all players, with a search by name. Your own place is clearly highlighted.
-- Shop: piece designs, and hints for chess, bought with coins.
-- Statistics, match history, achievements and daily tasks to track your progress.
-- Guest mode: play right away without creating an account.
-- Settings: sound, music and effects, look, move speed (normal or fast), auto-pause, keep the screen on, automatic full screen, and account options.
-- Works offline: once loaded, the game and its screens keep working without an internet connection, and online play resumes when you are connected again.
-- Price: free.
+### Ludo Star
+- The classic Ludo board for 2 to 4 colours, with the complete Ludo rules.
+- Play against computer players at three strengths: easy, medium and hard.
+- Play online against friends, turn by turn, with a turn timer (off, 20 seconds or 40 seconds).
+- Move speed: normal or fast.
+
+### Chess
+- Play against the computer, with move hints. Hints are bought with coins in the shop.
+- Play online against a friend. Online games are saved on the server, so you can resume them later.
+- Resume a saved game, restart a game, or resign an online game.
+
+### Arcade hall: 11 games
+- Chroma Flasks (colour sorting), X-O Duel, Four Row, Star Memory, Merge 2048, Neon Racer, Star Cards, Neon Snake, Minefield, Diamond Breaker, Road Hopper.
+
+### Online play and accounts
+- Create a player account with a name and a password. A nickname is optional.
+- Log in, log out, change your password, and delete your account permanently from the settings.
+- Guest mode: play without an account.
+- Friends: add friends with a friend code, send and accept or decline friend requests, and see who is online.
+- Challenges: challenge a friend and play the match online.
+- Live ranking of all players, with a search by name. Your own place is highlighted.
+- Notifications for challenges and friend requests, on the phone when you allow them.
+
+### Shop, coins and progress
+- Shop: piece designs and chess hints, bought with coins.
+- Coins can be topped up from inside the game.
+- Statistics, match history, achievements and daily tasks.
+
+### Settings
+- Sound, music and effects, each can be turned on or off.
+- Appearance options.
+- Turn timer, auto-pause, keep the screen on, move speed, and automatic full screen.
+- Languages: Arabic, English and French.
+- Install the game on your home screen and open it like an app.
+
+### Works offline
+- After the first visit, the game files are saved on the device.
+- Guest play, the arcade and the computer games work without an internet connection.
+- Online features work when the connection is back.
+
+### Languages and screens
+- Arabic (right to left), English and French. The screens are translated.
+- Designed for phones in portrait mode. The installed app opens in full screen.
+
+## Technology
+
+- Programming language of the game: JavaScript, with HTML and CSS. The game runs as a web application, and a service worker stores it for offline use.
+- Online server: Node.js (JavaScript).
+- Database: PostgreSQL, which stores accounts, friends, challenges, matches and rankings.
+
+## Company
+
+- Master Ludo ws is a company-owned project. It is published by Master Ludo and its official updates are published by Master Ludo WS, as described above.
+- The project has published 154 updates so far, listed below from the newest to the oldest.
 
 ## What is new in version 1.0.3.75
 
