@@ -1,6 +1,6 @@
 # Master Ludo ws
 
-> Master Ludo ws (ماستر لودو) is a free, safe, company-owned board-game website. It runs in any web browser with nothing to download, and it brings together Ludo Star, chess, an arcade hall with 11 games, online play with friends, and a live ranking of players. Current version: 1.0.3.85.
+> Master Ludo ws (ماستر لودو) is a free, safe, company-owned board-game website. It runs in any web browser with nothing to download, and it brings together Ludo Star, chess, an arcade hall with 11 games, online play with friends, and a live ranking of players. Current version: 1.0.3.90.
 
 Official address: https://master-ludo-w-seven.vercel.app/
 
@@ -14,7 +14,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Price: free.
 - Platforms: any modern web browser on a phone or a computer. It can also be added to a phone's home screen and opened like an app, in portrait mode.
 - Languages: Arabic (default), English and French.
-- Current version: 1.0.3.85. The same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json.
+- Current version: 1.0.3.90. The same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json.
 
 ## What the game includes (complete feature list)
 
@@ -223,15 +223,18 @@ Official address: https://master-ludo-w-seven.vercel.app/
 ## Company
 
 - Master Ludo ws is a company-owned project. The manufacturing company is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
-- The project has published 156 updates so far, listed below from the newest to the oldest.
+- The project has published 157 updates so far, listed below from the newest to the oldest.
 
-## What is new in version 1.0.3.85
+## What is new in version 1.0.3.90
 
-- When you leave the online screen and come back, the player name you searched for no longer stays in the search box.
-- The version number 1.0.3.85 is shown on every screen, in the offline copy and on this page.
+- The default piece colour in Ludo is red.
+- The shop shows its piece shapes in red, and they do not change colour.
+- The ranking has no maximum size: it loads 50 players each time you reach the bottom of the list.
+- Every screen shows the version number 1.0.3.90: the game, the offline copy and this page.
 
 ## Full update history (newest first)
 
+- Version 1.0.3.90: the default Ludo piece colour is red, the shop shapes always show in red, and the ranking loads players page by page with no maximum size
 - Version 1.0.3.85: the player name searched for is cleared when you come back to the online screen
 - Version 1.0.3.80: the chess hint buy button shows the price beside a short "Buy" label, and the Chroma Flasks restart and extra tube buttons are clearer and more spaced, and the player search messages and new texts are translated into English and French
 - Version 1.0.3.75: the public page of the game shows the developer company, the publisher company, the current version number and all updates; one version number is used in the app, the offline copy, the version files and the public page
