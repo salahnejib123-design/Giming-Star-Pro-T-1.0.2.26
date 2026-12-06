@@ -61,7 +61,7 @@ html.force-land body{position:fixed;top:0;left:50%;transform:translateX(-50%);he
 .rnd-ov[hidden]{display:none!important}
 .rnd-card{width:min(92vw,340px);padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:18px}
 .rnd-card h3{margin:0 0 4px;font-size:1.1rem}
-.rnd-count.tick{animation:rndPulse .45s ease-out}
+.rnd-count.rnd-pop{animation:rndPulse .45s ease-out}
 @keyframes rndPulse{0%{transform:scale(1.18);opacity:.6}100%{transform:scale(1);opacity:1}}
 .rnd-count{font-size:2.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#ffc21a;margin-top:6px}
 .rnd-count.low{color:#ff3b3b}
@@ -8340,7 +8340,7 @@ function rndStop(leave) {
 // the number changes once per second; the pulse restarts on each change
 function rndCountSet(n) {
   const el = $('rndCount'); el.textContent = String(n); el.classList.toggle('low', n <= 5);
-  el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+  el.classList.remove('rnd-pop'); void el.offsetWidth; el.classList.add('rnd-pop');
 }
 function rndShow(state) {   // state: 'search' | 'timeout' | 'hidden'
   const ov = $('rndOv');
