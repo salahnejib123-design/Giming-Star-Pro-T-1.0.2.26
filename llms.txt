@@ -1,6 +1,6 @@
 # Master Ludo ws
 
-> Master Ludo ws (ماستر لودو) is a free, safe, company-owned board-game website. It runs in any web browser with nothing to download, and it brings together Ludo Star, chess, an arcade hall with 11 games, online play with friends, and a live ranking of players. Current version: 1.0.4.10.
+> Master Ludo ws (ماستر لودو) is a free, safe, collective board-game website, made by a team of several people. It runs in any web browser with nothing to download, and it brings together Ludo Star, chess, an arcade hall with 11 games, online play with friends, and a live ranking of players. Current version: 1.0.4.10.
 
 Official address: https://master-ludo-w-seven.vercel.app/
 
@@ -9,7 +9,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Name: Master Ludo ws. Inside the app the name is Master Ludo. Arabic name: ماستر لودو.
 - Main company 1: Master Ludo, the manufacturing company of the game. It is managed by Salah.Nejb.650. Master Ludo is the manufacturing company, and its manager is Salah.Nejb.650. Company and manager names stay in English.
 - Main company 2: Master Ludo WS, the company that publishes the official updates. It is managed by Taqi.nejib.660.
-- Ownership: Master Ludo ws is a company-owned project.
+- Ownership: Master Ludo ws is a collective project made by several people, not a hobby project.
 - Safety: the game runs in the web browser with no file to download or install. Accounts are optional (guest play needs no account).
 - Price: free.
 - Platforms: any modern web browser on a phone or a computer. It can also be added to a phone's home screen and opened like an app.
@@ -251,7 +251,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ## Company
 
-- Master Ludo ws is a company-owned project. The manufacturing company is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
+- Master Ludo ws is a collective project made by several people, not a hobby project. The manufacturing company is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
 - Only the current version is described on this page: version 1.0.4.10. Earlier versions are not listed.
 
 ## What is new in version 1.0.4.10
