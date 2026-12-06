@@ -388,7 +388,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - The official link was updated
 - A fix that lets the Google engine index the game
 - The YouTube and TikTok buttons open the game's new channels
-- The game is now on the new link master-ludo-0
+- The game was moved to a new link
 - Fixed linking the game site with Google Search Console
 - A small update to republish the site
 
