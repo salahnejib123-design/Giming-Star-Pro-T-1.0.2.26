@@ -252,6 +252,8 @@ Official address: https://master-ludo-w-seven.vercel.app/
 ## Highlights
 
 - Four ways to play in one place: Ludo Star, chess, an arcade hall with 11 games, and online play.
+- Random online opponent: press "Find an opponent" and you are matched with another connected player searching for the same game.
+- Accounts, friends, challenges, matches and rankings are stored in a database on the online server.
 - Guest mode lets you play right away, without an account.
 - Move speed can be set to normal or fast.
 - Each game opens with its rules, so you can start quickly.
