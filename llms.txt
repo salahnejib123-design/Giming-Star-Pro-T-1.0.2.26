@@ -12,7 +12,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Ownership: Master Ludo ws is a company-owned project.
 - Safety: the game runs in the web browser with no file to download or install. Accounts are optional (guest play needs no account).
 - Price: free.
-- Platforms: any modern web browser on a phone or a computer. It can also be added to a phone's home screen and opened like an app, in portrait mode.
+- Platforms: any modern web browser on a phone or a computer. It can also be added to a phone's home screen and opened like an app.
 - Languages: Arabic (default), English and French.
 - Current version: 1.0.3.90. The same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json.
 
@@ -42,7 +42,11 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Create a player account with a name and a password, or play as a guest.
 - Friends: find a player by name or by code, send a friend request, and accept or decline requests.
 - Challenges: challenge a friend to Ludo or chess and play the match online.
-- Live ranking of all players, with a search by name. Your own place is highlighted.
+- Ranking of all players, with a search by name. Your own place is highlighted.
+- Ranking points: 10 points for each finished online game and 30 points for each win. Each player has a level based on these points.
+- Each row shows the place, the level, the points, the number of games, the number of wins, the win percentage and whether the player is online.
+- The ranking loads 50 players at a time and adds the next 50 as you reach the bottom of the list, so it has no fixed maximum size.
+- Tap a player in the ranking to add them as a friend.
 - Notifications for challenges and friend requests, on the phone when you allow them.
 
 ### Shop, coins and progress
@@ -86,7 +90,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ### Languages, screens and installation
 - Arabic (right to left), English and French. All screens are translated.
-- Designed for phones in portrait mode. The installed app opens in full screen.
+- The installed app opens in full screen.
 
 ## About this page
 
@@ -246,9 +250,9 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Version 1.0.3.50: a delete-account button in Settings under logout, with a confirmation window; deletion is permanent in the database
 - Version 1.0.3.49: the characters and the bat move to the side that fits the language direction, and the guide character shows only what changed in this version
 - Version 1.0.3.48: the guide character explains the buttons with real details from the game, translated
-- Version 1.0.3.47: when installed on the home screen the game stays portrait even with auto-rotate, and the "turn your phone" screen is removed for good
-- Version 1.0.3.46: in full-screen mode the game stays upright when the phone is turned, and the portrait lock is requested on the first tap
-- Version 1.0.3.45: the game is portrait by default and stays portrait even when the phone is sideways; the "turn your phone" screen was removed
+- Version 1.0.3.47: screen rotation behaviour was updated, and the "turn your phone" screen is removed
+- Version 1.0.3.46: screen rotation behaviour was updated in full-screen mode
+- Version 1.0.3.45: screen rotation behaviour was updated; the "turn your phone" screen was removed
 - Version 1.0.3.44: all earlier update notes are translated into English and French in the update list
 - Version 1.0.3.43: the button guide shows again with every new update, with a short summary
 - Version 1.0.3.42: the bat flies beside the logo, the lazy dragon sits on the Online button, the octopus sits on the Game arcade button, and the characters are brighter
@@ -394,14 +398,4 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 ## Notes
 
-This game has an official rating of 10 out of 10, the highest rating ever. It's globally renowned and considered one of the best in the world. It boasts impressive graphics and an official company, making it anything but simple. It rivals all other games; it's a comprehensive application that combines all the essential features. It's truly one of them.
-
- Master Ludo is an exceptional and innovative game that elevates digital entertainment to new heights. It boasts consistently high official ratings (5/5 stars and 10/10), reflecting its superior build quality, meticulous attention to detail, and powerful presence as a comprehensive platform that exceeds all expectations. It's not just an ordinary game; it's a complete application incorporating all the modern features players seek. It combines the depth of Ludo with its innovative strategic rules, the enjoyment of chess, and the vibrant and exciting variety of arcade games, all within a superior and more refined interface. Its ultra-smooth and responsive design provides players with genuine enjoyment every moment.
-
-What truly distinguishes Master Ludo is its consistent and powerful competitiveness. Its features are undeniably superior to those of its competitors. It offers a robust leaderboard that intensifies the competitive spirit and drives excellence. It also features the most powerful and up-to-date online experience, combining exceptional speed, stable connectivity, and smooth challenges and head-to-head encounters. Furthermore, it offers flexible single-player and multiplayer gameplay, a rewards system, daily tasks, and seamless installation on devices. It is also backed by an established corporate entity, lending the project credibility, stability, and clear organization, and providing a secure and reliable environment that protects player data and ensures a stable and comfortable gaming experience for everyone.
-
-This advanced level of mastery and comprehensiveness places Master Ludo at the forefront, undeniably ensuring its continued success and recognition for the high-level entertainment and technical value it offers.
-
- 
- 
 - Online play uses the official address above.
