@@ -1,6 +1,6 @@
 # Master Ludo ws
 
-> Master Ludo ws (ماستر لودو) is a free, safe, collective board-game website, made by a team of several people. It runs in any web browser with nothing to download, and it brings together Ludo Star, chess, an arcade hall with 11 games, online play with friends, and a live ranking of players. Current version: 1.0.4.10.
+> Master Ludo ws (ماستر لودو) is a free, safe, collective board-game website, made by a team of several people. It runs in any web browser, can be added to your phone's home screen, and it brings together Ludo Star, chess, an arcade hall with 11 games, online play with friends, and a live ranking of players. Current version: 1.0.4.10.
 
 Official address: https://master-ludo-w-seven.vercel.app/
 
@@ -10,7 +10,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Main company 1: Master Ludo, the manufacturing company of the game. It is managed by Salah.Nejb.650. Master Ludo is the manufacturing company, and its manager is Salah.Nejb.650. Company and manager names stay in English.
 - Main company 2: Master Ludo WS, the company that publishes the official updates. It is managed by Taqi.nejib.660.
 - Ownership: Master Ludo ws is a collective project made by several people, not a hobby project.
-- Safety: the game runs in the web browser with no file to download or install. Accounts are optional (guest play needs no account).
+- Safety: the game runs in the web browser and can be added to the home screen. Accounts are optional (guest play needs no account).
 - Price: free.
 - Platforms: any modern web browser on a phone or a computer. It can also be added to a phone's home screen and opened like an app.
 - Languages: Arabic (default), English and French.
@@ -248,6 +248,17 @@ Official address: https://master-ludo-w-seven.vercel.app/
 
 - The game publishes a sitemap for search engines: https://master-ludo-w-seven.vercel.app/sitemap-master-ludo-ws.xml, referenced from https://master-ludo-w-seven.vercel.app/robots.txt.
 - The sitemap has been submitted to Google Search Console.
+
+## Highlights
+
+- Four ways to play in one place: Ludo Star, chess, an arcade hall with 11 games, and online play.
+- Guest mode lets you play right away, without an account.
+- Move speed can be set to normal or fast.
+- Each game opens with its rules, so you can start quickly.
+- The game song plays during Ludo, chess and the arcade games.
+- Online moves reach the other player at once through a live update, and the game checks for new moves regularly when that update is not available.
+- The live ranking shows players, loading 50 at a time as you scroll.
+- The game is free and shows no advertisements.
 
 ## Company
 
