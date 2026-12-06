@@ -292,7 +292,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Version 1.0.3.4: search also tries the exact name, the start screen cannot be skipped by touch, a grey note shows the search result
 - Version 1.0.3.3: red messages removed from online, your nickname and avatar show at the top, the official server is used from any page
 - Version 1.0.3.2: red search message removed, search-again button added, search box matches the other boxes
-- Version 1.0.3.1: all Netlify references removed, official link updated, friend search improved
+- Version 1.0.3.1: all old references removed, official link updated, friend search improved
 - Version 3.1: friend search fixed, database update applied, translations on the online screens
 - New version 3.0; the official address is the Vercel link only
 - Fixed the 404 error when searching for friends: the second site now loads the online service, with a clear message if the address does not run it
@@ -327,7 +327,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - The official game music is now your new song, and repeats with no break: its end melts into its start so the player does not notice the loop
 - The song also works offline after the first download, and stops when you leave the game to save battery
 - The music style choice was removed because the game now has one official song
-- The official link is now master-ludo-w-seven.vercel.app (site map, robots file and share cards)
+- The official link was updated (site map, robots file and share cards)
 - Site map fix: the file header had a spelling error that stopped Google from recognizing it
 - Fixed: the online screen said 'no internet connection' for any fault even when you were connected. Now this message shows only if the device is really offline, and otherwise shows the real cause (for example: the game server is not responding)
 - Online sign-in is retried by itself without asking for the password if the server was busy when you signed in
@@ -349,7 +349,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - The log out button also ends the online session
 - The site and online now run on Vercel: the online service API is in the api folder and works with the same database
 - A guest sees one button 'Create new account' with the sentence 'Sign in to play online'
-- The official link is now master-ludo-w.vercel.app
+- The official link was updated
 - The game works offline (the service worker sw.js was restored, it was empty); online works only with internet
 - A guest sees one button 'Create online player account' with a short description, which opens the sign-up screen
 - When you accept a challenge (Ludo or chess) you enter the match directly
@@ -384,8 +384,8 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Music returned to its natural volume, with slightly calmer music in Ludo and chess, and softer dice rolling
 - Guitar music: calm for the calm mode and lively for the lively mode
 - Slightly calmer music in Ludo and chess, and softer dice rolling
-- The official link is now master-ludo-v
-- The official link is now master-ludo-t
+- The official link was updated
+- The official link was updated
 - A fix that lets the Google engine index the game
 - The YouTube and TikTok buttons open the game's new channels
 - The game is now on the new link master-ludo-0
