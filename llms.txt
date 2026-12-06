@@ -259,7 +259,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Each game opens with its rules, so you can start quickly.
 - The game song plays during Ludo, chess and the arcade games.
 - Online moves reach the other player at once through a live update, and the game checks for new moves regularly when that update is not available.
-- The live ranking shows players, loading 50 at a time as you scroll.
+- The live ranking shows players, loading 50 at a time as you scroll, and it has no fixed maximum size.
 - The game is free and shows no advertisements.
 
 ## Quick guide: how to play, step by step
