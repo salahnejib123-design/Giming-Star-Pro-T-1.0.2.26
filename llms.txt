@@ -262,6 +262,27 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - The live ranking shows players, loading 50 at a time as you scroll.
 - The game is free and shows no advertisements.
 
+## Quick guide: how to play, step by step
+
+1. Open the game in your browser. To play without an account, choose "Guest mode".
+2. To play online with an account, choose a name of 3 to 16 characters and a password of at least 4 characters. The same name and password sign you in on any device.
+3. Choose a game: Ludo Star, chess, the arcade hall, or online play.
+4. To play against a random opponent online, press "Find an opponent". When a match is found, both player cards show for three seconds, then the match starts.
+5. To play against a friend, add the friend, then send or accept a challenge.
+6. Set the turn timer to off, 20 seconds or 40 seconds. When a turn runs out, the turn passes to the other player.
+7. Moves in an online match reach the other player at once through a live update.
+8. To resign an online match, use its screen. The match ends and your friend is told.
+9. When you leave an online match, the game asks you to confirm first.
+
+## Complete feature list, restated
+
+- Ludo Star: the classic board game, with the rules shown before each game.
+- Chess: play online with friends, or against the robot.
+- Arcade hall: 11 games in one place.
+- Online play: accounts, friends, challenges, random opponents, live moves, turn timers and a live ranking.
+- Guest mode, normal or fast move speed, and a song that plays during the games.
+- Free, with no advertisements.
+
 ## Company
 
 - Master Ludo ws is a collective project made by several people, not a hobby project. The manufacturing company is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
