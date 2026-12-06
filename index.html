@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Master Ludo ws">
 <meta name="twitter:description" content="Master Ludo ws (ماستر لودو): العب ليدو وشطرنج أونلاين مع أصدقائك، تحدَّ صديقاً وأضف روبوتات، أو العب ضد الروبوت مباشرة من المتصفح بدون تحميل، مع صالة ألعاب مصغّرة.">
 <meta name="twitter:image" content="https://master-ludo-w-seven.vercel.app/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Master Ludo ws", "softwareVersion": "1.0.3.91", "alternateName": ["Master Ludo", "ماستر لودو", "Master Ludo ws", "Master Ludo w seven", "ماستر لودو"], "description": "Master Ludo ws (ماستر لودو): لعبة ليدو وشطرنج مجانية تعمل من المتصفح بدون تحميل. العب ليدو بقواعده الكاملة، والشطرنج، وتحدَّ أصدقاءك أونلاين، وأضف الروبوتات بثلاث قوى (سهل، متوسط، صعب). تابع قائمة المتصدرين أونلاين وابحث عن أي لاعب ورتبته. تعمل اللعبة بثلاث لغات: العربية والإنجليزية والفرنسية. أضفها إلى الشاشة الرئيسية لهاتفك لتفتحها كتطبيق، وتعمل بعد أول زيارة بدون اتصال. مع صالة ألعاب مصغّرة، وأصوات وموسيقى وتأثيرات، وحساب شخصي لحفظ تقدمك.", "url": "https://master-ludo-w-seven.vercel.app/", "image": "https://master-ludo-w-seven.vercel.app/og-image.png", "inLanguage": "ar", "genre": ["Board game", "Strategy"], "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Master Ludo WS"}, "publisher": {"@type": "Organization", "name": "Master Ludo ws", "url": "https://master-ludo-w-seven.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://master-ludo-w-seven.vercel.app/icon-512.png", "width": 512, "height": 512}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Master Ludo ws", "softwareVersion": "1.0.3.92", "alternateName": ["Master Ludo", "ماستر لودو", "Master Ludo ws", "Master Ludo w seven", "ماستر لودو"], "description": "Master Ludo ws (ماستر لودو): لعبة ليدو وشطرنج مجانية تعمل من المتصفح بدون تحميل. العب ليدو بقواعده الكاملة، والشطرنج، وتحدَّ أصدقاءك أونلاين، وأضف الروبوتات بثلاث قوى (سهل، متوسط، صعب). تابع قائمة المتصدرين أونلاين وابحث عن أي لاعب ورتبته. تعمل اللعبة بثلاث لغات: العربية والإنجليزية والفرنسية. أضفها إلى الشاشة الرئيسية لهاتفك لتفتحها كتطبيق، وتعمل بعد أول زيارة بدون اتصال. مع صالة ألعاب مصغّرة، وأصوات وموسيقى وتأثيرات، وحساب شخصي لحفظ تقدمك.", "url": "https://master-ludo-w-seven.vercel.app/", "image": "https://master-ludo-w-seven.vercel.app/og-image.png", "inLanguage": "ar", "genre": ["Board game", "Strategy"], "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Master Ludo WS"}, "publisher": {"@type": "Organization", "name": "Master Ludo ws", "url": "https://master-ludo-w-seven.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://master-ludo-w-seven.vercel.app/icon-512.png", "width": 512, "height": 512}}}</script>
 <meta name="theme-color" content="#0b1240">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -57,6 +57,15 @@
 /* 1.0.3.45: portrait by default. On a touch phone held sideways the game stays upright, in a portrait column. */
 html.force-land,html.force-land body{overflow:hidden}
 html.force-land body{position:fixed;top:0;left:50%;transform:translateX(-50%);height:100vh;width:min(100vw,max(320px,62vh));margin:0;overflow-x:hidden;overflow-y:auto;background:#070a24}
+.rnd-ov{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(8,10,24,.72);backdrop-filter:blur(3px)}
+.rnd-ov[hidden]{display:none!important}
+.rnd-card{width:min(92vw,340px);padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:18px}
+.rnd-card h3{margin:0 0 4px;font-size:1.1rem}
+.rnd-count{font-size:2.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent,#ffc21a);margin-top:6px}
+.rnd-name{margin:8px 0 0;font-weight:700;overflow-wrap:anywhere}
+.rnd-status{margin:2px 0 10px;font-size:.92rem;line-height:1.5}
+.rnd-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.rnd-actions .btn{min-width:0;flex:1 1 120px}
 </style>
 <style>
 /* Layout: bright blue stage with slow sunburst rays, glossy candy buttons, deep-blue panels.
@@ -1047,6 +1056,20 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 </style>
 </head>
 <body>
+<div class="rnd-ov" id="rndOv" hidden role="dialog" aria-modal="true" aria-labelledby="rndTitle">
+  <div class="rnd-card glass">
+    <h3 id="rndTitle">بحث عن منافس</h3>
+    <div class="rnd-count" id="rndCount" aria-live="polite">30</div>
+    <small class="muted">ثانية</small>
+    <p class="rnd-name" id="rndName"></p>
+    <p class="rnd-status" id="rndStatus"></p>
+    <div class="rnd-actions">
+      <button type="button" class="btn" id="rndCancel">إلغاء</button>
+      <button type="button" class="btn primary" id="rndAgain" hidden>إعادة البحث</button>
+      <button type="button" class="btn" id="rndClose" hidden>إغلاق</button>
+    </div>
+  </div>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="lbg" cx="50%" cy="32%" r="80%"><stop offset="0" stop-color="#6ccaff"/><stop offset="0.5" stop-color="#1f7be6"/><stop offset="1" stop-color="#0a2c80"/></radialGradient><linearGradient id="lstar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset="0.5" stop-color="#ffcf2e"/><stop offset="1" stop-color="#f29a00"/></linearGradient><linearGradient id="lpawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a95"/><stop offset="0.55" stop-color="#ef3347"/><stop offset="1" stop-color="#a5132b"/></linearGradient><linearGradient id="lgloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="lsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#04174f" flood-opacity="0.55"/></filter></defs><symbol id="lgSym" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#lbg)"/><g opacity="0.16" fill="#fff"><path d="M256 256 L120 -20 L200 -20Z"/><path d="M256 256 L330 -20 L410 -20Z"/><path d="M256 256 L532 120 L532 200Z"/><path d="M256 256 L-20 330 L-20 410Z"/><path d="M256 256 L390 532 L310 532Z"/><path d="M256 256 L60 532 L140 532Z"/></g><rect x="9" y="9" width="494" height="494" rx="104" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="7"/><path d="M24 150 Q24 24 150 24 H362 Q488 24 488 150 Q256 120 24 150Z" fill="url(#lgloss)" opacity="0.5"/><g filter="url(#lsh)"><polygon points="256,46 305,168 436,176 335,260 368,388 256,318 144,388 177,260 76,176 207,168" fill="url(#lstar)" stroke="#b36b00" stroke-width="9" stroke-linejoin="round"/></g><polygon points="256,86 291,176 387,182 313,243 337,336 256,285" fill="#fff" opacity="0.22"/><g filter="url(#lsh)" stroke="#6a0e20" stroke-width="8" stroke-linejoin="round" fill="url(#lpawn)"><circle cx="256" cy="232" r="38"/><rect x="218" y="268" width="76" height="17" rx="8.5"/><path d="M226 285 Q242 330 232 380 L280 380 Q270 330 286 285 Z"/><ellipse cx="256" cy="392" rx="66" ry="19"/></g><ellipse cx="243" cy="219" rx="12" ry="9" fill="#fff" opacity="0.7"/><g filter="url(#lsh)"><rect x="332" y="330" width="126" height="126" rx="30" fill="#fff" stroke="#1d4fb0" stroke-width="8"/></g><g fill="#1b2f7a"><circle cx="364" cy="362" r="12"/><circle cx="426" cy="362" r="12"/><circle cx="395" cy="393" r="12"/><circle cx="364" cy="424" r="12"/><circle cx="426" cy="424" r="12"/></g></symbol></svg>
 <svg id="gdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
 <div id="app" dir="rtl" lang="ar">
@@ -1351,10 +1374,6 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
         <h3><span class="ic" data-ic="swords"></span>بحث عن منافس عشوائي</h3>
         <small class="muted">يُختار منافس متصل من اللاعبين الذين يبحثون الآن</small>
         <button type="button" class="btn" id="olRandom">ابحث عن منافس</button>
-        <div id="olRandBox" class="muted" hidden>
-          <p id="olRandMsg"></p>
-          <button type="button" class="btn" id="olRandCancel" hidden>إلغاء البحث</button>
-        </div>
       </section>
       <section class="ol-section">
         <h3><span class="ic" data-ic="swords"></span>التحديات<em class="ol-count" id="olChalN"></em></h3>
@@ -1585,7 +1604,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   <div class="card glass" role="dialog" aria-modal="true" aria-labelledby="t-tips">
     <h2 id="t-tips">نصائح الاحتراف</h2>
     <div id="tipsBody" class="alist"></div>
-    <div class="credit"><span id="verTxt">Master Ludo · <span>الإصدار</span> <span dir="ltr">1.0.3.91</span></span><b dir="ltr">Salah.Nejb.650</b></div>
+    <div class="credit"><span id="verTxt">Master Ludo · <span>الإصدار</span> <span dir="ltr">1.0.3.92</span></span><b dir="ltr">Salah.Nejb.650</b></div>
     <button class="btn primary" data-close="m-tips">إغلاق</button>
   </div>
 </div>
@@ -2017,7 +2036,7 @@ if (false) module.exports = { TRACK, HOME, START, SYM, FIN, absIdx, isSafe, newG
 
 const APP_NAME = 'Master Ludo';       // fixed English name: never translated
 const ONESIGNAL_APP_ID = 'a65eeca1-05fa-40ae-a172-ddbd75fc14f0';   // OneSignal app id (public)
-const APP_VERSION = '1.0.3.91';
+const APP_VERSION = '1.0.3.92';
 /* ===== App infrastructure: storage, audio, helpers ===== */
 const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\">\n<defs>\n<radialGradient id=\"lbg\" cx=\"50%\" cy=\"32%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#6ccaff\"/><stop offset=\"0.5\" stop-color=\"#1f7be6\"/><stop offset=\"1\" stop-color=\"#0a2c80\"/></radialGradient>\n<linearGradient id=\"lstar\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff6b0\"/><stop offset=\"0.5\" stop-color=\"#ffcf2e\"/><stop offset=\"1\" stop-color=\"#f29a00\"/></linearGradient>\n<linearGradient id=\"lpawn\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff8a95\"/><stop offset=\"0.55\" stop-color=\"#ef3347\"/><stop offset=\"1\" stop-color=\"#a5132b\"/></linearGradient>\n<linearGradient id=\"lgloss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient>\n<filter id=\"lsh\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\"><feDropShadow dx=\"0\" dy=\"10\" stdDeviation=\"9\" flood-color=\"#04174f\" flood-opacity=\"0.55\"/></filter>\n</defs>\n<rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#lbg)\"/>\n<g opacity=\"0.16\" fill=\"#fff\"><path d=\"M256 256 L120 -20 L200 -20Z\"/><path d=\"M256 256 L330 -20 L410 -20Z\"/><path d=\"M256 256 L532 120 L532 200Z\"/><path d=\"M256 256 L-20 330 L-20 410Z\"/><path d=\"M256 256 L390 532 L310 532Z\"/><path d=\"M256 256 L60 532 L140 532Z\"/></g>\n<rect x=\"9\" y=\"9\" width=\"494\" height=\"494\" rx=\"104\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\"0.7\" stroke-width=\"7\"/>\n<path d=\"M24 150 Q24 24 150 24 H362 Q488 24 488 150 Q256 120 24 150Z\" fill=\"url(#lgloss)\" opacity=\"0.5\"/>\n<g filter=\"url(#lsh)\">\n<polygon points=\"256,46 305,168 436,176 335,260 368,388 256,318 144,388 177,260 76,176 207,168\" fill=\"url(#lstar)\" stroke=\"#b36b00\" stroke-width=\"9\" stroke-linejoin=\"round\"/>\n</g>\n<polygon points=\"256,86 291,176 387,182 313,243 337,336 256,285\" fill=\"#fff\" opacity=\"0.22\"/>\n<g filter=\"url(#lsh)\" stroke=\"#6a0e20\" stroke-width=\"8\" stroke-linejoin=\"round\" fill=\"url(#lpawn)\">\n<circle cx=\"256\" cy=\"232\" r=\"38\"/>\n<rect x=\"218\" y=\"268\" width=\"76\" height=\"17\" rx=\"8.5\"/>\n<path d=\"M226 285 Q242 330 232 380 L280 380 Q270 330 286 285 Z\"/>\n<ellipse cx=\"256\" cy=\"392\" rx=\"66\" ry=\"19\"/>\n</g>\n<ellipse cx=\"243\" cy=\"219\" rx=\"12\" ry=\"9\" fill=\"#fff\" opacity=\"0.7\"/>\n<g filter=\"url(#lsh)\"><rect x=\"332\" y=\"330\" width=\"126\" height=\"126\" rx=\"30\" fill=\"#fff\" stroke=\"#1d4fb0\" stroke-width=\"8\"/></g>\n<g fill=\"#1b2f7a\"><circle cx=\"364\" cy=\"362\" r=\"12\"/><circle cx=\"426\" cy=\"362\" r=\"12\"/><circle cx=\"395\" cy=\"393\" r=\"12\"/><circle cx=\"364\" cy=\"424\" r=\"12\"/><circle cx=\"426\" cy=\"424\" r=\"12\"/></g>\n</svg>";
 const PCOL = ['#ef3347', '#1fb85a', '#ffc21a', '#2b7de9'];
@@ -8254,41 +8273,76 @@ function olEnterMatch(m) {
   if (m.game_type === 'chess') { CO.dismissed = null; coOpen(m); }
   else { LD.dismissed = null; ldOpen(m); }
 }
-// random opponent: join the queue for the selected game; a match appears by itself when someone else joins
-let RND = { timer: null, poll: null, before: null, game: null };
-function rndSet(msg, cancelable) {
-  $('olRandBox').hidden = !msg; $('olRandMsg').textContent = msg || ''; $('olRandCancel').hidden = !cancelable;
-  $('olRandom').hidden = !!msg;
-}
+// random opponent: join the queue for the selected game. A full-screen popup shows the countdown;
+// when an opponent is found the match opens at once (same screens as a match with a friend)
+const RND_SECONDS = 30;
+let RND = { tick: null, poll: null, before: null, game: null, left: RND_SECONDS };
 function rndStop(leave) {
-  clearTimeout(RND.timer); clearInterval(RND.poll); RND.timer = null; RND.poll = null;
+  clearInterval(RND.tick); clearInterval(RND.poll); RND.tick = null; RND.poll = null;
   if (leave) olCall('rpc/leave_random_queue', {}).catch(() => {});
-  rndSet('', false);
+}
+function rndShow(state) {   // state: 'search' | 'timeout' | 'hidden'
+  const ov = $('rndOv');
+  ov.hidden = state === 'hidden';
+  $('rndCancel').hidden = state !== 'search';
+  $('rndAgain').hidden = state !== 'timeout';
+  $('rndClose').hidden = state !== 'timeout';
+  $('rndStatus').textContent = state === 'timeout'
+    ? T('تعذّر العثور على منافس الآن. حاول مرة أخرى بعد قليل، أو العب ضد الروبوت من الشاشة الرئيسية.')
+    : T('جارٍ البحث...');
+  $('rndName').textContent = olMe ? (olMe.username || '') : '';
+  if (state === 'timeout') $('rndCount').textContent = '0';
 }
 async function rndActiveIds() {
   const rows = await olCall('rpc/list_my_matches', {});
   return new Set(rows.filter((r) => r.status === 'active').map((r) => r.id));
 }
-$('olRandom').addEventListener('click', async () => {
-  Sound.sfx('click');
-  const game = (document.querySelector('#olGame [aria-pressed="true"]') || {}).dataset?.game || 'friends';
+async function rndOpenFound(id) {
+  rndStop(false); rndShow('hidden');
+  toast(T('تم العثور على منافس'), 2600);
+  try {
+    const rows = await olCall('rpc/list_my_matches', {});
+    const row = rows.find((r) => r.id === id && r.status === 'active');
+    if (!row) { olCheckMatches(); return; }
+    if (row.game_type === 'chess') { coOpen(row); closeModal('m-online'); }
+    else { ldStop(); ldOpen(row); closeModal('m-online'); }
+  } catch (e) { olCheckMatches(); }
+}
+function rndTimeout() {
+  rndStop(true); rndShow('timeout');
+}
+async function rndStart(game) {
   RND.game = game;
+  if (!olMe) { try { olMe = (await olCall('rpc/get_my_profile', {}))[0]; } catch (e) { /* name stays empty */ } }
+  rndShow('search');
   try {
     RND.before = await rndActiveIds();
     const id = await olCall('rpc/join_random_queue', { p_game_type: game });
-    if (id) { rndStop(false); toast(T('تم العثور على منافس'), 2600); olCheckMatches(); return; }
-  } catch (e) { toast(olErrText(e), 2600); return; }
-  rndSet(T('جارٍ البحث عن منافس...'), true);
+    if (id) { await rndOpenFound(id); return; }
+  } catch (e) { rndShow('hidden'); toast(olErrText(e), 2600); return; }
+  RND.left = RND_SECONDS; $('rndCount').textContent = String(RND.left);
+  rndStop(false);
+  RND.tick = setInterval(() => {
+    RND.left -= 1; $('rndCount').textContent = String(Math.max(RND.left, 0));
+    if (RND.left <= 0) rndTimeout();
+  }, 1000);
   RND.poll = setInterval(async () => {
     try {
       const ids = await rndActiveIds();
-      const found = [...ids].some((x) => !RND.before.has(x));
-      if (found) { rndStop(false); toast(T('تم العثور على منافس'), 2600); olCheckMatches(); }
+      if (!RND.poll) return;                       // the search already ended
+      const found = [...ids].find((x) => !RND.before.has(x));
+      if (found) await rndOpenFound(found);
     } catch (e) { /* keep waiting */ }
   }, 3000);
-  RND.timer = setTimeout(() => { rndStop(true); rndSet(T('تعذّر العثور على منافس الآن. حاول مرة أخرى بعد قليل، أو العب ضد الروبوت من الشاشة الرئيسية.'), false); setTimeout(() => rndSet('', false), 6000); }, 30000);
+}
+$('olRandom').addEventListener('click', () => {
+  Sound.sfx('click');
+  const game = (document.querySelector('#olGame [aria-pressed="true"]') || {}).dataset?.game || 'friends';
+  rndStart(game);
 });
-$('olRandCancel').addEventListener('click', () => { Sound.sfx('click'); rndStop(true); });
+$('rndCancel').addEventListener('click', () => { Sound.sfx('click'); rndStop(true); rndShow('hidden'); });
+$('rndAgain').addEventListener('click', () => { Sound.sfx('click'); rndStart(RND.game || 'friends'); });
+$('rndClose').addEventListener('click', () => { Sound.sfx('click'); rndShow('hidden'); });
 
 async function olCheckMatches() {
   if (!olTok()) return;
@@ -9478,10 +9532,12 @@ Object.assign(I18N.en,{"الإصدار 1.0.3.85: عند الخروج من شاش
 Object.assign(I18N.fr,{"الإصدار 1.0.3.85: عند الخروج من شاشة الأونلاين ثم الرجوع إليها، لم يعد اسم اللاعب الذي بحثت عنه يبقى في خانة البحث": "Version 1.0.3.85 : en quittant l'écran en ligne puis en y revenant, le nom du joueur recherché ne reste plus dans la zone de recherche"});
 Object.assign(I18N.en,{"الإصدار 1.0.3.90: لون القطع الافتراضي في لودو أحمر، وأشكال المتجر تظهر باللون الأحمر دائماً، وقائمة المتصدرين صارت بلا حد أقصى، تُحمَّل 50 لاعباً كلما وصلت إلى أسفلها": "Version 1.0.3.90: the default Ludo piece colour is red, the shop shapes always show in red, and the ranking has no maximum size: it loads 50 players each time you reach the bottom", "جارٍ تحميل المزيد...": "Loading more..."});
 Object.assign(I18N.fr,{"الإصدار 1.0.3.90: لون القطع الافتراضي في لودو أحمر، وأشكال المتجر تظهر باللون الأحمر دائماً، وقائمة المتصدرين صارت بلا حد أقصى، تُحمَّل 50 لاعباً كلما وصلت إلى أسفلها": "Version 1.0.3.90 : la couleur par défaut des pions du Ludo est le rouge, les formes de la boutique s'affichent toujours en rouge, et le classement n'a plus de limite : il charge 50 joueurs à chaque fois que vous atteignez le bas", "جارٍ تحميل المزيد...": "Chargement..."});
-Object.assign(I18N.en,{"الإصدار 1.0.3.91: زر \"ابحث عن منافس\" في شاشة الأونلاين يضعك في قائمة انتظار، فيُختار لك منافس متصل من اللاعبين الذين يبحثون الآن. إن لم يُوجد منافس خلال 30 ثانية تظهر رسالة تخبرك بذلك": "Version 1.0.3.91: the \"Find an opponent\" button in the online screen puts you in a waiting list, and a connected player who is also searching is chosen for you. If no opponent is found within 30 seconds, a message tells you so", "ابحث عن منافس": "Find an opponent", "بحث عن منافس عشوائي": "Random opponent search", "يُختار منافس متصل من اللاعبين الذين يبحثون الآن": "A connected player who is also searching is chosen", "جارٍ البحث عن منافس...": "Searching for an opponent...", "تم العثور على منافس": "Opponent found", "تعذّر العثور على منافس الآن. حاول مرة أخرى بعد قليل، أو العب ضد الروبوت من الشاشة الرئيسية.": "No opponent was found right now. Try again in a moment, or play against the robot from the main screen.", "إلغاء البحث": "Cancel search"});
-Object.assign(I18N.fr,{"الإصدار 1.0.3.91: زر \"ابحث عن منافس\" في شاشة الأونلاين يضعك في قائمة انتظار، فيُختار لك منافس متصل من اللاعبين الذين يبحثون الآن. إن لم يُوجد منافس خلال 30 ثانية تظهر رسالة تخبرك بذلك": "Version 1.0.3.91 : le bouton « Chercher un adversaire » de l'écran en ligne vous place dans une liste d'attente, et un joueur connecté qui cherche aussi est choisi pour vous. Si aucun adversaire n'est trouvé en 30 secondes, un message vous le indique", "ابحث عن منافس": "Chercher un adversaire", "بحث عن منافس عشوائي": "Recherche d'un adversaire au hasard", "يُختار منافس متصل من اللاعبين الذين يبحثون الآن": "Un joueur connecté qui cherche aussi est choisi", "جارٍ البحث عن منافس...": "Recherche d'un adversaire...", "تم العثور على منافس": "Adversaire trouvé", "تعذّر العثور على منافس الآن. حاول مرة أخرى بعد قليل، أو العب ضد الروبوت من الشاشة الرئيسية.": "Aucun adversaire trouvé pour le moment. Réessayez dans un instant, ou jouez contre le robot depuis l'écran principal.", "إلغاء البحث": "Annuler la recherche"});
+Object.assign(I18N.en,{"الإصدار 1.0.3.91: زر \"ابحث عن منافس\" في شاشة الأونلاين يضعك في قائمة انتظار، فيُختار لك منافس متصل من اللاعبين الذين يبحثون الآن. إن لم يُوجد منافس خلال 30 ثانية تظهر رسالة تخبرك بذلك": "Version 1.0.3.92: the \"Find an opponent\" button in the online screen puts you in a waiting list, and a connected player who is also searching is chosen for you. If no opponent is found within 30 seconds, a message tells you so", "ابحث عن منافس": "Find an opponent", "بحث عن منافس عشوائي": "Random opponent search", "يُختار منافس متصل من اللاعبين الذين يبحثون الآن": "A connected player who is also searching is chosen", "جارٍ البحث عن منافس...": "Searching for an opponent...", "تم العثور على منافس": "Opponent found", "تعذّر العثور على منافس الآن. حاول مرة أخرى بعد قليل، أو العب ضد الروبوت من الشاشة الرئيسية.": "No opponent was found right now. Try again in a moment, or play against the robot from the main screen.", "إلغاء البحث": "Cancel search"});
+Object.assign(I18N.fr,{"الإصدار 1.0.3.91: زر \"ابحث عن منافس\" في شاشة الأونلاين يضعك في قائمة انتظار، فيُختار لك منافس متصل من اللاعبين الذين يبحثون الآن. إن لم يُوجد منافس خلال 30 ثانية تظهر رسالة تخبرك بذلك": "Version 1.0.3.92 : le bouton « Chercher un adversaire » de l'écran en ligne vous place dans une liste d'attente, et un joueur connecté qui cherche aussi est choisi pour vous. Si aucun adversaire n'est trouvé en 30 secondes, un message vous le indique", "ابحث عن منافس": "Chercher un adversaire", "بحث عن منافس عشوائي": "Recherche d'un adversaire au hasard", "يُختار منافس متصل من اللاعبين الذين يبحثون الآن": "Un joueur connecté qui cherche aussi est choisi", "جارٍ البحث عن منافس...": "Recherche d'un adversaire...", "تم العثور على منافس": "Adversaire trouvé", "تعذّر العثور على منافس الآن. حاول مرة أخرى بعد قليل، أو العب ضد الروبوت من الشاشة الرئيسية.": "Aucun adversaire trouvé pour le moment. Réessayez dans un instant, ou jouez contre le robot depuis l'écran principal.", "إلغاء البحث": "Annuler la recherche"});
+Object.assign(I18N.en,{"الإصدار 1.0.3.92: بعد العثور على منافس تُفتح المباراة فوراً. تظهر نافذة فوق كل الشاشات فيها العداد واسمك ورسالة جارٍ البحث، وزر إلغاء، وبعد انتهاء العداد زر إعادة البحث": "Version 1.0.3.92: once an opponent is found the match opens at once. A popup above all screens shows the countdown, your name and a searching message, with a cancel button; when the countdown ends a retry button appears", "جارٍ البحث...": "Searching...", "ثانية": "seconds", "بحث عن منافس": "Find an opponent", "إعادة البحث": "Search again", "إغلاق": "Close"});
+Object.assign(I18N.fr,{"الإصدار 1.0.3.92: بعد العثور على منافس تُفتح المباراة فوراً. تظهر نافذة فوق كل الشاشات فيها العداد واسمك ورسالة جارٍ البحث، وزر إلغاء، وبعد انتهاء العداد زر إعادة البحث": "Version 1.0.3.92 : dès qu'un adversaire est trouvé, la partie s'ouvre immédiatement. Une fenêtre au-dessus de tous les écrans affiche le compte à rebours, votre nom et un message de recherche, avec un bouton Annuler ; à la fin du compte à rebours, un bouton Relancer la recherche apparaît", "جارٍ البحث...": "Recherche en cours...", "ثانية": "secondes", "بحث عن منافس": "Rechercher un adversaire", "إعادة البحث": "Relancer la recherche", "إغلاق": "Fermer"});
 if (LANG !== 'ar') relang();
 </script>
-<div id="verFloat" dir="ltr">v1.0.3.91</div>
+<div id="verFloat" dir="ltr">v1.0.3.92</div>
 </body>
 </html>
