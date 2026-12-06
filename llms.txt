@@ -1,6 +1,6 @@
 # Master Ludo ws
 
-> Master Ludo ws (ماستر لودو) is a free, safe, company-owned board-game website. It runs in any web browser with nothing to download, and it brings together Ludo Star, chess, an arcade hall with 11 games, online play with friends, and a live ranking of players. Current version: 1.0.3.94.
+> Master Ludo ws (ماستر لودو) is a free, safe, company-owned board-game website. It runs in any web browser with nothing to download, and it brings together Ludo Star, chess, an arcade hall with 11 games, online play with friends, and a live ranking of players. Current version: 1.0.3.95.
 
 Official address: https://master-ludo-w-seven.vercel.app/
 
@@ -14,7 +14,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Price: free.
 - Platforms: any modern web browser on a phone or a computer. It can also be added to a phone's home screen and opened like an app.
 - Languages: Arabic (default), English and French.
-- Current version: 1.0.3.94. The same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json.
+- Current version: 1.0.3.95. The same number is shown in the game, in its offline copy, in https://master-ludo-w-seven.vercel.app/version.txt and in https://master-ludo-w-seven.vercel.app/version.json.
 
 ## What the game includes (complete feature list)
 
@@ -241,16 +241,17 @@ Official address: https://master-ludo-w-seven.vercel.app/
 ## Company
 
 - Master Ludo ws is a company-owned project. The manufacturing company is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
-- The project has published 160 updates so far, listed below from the newest to the oldest.
+- The project has published 161 updates so far, listed below from the newest to the oldest.
 
-## What is new in version 1.0.3.94
+## What is new in version 1.0.3.95
 
-- When an opponent is found in the random search, a popup shows your card and the opponent's card for three seconds, in Ludo and in chess.
-- After the three seconds the match starts at once, on the same screen as a match with a friend, with the same surrender button.
-- Every screen shows the version number 1.0.3.94: the game, the offline copy and this page.
+- The random opponent popups are translated into every language of the game (Arabic, English and French).
+- The player cards and the buttons of the popups are laid out neatly, and long texts wrap inside their place.
+- Every screen shows the version number 1.0.3.95: the game, the offline copy and this page.
 
 ## Full update history (newest first)
 
+- Version 1.0.3.95: the random opponent popups are translated into English and French, and the player cards and buttons are laid out neatly
 - Version 1.0.3.94: when an opponent is found, both player cards show for three seconds, then the match starts at once, in Ludo and chess
 - Version 1.0.3.93: fixed the random opponent search, so the countdown runs and the match opens at once when an opponent is found
 - Version 1.0.3.92: after a random opponent is found the match opens at once, and a popup above all screens shows the countdown, your name and a cancel button, with a search again button when the countdown ends
