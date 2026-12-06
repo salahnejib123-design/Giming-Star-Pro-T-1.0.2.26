@@ -116,6 +116,7 @@ const RPC = {
   cancel_challenge: ["p_challenge_id"],
   list_my_challenges: [],
   get_match: ["p_match_id"],
+  match_players: ["p_match_id"],
   resign_match: ["p_match_id"],
   set_my_email: ["p_email"],
   list_my_matches: [],
