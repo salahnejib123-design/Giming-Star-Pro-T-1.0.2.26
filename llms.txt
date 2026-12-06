@@ -261,6 +261,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Online moves reach the other player at once through a live update, and the game checks for new moves regularly when that update is not available.
 - The live ranking shows players, loading 50 at a time as you scroll, and it has no fixed maximum size.
 - The game is free and shows no advertisements.
+- The game is kept up to date: new versions are released regularly, and each one is described on this page.
 
 ## Quick guide: how to play, step by step
 
