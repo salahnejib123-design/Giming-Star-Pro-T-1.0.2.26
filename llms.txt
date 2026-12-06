@@ -227,7 +227,7 @@ Official address: https://master-ludo-w-seven.vercel.app/
 ## Company
 
 - Master Ludo ws is a company-owned project. The manufacturing company is Master Ludo, and the official updates are published by Master Ludo WS, as described above.
-- The project has published 157 updates so far, listed below from the newest to the oldest.
+- The project has published 156 updates so far, listed below from the newest to the oldest.
 
 ## What is new in version 1.0.3.90
 
@@ -278,7 +278,6 @@ Official address: https://master-ludo-w-seven.vercel.app/
 - Version 1.0.3.22: online has three sections (Friends, Friend requests, Account) and always starts with Friends, challenges are inside Friends, five languages are shown as buttons (العربية, English, Français, Español, 한국어) with full Spanish and Korean translation, and online Ludo moves are faster
 - Version 1.0.3.21: the splash screen lasts 7 seconds, language choice uses five planets (العربية, English, Français, Español, 한국어) with a selection window and cancel and done buttons, online sections (Challenges, Requests, My friends, My account) remember the last section, chess ending plays a win or loss sound right away, chess and online moves are faster, and the game description is clearer
 - Version 1.0.3.20: completed the English and French translation of the nickname choice sentence and the copy and share name buttons
-- Version 1.0.3.19: the site map (sitemap) is updated to include the official link with today’s date, so search engines can read it
 - Version 1.0.3.18: leaving an online chess match means resigning, your friend is told and the match ends for good, the online chess screen stays visible to both sides, and any new challenge or accepted match ends the previous one
 - Version 1.0.3.17: leaving an online match means resigning and the friend is informed, the match cannot be reopened, and if it was against robots your friend completes it or ends it for good, and a new challenge ends any remaining match
 - Version 1.0.3.16: in a Ludo challenge against robots you choose the number of robots and their strength (easy, medium, hard), then press send challenge, your friend sees the number and strength before accepting, and the strength applies to the robots in the match
