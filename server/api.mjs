@@ -7,6 +7,7 @@
 import pg from "pg";
 import { Chess } from "chess.js";
 import crypto from "node:crypto";
+import { pushTo, TEXTS } from "./push.mjs";
 
 // Supabase Postgres. DATABASE_URL is set in the Vercel project's environment variables (never in code).
 const pool = new pg.Pool({
@@ -127,6 +128,59 @@ async function callRpc(client, name, body) {
   const args = params.map((p, i) => `$${i + 1}`).join(", ");
   const values = params.map((p) => body[p.slice(2)] ?? body[p]);
   const { rows } = await client.query(`SELECT * FROM ${name}(${args})`, values);
+  return rows;
+}
+
+// Phone notifications after a player action (1.0.4.10 and later): sent to the other player through OneSignal.
+// Never changes the answer: any problem here is ignored.
+async function nameOf(id) {
+  const { rows } = await pool.query("SELECT username FROM profiles WHERE id = $1", [id]);
+  return rows[0]?.username ?? "";
+}
+async function beforeRpc(uid, name, body) {
+  try {
+    if (name === "remove_friend") {   // a still-pending request that the sender takes back
+      const { rows } = await pool.query("SELECT 1 FROM friendships WHERE user_a = $1 AND user_b = $2 AND status = 'pending'", [uid, body.friend ?? body.p_friend]);
+      return { cancelRequest: rows.length > 0 };
+    }
+  } catch (e) { /* ignored */ }
+  return {};
+}
+async function afterRpc(uid, name, body, rows, pre) {
+  try {
+    const out = rows?.[0] ? Object.values(rows[0])[0] : null;
+    if (name === "send_friend_request" || name === "add_friend_by_id") {
+      let target = body.user ?? body.p_user;
+      if (name === "send_friend_request") {
+        const r = await pool.query("SELECT id FROM profiles WHERE friend_code = upper(trim($1))", [String(body.friend_code ?? body.p_friend_code ?? "")]);
+        target = r.rows[0]?.id;
+      }
+      if (!target) return;
+      const me = await nameOf(uid);
+      if (out === "pending") await pushTo(target, TEXTS.friendRequest(me), { topic: `fr-${uid}`, kind: "friend_request" });
+      else if (out === "accepted") await pushTo(target, TEXTS.friendAccepted(me), { topic: `fr-${target}`, kind: "friend_accepted" });
+    } else if (name === "respond_friend_request" && out === "accepted") {
+      await pushTo(body.requester ?? body.p_requester, TEXTS.friendAccepted(await nameOf(uid)), { topic: `fr-${body.requester ?? body.p_requester}`, kind: "friend_accepted" });
+    } else if (name === "remove_friend" && pre?.cancelRequest) {
+      await pushTo(body.friend ?? body.p_friend, TEXTS.friendCancelled(await nameOf(uid)), { topic: `fr-${uid}`, ttl: 3600, kind: "friend_cancelled" });
+    } else if (name === "create_challenge") {
+      const id = out, to = body.to_user ?? body.p_to_user;
+      await pushTo(to, TEXTS.challenge(await nameOf(uid), body.game_type ?? body.p_game_type), { topic: `ch-${id}`, ttl: 30, kind: "challenge" });
+    } else if (["accept_challenge", "decline_challenge", "cancel_challenge"].includes(name)) {
+      const id = body.challenge_id ?? body.p_challenge_id;
+      const { rows: c } = await pool.query("SELECT from_user, to_user FROM challenges WHERE id = $1", [id]);
+      if (!c[0]) return;
+      const me = await nameOf(uid);
+      if (name === "cancel_challenge") await pushTo(c[0].to_user, TEXTS.challengeCancelled(me), { topic: `ch-${id}`, ttl: 3600, kind: "challenge_cancelled" });
+      else if (name === "accept_challenge") await pushTo(c[0].from_user, TEXTS.challengeAccepted(me), { topic: `ch-${id}`, ttl: 120, kind: "challenge_accepted" });
+      else await pushTo(c[0].from_user, TEXTS.challengeDeclined(me), { topic: `ch-${id}`, ttl: 3600, kind: "challenge_declined" });
+    }
+  } catch (e) { console.error("after rpc", String(e?.message ?? e)); }
+}
+async function runRpc(uid, name, body) {
+  const pre = await beforeRpc(uid, name, body);
+  const rows = await asPlayer(uid, (client) => callRpc(client, name, body));
+  await afterRpc(uid, name, body, rows, pre);
   return rows;
 }
 
@@ -290,15 +344,14 @@ export default async (req) => {
       const b = await req.json().catch(() => ({}));
       const name = String(b.name ?? "");
       if (!Object.prototype.hasOwnProperty.call(RPC, name)) return json(404, { error: "unknown_rpc" });
-      return json(200, await asPlayer(uid, (client) => callRpc(client, name, b)));
+      return json(200, await runRpc(uid, name, b));
     }
 
     if (path.startsWith("rpc/") && req.method === "POST") {
       const name = path.slice(4);
       if (!(name in RPC)) return json(404, { error: "unknown_rpc" });
       const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
-      const rows = await asPlayer(uid, (client) => callRpc(client, name, body));
-      return json(200, rows);
+      return json(200, await runRpc(uid, name, body));
     }
 
     return json(404, { error: "not_found" });

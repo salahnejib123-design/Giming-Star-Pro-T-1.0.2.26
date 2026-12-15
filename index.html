@@ -7628,12 +7628,12 @@ $('cpSave').addEventListener('click', async () => {
   } catch (e) { $('cpMsg').textContent = olErrText(e); }
   finally { $('cpSave').disabled = false; }
 });
-$('btnLogout').addEventListener('click', () => { Sound.sfx('click'); chAsk(T('تسجيل الخروج'), T('هل تريد تسجيل الخروج من اللعبة؟'), T('تسجيل الخروج'), () => { store.del('gs_session'); store.del('gs_online_token'); store.del('gs_online_cred'); closeModal('m-settings'); show('s-login'); }); });
+$('btnLogout').addEventListener('click', () => { Sound.sfx('click'); chAsk(T('تسجيل الخروج'), T('هل تريد تسجيل الخروج من اللعبة؟'), T('تسجيل الخروج'), () => { osUnlink(); store.del('gs_session'); store.del('gs_online_token'); store.del('gs_online_cred'); closeModal('m-settings'); show('s-login'); }); });
 // 1.0.3.50: permanent account deletion; local data is cleared only after the server confirms
 $('btnDelAcc').addEventListener('click', () => { Sound.sfx('click'); chAsk(T('حذف الحساب'), T('هل تريد حذف هذا الحساب؟'), T('نعم'), async () => {
   try { await olCall('delete-account', {}); }
   catch (e) { toast(T('تعذّر حذف الحساب الآن. حاول لاحقاً.'), 3000); return; }
-  store.del('gs_session'); store.del('gs_online_token'); store.del('gs_online_cred'); closeModal('m-settings'); show('s-login'); toast(T('تم حذف الحساب نهائياً.'), 3000);
+  osUnlink(); store.del('gs_session'); store.del('gs_online_token'); store.del('gs_online_cred'); closeModal('m-settings'); show('s-login'); toast(T('تم حذف الحساب نهائياً.'), 3000);
 }); });
 
 /* ---------- online: accounts, friends and challenges (needs internet) ---------- */
@@ -7852,7 +7852,7 @@ async function olRefresh() {
   if ($('m-online').hidden) { clearInterval(olTimer); clearInterval(olHb); return; }
   try {
     const prof = await olCall('rpc/get_my_profile', {});              // 1.0.2.99: name and friend code first, on their own
-    olMe = prof[0];
+    olMe = prof[0]; osLink();
     $('olName').textContent = olMe.username;
     $('olCode').textContent = olMe.friend_code;
     $('olAv').innerHTML = store.get('gs_avatar', 'person') === 'robot' ? AV_ROBOT : AV_PERSON;
@@ -8024,7 +8024,7 @@ $('olCopyName').addEventListener('click', async () => {
 });
 $('olLogout').addEventListener('click', async () => {
   try { await olCall('logout', {}); } catch (e) { /* offline: local logout still works */ }
-  store.del('gs_online_token'); olShowAuth(true); olMsg('');
+  store.del('gs_online_token'); olMe = null; osUnlink(); olShowAuth(true); olMsg('');
 });
 document.querySelectorAll('#m-online [data-av]').forEach((b) => b.addEventListener('click', () => {
   const kind = b.dataset.av; store.set('gs_avatar', kind); olPaintAv();
@@ -8298,7 +8298,8 @@ async function olAnswerRequest(id, accept) {
 function olNotify(chal, friends) {
   const boot = !OL_BOOTED; OL_BOOTED = true;
   const nowS = Date.now() + OL_SKEW;
-  const add = (key, item) => { if (OL_SEEN.has(key)) return; OL_SEEN.add(key); if (!boot) olInvPush(item); };
+  const live = new Set();           // requests and challenges that still wait for an answer
+  const add = (key, item, waiting) => { if (waiting) { live.add(key); item.waitKey = key; } if (OL_SEEN.has(key)) return; OL_SEEN.add(key); if (!boot || waiting) olInvPush(item); };
   chal.forEach((c) => {
     const until = Date.parse(c.expires_at) - OL_SKEW;
     if (olMe && c.to_user === olMe.id && c.status === 'pending' && until > nowS) {
@@ -8306,7 +8307,7 @@ function olNotify(chal, friends) {
         title: T('تحدٍّ جديد'), text: T('{n} يدعوك لمباراة {g}', { n: olNm(c.from_user), g: olGameName(c.game_type) }) + (c.robots ? ' · ' + olRobotText(c) : ''),
         yes: T('قبول'), no: T('رفض'), until, autoClose: true, timeoutText: T('انتهت مهلة التحدي'),
         onYes: () => olAcceptChallenge(c.id), onNo: () => olDeclineChallenge(c.id),
-      });
+      }, true);
     }
     if (olMe && c.from_user === olMe.id && c.status === 'declined') {
       add('d:' + c.id, { title: T('المباراة مرفوضة'), text: T('{n} رفض المباراة. انتهى كل شيء.', { n: olNm(c.to_user) }), yes: T('حسنًا'), onYes: olInvDone });
@@ -8320,9 +8321,12 @@ function olNotify(chal, friends) {
       add('f:' + f.user_id, {
         title: T('طلب صداقة'), text: T('{n} يريد إضافتك صديقًا.', { n: f.username || olNm(f.user_id) }), card: () => olRow(f.username || olNm(f.user_id), olState(f), AV_PERSON),
         yes: T('قبول'), no: T('رفض'), onYes: () => olAnswerRequest(f.user_id, true), onNo: () => olAnswerRequest(f.user_id, false),
-      });
+      }, true);
     }
   });
+  // the sender took it back: the popup (or the queued one) goes away and everything is cancelled
+  OL_INVQ = OL_INVQ.filter((i) => !i.waitKey || live.has(i.waitKey));
+  if (OL_INV_CUR && OL_INV_CUR.waitKey && !live.has(OL_INV_CUR.waitKey)) olInvDone();
 }
 function olEnterMatch(m) {
   closeModal('m-online');
@@ -8445,6 +8449,7 @@ async function olCheckMatches() {
   if (!olTok()) return;
   try {
     if (!olMe) olMe = (await olCall('rpc/get_my_profile', {}))[0];
+    osLink();
     const friends = await olCall('rpc/list_friends', {});
     friends.forEach((x) => { OL_NAMES[x.user_id] = x.username; });
     OL_FRIENDS = friends;
@@ -9128,9 +9133,36 @@ olSetPane('fri');
 function startOneSignal() {
   if (!ONESIGNAL_APP_ID || !/^https?:$/.test(location.protocol)) return;
   window.OneSignalDeferred = window.OneSignalDeferred || [];
-  window.OneSignalDeferred.push(function (OneSignal) { OneSignal.init({ appId: ONESIGNAL_APP_ID, allowLocalhostAsSecureOrigin: true, serviceWorkerPath: 'sw.js', serviceWorkerParam: { scope: '/' } }).catch(() => {}); });
+  window.OneSignalDeferred.push(function (OneSignal) {
+    OneSignal.init({ appId: ONESIGNAL_APP_ID, allowLocalhostAsSecureOrigin: true, serviceWorkerPath: 'sw.js', serviceWorkerParam: { scope: '/' } }).then(() => {
+      // phone notifications are for when the game is not on screen: while it is open, the in-game popups already show the same news
+      try { OneSignal.Notifications.addEventListener('foregroundWillDisplay', (ev) => { if (document.visibilityState === 'visible') ev.preventDefault(); }); } catch (e) { /* older SDK */ }
+    }).catch(() => {});
+  });
   const sc = document.createElement('script'); sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer = true; document.head.appendChild(sc);
 }
+// phone notifications are tied to the online player (the same id the server uses), so a friend request or a challenge reaches this phone
+let OS_LINKED = '', OS_LANG = '';
+function osRun(fn) { try { window.OneSignalDeferred = window.OneSignalDeferred || []; window.OneSignalDeferred.push(function (OneSignal) { try { Promise.resolve(fn(OneSignal)).catch(() => {}); } catch (e) { /* ignored */ } }); } catch (e) { /* ignored */ } }
+function osLink() {
+  if (!ONESIGNAL_APP_ID || !olMe || !olMe.id) return;
+  const id = String(olMe.id);
+  if (OS_LINKED !== id) { OS_LINKED = id; osRun((OS) => OS.login(id)); }
+  if (OS_LANG !== LANG) { OS_LANG = LANG; osRun((OS) => OS.User.setLanguage(LANG)); }
+  osAskOnce();
+}
+function osUnlink() { if (!OS_LINKED) return; OS_LINKED = ''; osRun((OS) => OS.logout()); }
+// once, after the first online sign-in: offer the phone notifications (the browser then asks for its own permission)
+function osAskOnce() {
+  try {
+    if (store.get('gs_push_asked', '') || !('Notification' in window) || Notification.permission !== 'default') return;
+    if (!$('splash').hidden) return;
+    store.set('gs_push_asked', '1');
+    chAsk(T('إشعارات الهاتف'), T('هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟'), T('نعم، فعّلها'), () => notifAsk());
+  } catch (e) { /* ignored */ }
+}
+Object.assign(I18N.en, { 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on' });
+Object.assign(I18N.fr, { 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer' });
 function init() {
   startOneSignal();
   i18nCapture($('app'));
@@ -9461,7 +9493,11 @@ function buyHintsDia(n, price) {
 $('btnTopup').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); openTopup(); });
 // the phone's own notifications: asked for once, shown through the service worker
 function notifAsk() {
-  try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(() => renderNotifPerm()).catch(() => {}); } catch (e) { /* not supported */ }
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'default') return;
+    osRun((OS) => OS.Notifications.requestPermission().then(() => { renderNotifPerm(); osLink(); }));   // OneSignal asks for the permission and signs this phone up
+    setTimeout(() => { try { if (Notification.permission === 'default') Notification.requestPermission().then(() => renderNotifPerm()).catch(() => {}); } catch (e) { /* ignored */ } }, 1500);
+  } catch (e) { /* not supported */ }
 }
 function renderNotifPerm() {
   const b = $('btnNotifPerm'); if (!b) return;
