@@ -7869,6 +7869,7 @@ async function olRefresh() {
 }
 async function olOpen() {
   openModal('m-online'); olSetPane('fri');
+  store.set('gs_online_game', 'friends'); olPaintGame();   // every visit starts on Ludo
   $('olFind').value = ''; $('olResults').replaceChildren();   // 1.0.3.85: a new visit starts with an empty search
   olMsg(''); olShowSaved();
   if (session() && session().guest) { olIntroPaint(true); olShowAuth(true); return; }   // a guest sees one card and one button
