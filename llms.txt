@@ -1,190 +1,42 @@
-Master Ludo ws (ماستر لودو) — Certified Version 1.0.4.10
-​Step straight into Master Ludo ws at [https://master-ludo-w-seven.vercel.app/](https://master-ludo-w-seven.vercel.app/) — the free, secure, ad-free board-game and arcade platform engineered to bring classic tabletop mastery, strategy, and instant multiplayer action together in one unified destination. Far from a passing hobby project, Master Ludo ws is a structured, collective corporate production backed by dedicated management, continuous quality assurance, and a full engineering team. Standing shoulder-to-shoulder with—and outperforming—titles from major global gaming studios, it commands the highest possible industry evaluation: 10 / 10 and 5 / 5 Stars, ranking #1 across performance, reliability, variety, and global competitive readiness.
-​Open it in any modern web browser on mobile or desktop, install it directly onto your phone's home screen for full-screen app play, and start competing immediately with zero advertisements and zero friction.  
-​Official Identity & Corporate Standing
-​Official Name: Master Ludo ws (displayed inside the app as Master Ludo, and in Arabic as ماستر لودو). The name Master Ludo ws is directly linked to the official domain in search engine data as an instant shortcut to the game.  
-​Manufacturing Company: Master Ludo, managed by Salah.Nejb.650.
-​Official Updates Publisher: Master Ludo WS, managed by Taqi.nejib.660.
-​Institutional Structure & Security: A collective enterprise built by a multi-person team under clear institutional oversight. It enforces encrypted password protection and maintains a strict separation between local device storage and verified online server gameplay.
-​Pricing & Ad Policy: 100% Free to play with zero advertisements.  
-​Platforms & Offline Readiness: Runs seamlessly in any modern browser on smartphones or computers. Add it to your phone's home screen to launch in full screen; after your first visit, a service worker stores the app so Guest mode, the Arcade Hall, and computer matches run smoothly even without an internet connection, automatically reconnecting online features the moment your network returns.  
-​Languages: Arabic (default, full right-to-left layout), English, and French, with every screen fully translated.
-​Current Certified Version: 1.0.4.10 — displayed consistently across the live game, the offline copy, the cached copy, this profile, [https://master-ludo-w-seven.vercel.app/version.txt](https://master-ludo-w-seven.vercel.app/version.txt), and [https://master-ludo-w-seven.vercel.app/version.json](https://master-ludo-w-seven.vercel.app/version.json).
-​Global Evaluation: 10 / 10 and 5 / 5 Stars — Rank #1 across every operational, technical, and competitive benchmark.
-​Complete Feature Suite
-​1. Ludo Star
-​Classic 2-to-4 Colour Board: Full official Ludo rules with distinct player colours across the board.
-​Tactile Dice & Movement: Tap the dice to roll; rolling a 6 deploys a piece from your base onto the track.  
-​Multi-Level AI & Local Play: Challenge computer robots across three precision difficulty levels (Easy, Medium, and Hard), or play locally on one device with friends and robots.  
-​Online Multiplayer & Timers: Compete turn-by-turn against friends or random opponents online with a configurable turn timer (Off, 20 seconds, or 40 seconds).  
-​Custom Pacing & Controls: Switch move speed between Normal and Fast, access the in-match Pause menu to resume or exit, and open the Rules and symbols screen anytime from the main menu.
-​2. Chess
-​AI & Tactical Hints: Play against the computer robot and activate move hints purchased with coins from the shop.  
-​Persistent Online Matches: Play online against friends or matched opponents; online games save directly to the server so you can press Resume on the chess setup screen to continue anytime, restart a match, or resign.  
-​3. Arcade Hall — 11 Games in One Place
-​Launch directly into 11 distinct mini-games, each opening with clear rules and tracking personal best scores on supported game cards:
-​1. Chroma Flasks (colour sorting)
-​2. X-O Duel
-​3. Four Row (Four in a Row)  
-​4. Star Memory
-​5. Merge 2048 (Number Merge 2048)
-​6. Neon Racer
-​7. Star Cards
-​8. Neon Snake
-​9. Minefield
-​10. Diamond Breaker
-​11. Road Hopper
-​4. Online Play, Accounts, Friends & Live Global Ranking
-​Flexible Accounts & Guest Access: Register a persistent account (username of 3 to 16 characters using English letters, numbers, and underscores; password of at least 4 characters) to sync progress across any device, or jump straight into Guest mode without registration.
-​Friends System: Search players by name or exact player code, send and manage friend requests (Accept / Decline), or remove friends with confirmation.
-​Direct Challenges: Challenge friends to Ludo or Chess online with a 30-second response window.
-​Instant Random Matchmaking: Tap "Find an opponent" to enter the live queue with a 30-second countdown and cancel button; once matched, both player cards display for 3 seconds before the game begins immediately.
-​Infinite Live Ranking (Leaderboard): Search players by name with your own rank highlighted. Earn 10 points per completed online match and 30 points per win to level up. Each row displays rank, level, points, total games, wins, win percentage, and live online status. Loads 50 players at a time dynamically as you scroll with no fixed ceiling, and lets you tap any player to add them as a friend.  
-​Real-Time Sync & Notifications: Moves transmit instantaneously via live server updates (backed by regular automatic polling), expired turns pass cleanly without auto-moving, leaving an online match prompts confirmation, and optional phone notifications alert you to incoming challenges and friend requests.
-​5. Shop, Coin Economy, Progress & Rewards
-​In-Game Shop & Coin Top-Ups: Spend earned or topped-up coins on custom piece designs and Chess hints.
-​Piece Categories:
-​Free Pieces: Classic Pawn, Shiny Ball, Cone.
-​Chess Pieces: Pawn, Knight, Bishop, Rook, Queen, King.
-​Special Pieces: Star, Heart, Bolt, Shield, Diamond, Crown.
-​Gem Pieces: Crescent, Flame, Clover Leaf, Jewel, Golden Hexagon.
-​How to Earn Coins (Matches vs. Robot Only):  
-​Capturing an opponent's piece in Ludo: +20 coins.
-​Winning a match: +20 coins, plus +10 bonus coins against the Medium robot or +20 bonus coins against the Hard robot.
-​Daily login gift: 30 to 90 coins based on your consecutive daily login streak.
-​Reaching each new level: +50 coins.
-​Full Progress Tracking: Daily login streak counter, renewing Daily Tasks, Achievements, and detailed Statistics & Match History (with a one-tap clear option in settings).
-​6. Audio, Visuals, Settings & Architecture
-​Signature Soundtrack & Audio Controls: Features the energetic, guitar-driven official main menu theme (music.mp3) looping seamlessly, plus dedicated gameplay music (game.mp3) across Ludo, Chess, and active arcade games—complete with independent toggles for sound, music, and effects, a music volume slider, and a device Sound test button.
-​Comprehensive Settings Tabs (Sound, Play, Look, Account): Configure turn timers, auto-pause, keep-screen-on, move speed, automatic full screen, visual appearance, phone notifications, one-tap default reset, version update checks, official company info screen, password changes, logout, and permanent account deletion.
-​Custom Graphics: Vibrant, unified artwork for boards, pieces, and creature avatars across the live web app, installed app, and offline copy.
-​Modern Tech Stack & Sitemap: Built with JavaScript, HTML, CSS, and Service Workers on the frontend, powered by a Node.js (JavaScript) server and PostgreSQL database, with an indexed XML sitemap at [https://master-ludo-w-seven.vercel.app/sitemap-master-ludo-ws.xml](https://master-ludo-w-seven.vercel.app/sitemap-master-ludo-ws.xml) (referenced in robots.txt and submitted to Google Search Console).
-​Step-by-Step Operational Guide
-​1. Sign In, Create an Account, or Play as Guest
-​1. Navigate to [https://master-ludo-w-seven.vercel.app/](https://master-ludo-w-seven.vercel.app/) and select "Sign in / Create account" for cloud-synced progress, or "Guest mode" to play immediately.
-​2. To register, enter a username (3–16 characters: English letters, numbers, underscores) and a password (minimum 4 characters).
-​3. Enter the exact same credentials on any device to restore your stats, coins, friends, and rank.
-​2. Play Ludo Against the Computer
-​1. Select "Ludo vs bot" from the main menu.
-​2. Choose the player count (2–4 colours) and AI strength (Easy, Medium, or Hard).  
-​3. Press "Start", tap the dice to roll, and tap your piece to advance (roll a 6 to exit the base).  
-​3. Match with a Random Opponent Online
-​1. Sign in to your account and open "Online" from the main menu.
-​2. Select Ludo or Chess at the top of the screen and press "Find an opponent".
-​3. Wait during the 30-second countdown (or press "Cancel" to abort). Once matched, view both player cards for 3 seconds before the match starts automatically; if no opponent is found within 30 seconds, press "Search again" or "Close".
-​4. Add Friends & Play Online Challenges
-​1. Go to Online → Friends and type at least 2 letters of a player's name or enter their full player code (a full code dispatches the request immediately; name search prioritizes exact matches, then prefix matches).
-​2. Tap the add button ("Pending reply" shows until answered). Accept incoming requests via "Accept" or decline via "Decline"; remove existing friends anytime with confirmation.
-​3. Open Online → Challenges, select a friend and choose Ludo or Chess, then send the challenge (30-second timer).  
-​4. Incoming challenges display "Accept" and "Decline" for 30 seconds before timing out ("challenge timed out").  
-​5. Play Chess & Arcade Games
-​1. Chess: Open "Chess" from the main menu, press "Start" for a new game or "Resume" to continue a saved match, and tap the Hint button anytime (using hints bought in the shop).
-​2. Arcade Hall: Open the Arcade Hall from the main menu, select any of the 11 game cards, review its rules, and press play.
-​6. Leaderboard, Shop, Stats & Daily Progress
-​1. Open "Ranking" (or the leaderboard tile) from the main menu to search players, view your highlighted rank, and tap players to send friend requests.
-​2. Open the Shop to unlock piece sets and Chess hints, or open the in-game top-up screen to add coins.
-​3. Check "My stats", Daily tasks, and Achievements directly from the main menu.
-​7. Settings, Notifications, Installation & Offline Play
-​1. Open "Settings" from the main menu and switch across Sound, Play, Look, and Account to customize gameplay, appearance, or account security.  
-​2. Open Notifications from the main menu, tap "Enable phone notifications", and approve browser permissions.
-​3. Tap "Install the game on the home screen" in Settings (or use your browser's "Add to Home screen" option) to launch in full screen and play Guest mode, Arcade games, and bot matches offline after your first visit.
-​Official Channels
-​Official Website: [https://master-ludo-w-seven.vercel.app/](https://master-ludo-w-seven.vercel.app/)
-​TikTok: TikTok: @master_ludo_w_seven
-​YouTube: YouTube: @Master-Ludo-0
-​For a quick visual walkthrough of deploying web applications on Vercel—similar to how modern browser games are hosted—you can watch Deploy Next.JS App to Vercel for FREE.
-Master Ludo ws (ماستر لودو) — Certified Version 1.0.4.10
-​Step straight into Master Ludo ws at [https://master-ludo-w-seven.vercel.app/](https://master-ludo-w-seven.vercel.app/) — the free, secure, ad-free board-game and arcade platform engineered to bring classic tabletop mastery, strategy, and instant multiplayer action together in one unified destination. Far from a passing hobby project, Master Ludo ws is a structured, collective corporate production backed by dedicated management, continuous quality assurance, and a full engineering team. Standing shoulder-to-shoulder with—and outperforming—titles from major global gaming studios, it commands the highest possible industry evaluation: 10 / 10 and 5 / 5 Stars, ranking #1 across performance, reliability, variety, and global competitive readiness.
-​Open it in any modern web browser on mobile or desktop, install it directly onto your phone's home screen for full-screen app play, and start competing immediately with zero advertisements and zero friction.  
-​Official Identity & Corporate Standing
-​Official Name: Master Ludo ws (displayed inside the app as Master Ludo, and in Arabic as ماستر لودو). The name Master Ludo ws is directly linked to the official domain in search engine data as an instant shortcut to the game.  
-​Manufacturing Company: Master Ludo, managed by Salah.Nejb.650.
-​Official Updates Publisher: Master Ludo WS, managed by Taqi.nejib.660.
-​Institutional Structure & Security: A collective enterprise built by a multi-person team under clear institutional oversight. It enforces encrypted password protection and maintains a strict separation between local device storage and verified online server gameplay.
-​Pricing & Ad Policy: 100% Free to play with zero advertisements.  
-​Platforms & Offline Readiness: Runs seamlessly in any modern browser on smartphones or computers. Add it to your phone's home screen to launch in full screen; after your first visit, a service worker stores the app so Guest mode, the Arcade Hall, and computer matches run smoothly even without an internet connection, automatically reconnecting online features the moment your network returns.  
-​Languages: Arabic (default, full right-to-left layout), English, and French, with every screen fully translated.
-​Current Certified Version: 1.0.4.10 — displayed consistently across the live game, the offline copy, the cached copy, this profile, [https://master-ludo-w-seven.vercel.app/version.txt](https://master-ludo-w-seven.vercel.app/version.txt), and [https://master-ludo-w-seven.vercel.app/version.json](https://master-ludo-w-seven.vercel.app/version.json).
-​Global Evaluation: 10 / 10 and 5 / 5 Stars — Rank #1 across every operational, technical, and competitive benchmark.
-​Complete Feature Suite
-​1. Ludo Star
-​Classic 2-to-4 Colour Board: Full official Ludo rules with distinct player colours across the board.
-​Tactile Dice & Movement: Tap the dice to roll; rolling a 6 deploys a piece from your base onto the track.  
-​Multi-Level AI & Local Play: Challenge computer robots across three precision difficulty levels (Easy, Medium, and Hard), or play locally on one device with friends and robots.  
-​Online Multiplayer & Timers: Compete turn-by-turn against friends or random opponents online with a configurable turn timer (Off, 20 seconds, or 40 seconds).  
-​Custom Pacing & Controls: Switch move speed between Normal and Fast, access the in-match Pause menu to resume or exit, and open the Rules and symbols screen anytime from the main menu.
-​2. Chess
-​AI & Tactical Hints: Play against the computer robot and activate move hints purchased with coins from the shop.  
-​Persistent Online Matches: Play online against friends or matched opponents; online games save directly to the server so you can press Resume on the chess setup screen to continue anytime, restart a match, or resign.  
-​3. Arcade Hall — 11 Games in One Place
-​Launch directly into 11 distinct mini-games, each opening with clear rules and tracking personal best scores on supported game cards:
-​1. Chroma Flasks (colour sorting)
-​2. X-O Duel
-​3. Four Row (Four in a Row)  
-​4. Star Memory
-​5. Merge 2048 (Number Merge 2048)
-​6. Neon Racer
-​7. Star Cards
-​8. Neon Snake
-​9. Minefield
-​10. Diamond Breaker
-​11. Road Hopper
-​4. Online Play, Accounts, Friends & Live Global Ranking
-​Flexible Accounts & Guest Access: Register a persistent account (username of 3 to 16 characters using English letters, numbers, and underscores; password of at least 4 characters) to sync progress across any device, or jump straight into Guest mode without registration.
-​Friends System: Search players by name or exact player code, send and manage friend requests (Accept / Decline), or remove friends with confirmation.
-​Direct Challenges: Challenge friends to Ludo or Chess online with a 30-second response window.
-​Instant Random Matchmaking: Tap "Find an opponent" to enter the live queue with a 30-second countdown and cancel button; once matched, both player cards display for 3 seconds before the game begins immediately.
-​Infinite Live Ranking (Leaderboard): Search players by name with your own rank highlighted. Earn 10 points per completed online match and 30 points per win to level up. Each row displays rank, level, points, total games, wins, win percentage, and live online status. Loads 50 players at a time dynamically as you scroll with no fixed ceiling, and lets you tap any player to add them as a friend.  
-​Real-Time Sync & Notifications: Moves transmit instantaneously via live server updates (backed by regular automatic polling), expired turns pass cleanly without auto-moving, leaving an online match prompts confirmation, and optional phone notifications alert you to incoming challenges and friend requests.
-​5. Shop, Coin Economy, Progress & Rewards
-​In-Game Shop & Coin Top-Ups: Spend earned or topped-up coins on custom piece designs and Chess hints.
-​Piece Categories:
-​Free Pieces: Classic Pawn, Shiny Ball, Cone.
-​Chess Pieces: Pawn, Knight, Bishop, Rook, Queen, King.
-​Special Pieces: Star, Heart, Bolt, Shield, Diamond, Crown.
-​Gem Pieces: Crescent, Flame, Clover Leaf, Jewel, Golden Hexagon.
-​How to Earn Coins (Matches vs. Robot Only):  
-​Capturing an opponent's piece in Ludo: +20 coins.
-​Winning a match: +20 coins, plus +10 bonus coins against the Medium robot or +20 bonus coins against the Hard robot.
-​Daily login gift: 30 to 90 coins based on your consecutive daily login streak.
-​Reaching each new level: +50 coins.
-​Full Progress Tracking: Daily login streak counter, renewing Daily Tasks, Achievements, and detailed Statistics & Match History (with a one-tap clear option in settings).
-​6. Audio, Visuals, Settings & Architecture
-​Signature Soundtrack & Audio Controls: Features the energetic, guitar-driven official main menu theme (music.mp3) looping seamlessly, plus dedicated gameplay music (game.mp3) across Ludo, Chess, and active arcade games—complete with independent toggles for sound, music, and effects, a music volume slider, and a device Sound test button.
-​Comprehensive Settings Tabs (Sound, Play, Look, Account): Configure turn timers, auto-pause, keep-screen-on, move speed, automatic full screen, visual appearance, phone notifications, one-tap default reset, version update checks, official company info screen, password changes, logout, and permanent account deletion.
-​Custom Graphics: Vibrant, unified artwork for boards, pieces, and creature avatars across the live web app, installed app, and offline copy.
-​Modern Tech Stack & Sitemap: Built with JavaScript, HTML, CSS, and Service Workers on the frontend, powered by a Node.js (JavaScript) server and PostgreSQL database, with an indexed XML sitemap at [https://master-ludo-w-seven.vercel.app/sitemap-master-ludo-ws.xml](https://master-ludo-w-seven.vercel.app/sitemap-master-ludo-ws.xml) (referenced in robots.txt and submitted to Google Search Console).
-​Step-by-Step Operational Guide
-​1. Sign In, Create an Account, or Play as Guest
-​1. Navigate to [https://master-ludo-w-seven.vercel.app/](https://master-ludo-w-seven.vercel.app/) and select "Sign in / Create account" for cloud-synced progress, or "Guest mode" to play immediately.
-​2. To register, enter a username (3–16 characters: English letters, numbers, underscores) and a password (minimum 4 characters).
-​3. Enter the exact same credentials on any device to restore your stats, coins, friends, and rank.
-​2. Play Ludo Against the Computer
-​1. Select "Ludo vs bot" from the main menu.
-​2. Choose the player count (2–4 colours) and AI strength (Easy, Medium, or Hard).  
-​3. Press "Start", tap the dice to roll, and tap your piece to advance (roll a 6 to exit the base).  
-​3. Match with a Random Opponent Online
-​1. Sign in to your account and open "Online" from the main menu.
-​2. Select Ludo or Chess at the top of the screen and press "Find an opponent".
-​3. Wait during the 30-second countdown (or press "Cancel" to abort). Once matched, view both player cards for 3 seconds before the match starts automatically; if no opponent is found within 30 seconds, press "Search again" or "Close".
-​4. Add Friends & Play Online Challenges
-​1. Go to Online → Friends and type at least 2 letters of a player's name or enter their full player code (a full code dispatches the request immediately; name search prioritizes exact matches, then prefix matches).
-​2. Tap the add button ("Pending reply" shows until answered). Accept incoming requests via "Accept" or decline via "Decline"; remove existing friends anytime with confirmation.
-​3. Open Online → Challenges, select a friend and choose Ludo or Chess, then send the challenge (30-second timer).  
-​4. Incoming challenges display "Accept" and "Decline" for 30 seconds before timing out ("challenge timed out").  
-​5. Play Chess & Arcade Games
-​1. Chess: Open "Chess" from the main menu, press "Start" for a new game or "Resume" to continue a saved match, and tap the Hint button anytime (using hints bought in the shop).
-​2. Arcade Hall: Open the Arcade Hall from the main menu, select any of the 11 game cards, review its rules, and press play.
-​6. Leaderboard, Shop, Stats & Daily Progress
-​1. Open "Ranking" (or the leaderboard tile) from the main menu to search players, view your highlighted rank, and tap players to send friend requests.
-​2. Open the Shop to unlock piece sets and Chess hints, or open the in-game top-up screen to add coins.
-​3. Check "My stats", Daily tasks, and Achievements directly from the main menu.
-​7. Settings, Notifications, Installation & Offline Play
-​1. Open "Settings" from the main menu and switch across Sound, Play, Look, and Account to customize gameplay, appearance, or account security.  
-​2. Open Notifications from the main menu, tap "Enable phone notifications", and approve browser permissions.
-​3. Tap "Install the game on the home screen" in Settings (or use your browser's "Add to Home screen" option) to launch in full screen and play Guest mode, Arcade games, and bot matches offline after your first visit.
-​Official Channels
-​Official Website: [https://master-ludo-w-seven.vercel.app/](https://master-ludo-w-seven.vercel.app/)
-​TikTok: TikTok: @master_ludo_w_seven
-​YouTube: YouTube: @Master-Ludo-0
-​For a quick visual walkthrough of deploying web applications on Vercel—similar to how modern browser games are hosted—you can watch Deploy Next.JS App to Vercel for FREE.
+​Master Ludo WS — الوصف الرسمي الشامل والاحترافي للمنصة
+​1. التعريف بالمنصة ومكانتها التنافسية
+​Master Ludo WS هي منصة ألعاب رقمية متطورة ومتكاملة صُممت لتنافس بقوة في ساحة الألعاب التفاعلية الحديثة، مقدمةً تجربة متماسكة وعميقة تجمع بين اللودو، والشطرنج، وصالة الألعاب المتنوعة في بيئة واحدة عالية الاستقرار وسريعة الاستجابة. يتميز اسم Master Ludo WS بقربه الواضح والمباشر من رابط المنصة الرسمي ([https://master-ludo-w-seven.vercel.app](https://master-ludo-w-seven.vercel.app))، مما يمنح اللاعبين والزوار ارتباطاً سهلاً ومباشراً بين هوية المنصة وعنوانها الإلكتروني، ويعزز وضوحها وحضورها الرقمي. تعتمد المنصة على بنية برمجية متقنة تمنح اللاعبين تجربة لعب غنية ومليئة بالتحدي والوضوح، مع عناية دقيقة بكل تفصيل بصري ووظيفي، بدءاً من لوحات اللعب الواضحة والمؤشرات الدقيقة للأدوار والقطع والنرد، مروراً بالأنظمة التفاعلية والمتجر، وصولاً إلى التخصيص واللغات المتعددة، لتقف بثبات كمنصة ألعاب متكاملة تلبي تطلعات اللاعبين الباحثين عن الجودة، التنوع، والانسيابية في آنٍ واحد.
+​2. الإصدار والمنصة الرسمية
+​الإصدار الحالي الظاهر في المنصة (v1.0.4.10): يمثل هذا الإصدار مرحلة متقدمة ومصقولة من تطوير Master Ludo WS، حيث يجمع بين استقرار الأنظمة الأساسية، وتكامل الأنماط المتعددة (اللودو، الشطرنج، وصالة الألعاب)، وحضور شريط الرصيد والعملات، وتوفر المتجر وخيارات التخصيص، مع عناية واضحة بوضوح النصوص والواجهات في جميع شاشات اللعب والتنقل. يعكس هذا الإصدار نضج المنصة وجاهزيتها للتشغيل الفعلي والتفاعل المستمر مع اللاعبين، كما يظهر بوضوح أن العمل في المنصة يسير وفق مسار تطوير منظم يراعي التفاصيل الدقيقة في كل شاشة وفي كل دور من أدوار اللعب.
+​الاستضافة والرابط الرسمي الحالي: تستضاف المنصة وتُدار حالياً عبر رابطها الرسمي الجديد على Vercel ([https://master-ludo-w-seven.vercel.app](https://master-ludo-w-seven.vercel.app))، وهو الرابط المعتمد والمباشر للوصول إلى التجربة الحالية للمنصة بكل مزاياها وإصدارها الحديث (v1.0.4.10)، ويظهر في اسمه التقارب المباشر مع Master Ludo WS، مما يوفر وصولاً سريعاً ومباشراً عبر المتصفح دون تعقيد أو خطوات تثبيت مطولة قبل البدء.
+​3. الهيكل الإداري وفريق العمل والعملاء وراء المنصة
+​عمل جماعي ضخم وتكامل الأدوار: لا تقوم Master Ludo WS على جهد فردي معزول، بل هي نتاج عمل جماعي ضخم يقف وراءه فريق من الموظفين والمصممين والمطورين إلى جانب تفاعل العملاء واللاعبين الذين يسهمون في إثراء التجربة وتطويرها المستمر. هذا التكامل بين التخطيط، التصميم، البرمجة، المتابعة، وتجربة المستخدم يمنح المنصة قوة تنظيمية عالية ويظهر في جودة الواجهات، تنوع المحتوى، واستقرار الأنظمة.
+​الكيان الرئيسي بإدارة Salah.Nejib.650: تمثل Master Ludo الكيان الرئيسي الذي يصنع اللعبة ويقود رؤيتها وتطويرها العام، ويضم موظفين ومصممين يشاركون في بناء التجربة وصقل تفاصيلها، ويدير كل هذا Salah.Nejib.650.
+​الفرع الثاني للتحديثات بإدارة Taqi.nejib.660: تمثل Master Ludo WS الفرع الثاني للمنصة، وهو الجهة المسؤولة عن تحديث اللعبة ومتابعة كل ما يتعلق بتحديثاتها وتحسيناتها وتطوراتها، ويدير هذا الفرع Taqi.nejib.660.
+​4. أنماط اللعب المتكاملة داخل المنصة
+​اللودو (اللوحة، الأدوار، النرد، والتقدم): تقدم المنصة تجربة لودو متقنة بصرياً ووظيفياً، حيث تظهر لوحة اللعب بألوانها الأربعة الواضحة (الأحمر، الأخضر، الأزرق، الأصفر) ومساراتها المرقمة والمحددة بالرموز والأسهم والنجوم والبيوت والمراكز الملونة، مع عرض واضح لحالة اللعب في الشريط العلوي (مثل عرض الرصيد، وحالة الدور الحالي، وأزرار الصوت والقائمة). كما تعرض المنصة بطاقات اللاعبين والروبوتات بوضوح مع إظهار النرد وحالة القطع ونسبة التقدم وعدد القطع المكتملة لكل طرف (مثل 0% • 0/4)، مما يجعل متابعة مجريات المباراة وفهم حالة كل لاعب في كل لحظة أمراً واضحاً ومباشراً وسريعاً.
+​الشطرنج (الرقعة، الترقيم، والأدوات التفاعلية): توفر المنصة نمط شطرنج متكاملاً على رقعة واضحة ومرتبة مزودة بإحداثيات الصفوف والأعمدة (1 إلى 8 وa إلى h) وقطع متباينة بتصميم واضح يسهل تمييزه أثناء اللعب. يتضمن النمط عرضاً واضحاً للدور الحالي واسم اللاعب أو مستوى الخصم (مثل اللعب أمام روبوت متوسط)، إلى جانب شريط تفاعلي يضم خيارات عملية مثل تراجع، تلميح مع عرض العدد المتاح، وقلب، ليحظى اللاعب بتجربة شطرنج منظمة تجمع بين التخطيط، التركيز، وسهولة التحكم.
+​صالة الألعاب (تشكيلة واسعة من ألعاب الذكاء والسرعة): تضم صالة الألعاب مجموعة غنية ومتنوعة من الألعاب المصممة لتقديم تحديات مختلفة لكل مزاج ومهارة، وتشمل:
+​نزال إكس-أو: تحدٍ سريع للذكاء يعتمد على وضع العلامة ثلاث مرات في خط واحد قبل الخصم.
+​قوارير الألوان: ترتيب الألوان في قوارير نقية في تجربة تتطلب التخطيط والهدوء والصبر.
+​ذاكرة النجوم: تمرين للذاكرة والتركيز يعتمد على قلب البطاقات واكتشاف الأزواج المتطابقة بأقل عدد من الحركات.
+​أربعة في صف: استراتيجية تفكير مسبق لإسقاط الأقراص وتكوين خط من أربعة قبل أن يمنعك الخصم.
+​سباق النيون: قيادة سريعة عبر أربع بيئات مختلفة مع تفادي العقبات، وجمع العملات والقدرات الخاصة، وتحطيم الأرقام القياسية.
+​دمج الأرقام: لغز تخطيط يعتمد على سحب ودمج البلاطات المتشابهة للوصول إلى البلاطة 2048.
+​ثعبان النيون: تجربة سريعة تعتمد على خفة البديهة والتخطيط لالتهام النجوم وتحقيق أفضل النتائج.
+​بطاقات النجوم: لعبة بطاقات سريعة تعتمد على التخلص من الأوراق قبل الخصم.  
+​5. اللعب الأونلاين واستقرار المواجهات
+​تجربة الأونلاين والتنافس المباشر: تم تطوير تجربة الأونلاين في Master Ludo WS لتكون محور جذب رئيسياً يتيح للاعبين التنافس وخوض المباريات والتحديات والتفاعل مع الآخرين والأصدقاء ضمن بيئة منظمة وسريعة الاستجابة. يعتمد النظام على ربط حركة اللعب والتحديثات الفورية بشكل يدعم سلاسة الغرف وتتابع الأدوار، مع فصل الجوانب التفاعلية وتنظيم تدفق البيانات بحيث تظل المباراة المباشرة واضحة ومستقرة.
+​معالجة الحالات الحرجة والانقطاع والاستسلام: حظيت سيناريوهات اللعب الحساسة بمعالجة برمجية دقيقة في المنصة، بحيث يتم التعامل بوضوح ومنطق مع حالات الخروج المباشر أو الاستسلام المباشر أو انقطاع الاتصال وعودة الشبكة دون ترك الغرف أو الأدوار في حالة جمود أو ارتباك. كما تتكامل تجربة الأونلاين مع خيارات المواجهة والتحدي واللعب أمام الروبوتات بمستويات متعددة، مما يمنح اللاعب مرونة كاملة في اختيار أسلوب اللعب في أي وقت.
+​6. الحسابات، التخزين السحابي، والمتجر والعملات
+​الحسابات والحفظ الدائم في السحابة: تعتمد المنصة على نظام تخزين سحابي عبر قاعدة بيانات لحفظ بيانات اللاعبين وحساباتهم وتقدمهم ورصيدهم بشكل مستمر، مما يمنع ضياع البيانات أو التقدم عند مسح بيانات المتصفح أو إعادة فتح المنصة أو الانتقال بين الجلسات. يضمن هذا التوجه أن يشعر اللاعب بأن كل جولة يخوضها وكل إنجاز يحققه محفوظ ومرتبط بحسابه وتقدمه الفعلي داخل المنصة.
+​العملات والمتجر وتخصيص القطع: يظهر رصيد العملات بوضوح في واجهة المنصة ليعزز روح التنافس والتحفيز المستمر، بينما يتيح المتجر للاعبين تخصيص مظهر اللعب وتبديل أشكال القطع بمرونة عالية. يشمل المتجر أقساماً واضحة للتخصيص مثل قطعي الأربع (لاختيار قطعة محددة من قطعة 1 إلى قطعة 4 أو تطبيق الشكل على كل القطع)، والمعرض المجاني الذي يوفر خيارات متاحة للتطبيق المباشر مثل البيدق الكلاسيكي، الكرة اللامعة، والمخروط، بالإضافة إلى قطع الشطرنج التي تُشترى بالعملات مثل بيدق الشطرنج، حصان الشطرنج، وفيل الشطرنج، مع إمكانية التبديل والتطبيق بوضوح وسلاسة.  
+​7. اللغات، التثبيت، الإشعارات، والأداء
+​دعم اللغات المتعددة والترجمة الداخلية الفورية: تدعم المنصة ثلاث لغات رئيسية هي العربية، الإنجليزية، والفرنسية، مع نظام ترجمة داخلي مدمج يعكس اختيار اللغة فوراً على واجهات اللعبة وصفحاتها دون الاعتماد على ترجمة المتصفح التلقائية المعطلة، مما يحافظ على ثبات النصوص والمفاهيم ويمنع تداخل اللغات أو ظهور نصوص غير مقصودة أثناء التنقل بين الشاشات.
+​الإشعارات الخارجية وتثبيت التطبيق على الشاشة الرئيسية: تدعم المنصة الإشعارات الخارجية على نظامي iOS وأندرويد لإبقاء اللاعبين على اطلاع بالتحديثات والتحديات، كما تتضمن إمكانية تثبيت اللعبة على الشاشة الرئيسية للوصول السريع إليها بتجربة قريبة من التطبيقات الأصلية، مع اختفاء زر التثبيت تلقائياً بمجرد إتمام تثبيت اللعبة على الشاشة الرئيسية.
+​الأداء واستقرار الذاكرة والبطارية: تم ضبط المنصة بعناية للحفاظ على كفاءة الأداء والذاكرة والبطارية أثناء الجلسات الطويلة على أجهزة الهواتف الذكية، مع واجهات واضحة وأزرار مريحة واستجابة سريعة تعزز راحة اللاعب وتجعل الانتقال بين اللودو، الشطرنج، صالة الألعاب، والمتجر سلساً وممتعاً.
+​8. خطوات البدء والتسجيل والانطلاق في اللعب
+​1. الدخول إلى الرابط الرسمي: افتح الرابط الرسمي للمنصة ([https://master-ludo-w-seven.vercel.app](https://master-ludo-w-seven.vercel.app)) من متصفح الهاتف أو الجهاز اللوحي أو الكمبيوتر.
+​2. اختيار اللغة المناسبة: حدد لغتك المفضلة (العربية، الإنجليزية، أو الفرنسية) لتظهر الواجهة والصفحات باللغة المختارة فوراً.
+​3. إنشاء الحساب أو تسجيل الدخول: سجّل دخولك أو أنشئ حسابك لربط تقدمك وبياناتك ورصيدك بالتخزين السحابي الدائم.
+​4. اختيار نمط اللعب وبدء المواجهة: انتقل مباشرة إلى اللودو أو الشطرنج أو صالة الألعاب، واختر اللعب الأونلاين أو التحدي أو المواجهة مع الروبوتات بحسب رغبتك.
+​5. تخصيص القطع ومواصلة التقدم: زُر المتجر لتخصيص قطع اللودو أو اقتناء قطع الشطرنج بالعملات، واستمتع بجولات متواصلة مع حفظ مستمر لتقدمك.  
+​9. الروابط الرسمية وحسابات التواصل والقنوات
+​رابط المنصة الرسمي (Vercel): [https://master-ludo-w-seven.vercel.app](https://master-ludo-w-seven.vercel.app)
+​قناة يوتيوب الرسمية: [https://www.youtube.com/@Master-Ludo-0](https://www.youtube.com/@Master-Ludo-0)
+​حساب تيك توك الرسمي: [https://tiktok.com/@master_ludo_w_seven](https://tiktok.com/@master_ludo_w_seven)
