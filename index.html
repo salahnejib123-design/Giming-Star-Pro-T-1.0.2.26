@@ -4034,6 +4034,7 @@ const icoEl = (k, cls) => { const s = document.createElement('span'); s.classNam
 Object.assign(ICONS, {
   gift: '<rect class="d" x="4" y="10" width="16" height="10" rx="2"/><rect x="4" y="10" width="16" height="10" rx="2"/><rect x="3" y="7" width="18" height="3.500" rx="1.200"/><path d="M12 7v13M12 7C10.600 4.500 7.500 4.200 7.500 5.800S10 7 12 7zm0 0c1.400-2.500 4.500-2.800 4.500-1.200S14 7 12 7z"/>',
   menu: '<path d="M5 7h14M5 12h14M5 17h14"/>',
+  close: '<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>',
   mute: '<path class="d" d="M4 9.500h3.400L12 5.600v12.800l-4.600-3.900H4z"/><path d="M4 9.500h3.400L12 5.600v12.800l-4.600-3.900H4z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>'
 });
 /* emoji -> the game's own line icons (toasts, titles, chips, log, rules). Content emoji (memory cards, mines, card suits) stay as they are. */
@@ -4405,7 +4406,15 @@ function chMaterial(side) {
   for (let i = 0; i < 128; i++) { if (i & 0x88) { i += 7; continue; } const v = CG.pos.b[i]; if (v) s += (v > 0 ? 1 : -1) * CH_VAL[Math.abs(v)]; }
   return side === 1 ? s : -s;
 }
+// the top button: the menu icon during a match; an X once the match is over (it brings the end popup back)
+function chMenuBtn() {
+  const b = $('chMenu'), mode = CG && CG.over ? 'close' : 'menu';
+  if (b.dataset.mode === mode) return;
+  b.dataset.mode = mode; b.innerHTML = '<i class="ic">' + icoSvg(mode) + '</i>';
+  b.setAttribute('aria-label', mode === 'close' ? T('إغلاق') : T('قائمة الشطرنج'));
+}
 function chUpdateUI() {
+  chMenuBtn();
   const bottom = chBottom(), top = -bottom;
   [['chTop', top], ['chBot', bottom]].forEach(([id, side]) => {
     const el = $(id), adv = chMaterial(side);
@@ -4524,6 +4533,7 @@ function chAsk(title, text, yesLabel, onYes) {
 }
 $('chMenu').addEventListener('click', () => {
   if (!CG) return; Sound.sfx('click');
+  if (CG.over) { openModal('m-chess-over'); return; }   // board view after the match: the X brings the end popup back
   const friends = CG.seats[1].type === 'human' && CG.seats[-1].type === 'human';
   $('chDraw').hidden = !friends || CG.over; $('chResign').hidden = CG.over; $('chNew').hidden = !!CG.online;
   openModal('m-chess-menu');
@@ -4569,7 +4579,7 @@ function chEnd(st) {
   $('chOverTitle').textContent = (side === 0 ? '🤝 ' : mine ? '🏆 ' : '♟️ ') + title; $('chOverSub').textContent = sub;   // a small icon that matches the result
   if (CG.online) {
     const winSide = st.result === 'w' ? 1 : st.result === 'b' ? -1 : 0;
-    $('chAgain').hidden = true; $('chOverView').hidden = true; $('chOverCoins').hidden = true;   // an online match ends with one button: back to the main menu
+    $('chAgain').hidden = true; $('chOverView').hidden = false; $('chOverCoins').hidden = true;   // an online match: no challenge button
     if (winSide && winSide === CO.color) { Sound.sfx('win'); confetti(); } else Sound.sfx('shield');
     chRender(); chUpdateUI();
     setTimeout(() => { if (CG && CG.over) openModal('m-chess-over'); }, 700);
@@ -8147,7 +8157,7 @@ function coApply(row, force) {
   CO.version = row.version; CO.updated = row.updated_at; CO.active = row.status === 'active';
   CO.robotAt = 0;
   if (!CO.active) { clearInterval(CO.poll); clearInterval(CO.tick); }
-  if (CG.over) { if (!CO.active) return; closeModal('m-chess-over'); CG.over = false; }   // the local end was not accepted
+  if (CG.over) { if (!CO.active) return; closeModal('m-chess-over'); CG.over = false; chMenuBtn(); }   // the local end was not accepted
   const u = coUnpack(row.state), prevLen = CG.hist.length;
   CG.token++; CG.busy = false;
   CG.pos = u.pos; CG.hist = u.hist; CG.startKey = u.keys[0]; CG.sel = null; CG.targets = []; CG.hint = null; CG.last = u.last;
@@ -9163,8 +9173,8 @@ function osAskOnce() {
     chAsk(T('إشعارات الهاتف'), T('هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟'), T('نعم، فعّلها'), () => notifAsk());
   } catch (e) { /* ignored */ }
 }
-Object.assign(I18N.en, { 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on' });
-Object.assign(I18N.fr, { 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer' });
+Object.assign(I18N.en, { 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on', 'إغلاق': 'Close' });
+Object.assign(I18N.fr, { 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
 function init() {
   startOneSignal();
   i18nCapture($('app'));
