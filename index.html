@@ -4564,16 +4564,18 @@ function chResultText(st) {
 function chEnd(st) {
   CG.over = true; CG.busy = false; CG.token++; store.del(CHSAVE);
   const [title, sub] = chResultText(st);
-  $('chOverTitle').textContent = title; $('chOverSub').textContent = sub;
+  const side = st.result === 'w' ? 1 : st.result === 'b' ? -1 : 0;
+  const mine = CG.online ? side === CO.color : !!(side && CG.seats[side] && CG.seats[side].type === 'human');
+  $('chOverTitle').textContent = (side === 0 ? '🤝 ' : mine ? '🏆 ' : '♟️ ') + title; $('chOverSub').textContent = sub;   // a small icon that matches the result
   if (CG.online) {
     const winSide = st.result === 'w' ? 1 : st.result === 'b' ? -1 : 0;
-    $('chAgain').hidden = false; $('chAgain').textContent = T('تحدٍّ مرة أخرى'); $('chOverCoins').hidden = true;
+    $('chAgain').hidden = true; $('chOverView').hidden = true; $('chOverCoins').hidden = true;   // an online match ends with one button: back to the main menu
     if (winSide && winSide === CO.color) { Sound.sfx('win'); confetti(); } else Sound.sfx('shield');
     chRender(); chUpdateUI();
     setTimeout(() => { if (CG && CG.over) openModal('m-chess-over'); }, 700);
     return;
   }
-  $('chAgain').hidden = false; $('chAgain').textContent = T('مباراة جديدة');
+  $('chAgain').hidden = false; $('chOverView').hidden = false; $('chAgain').textContent = T('مباراة جديدة');
   const humans = [1, -1].filter((s) => CG.seats[s].type === 'human'), bots = [1, -1].filter((s) => CG.seats[s].type === 'bot');
   const win = st.result === 'w' ? 1 : st.result === 'b' ? -1 : 0;
   let coins = 0, msg = '';
@@ -8655,7 +8657,7 @@ function ldOver() {
   $('winSub').textContent = won ? T('أوصلت قطعك الأربع إلى المركز أولاً.') : T('حاول مرة أخرى، المباراة القادمة لك.');
   const resigned = !!LD.resigned;
   if (resigned) $('winSub').textContent = won ? T('استسلم {n}، فزت بالمباراة.', { n: LD.oppName }) : T('لقد استسلمت.');
-  $('winCoins').hidden = true; $('winRank').replaceChildren(); $('wAgain').hidden = resigned && !won; $('wAgain').textContent = T('تحدٍّ مرة أخرى');
+  $('winCoins').hidden = true; $('winRank').replaceChildren(); $('wAgain').hidden = true;   // an online match ends with one button: back to the main menu
   $('wMenu').textContent = T('القائمة الرئيسية');
   Sound.sfx(won ? 'win' : 'shield');
   if (won) confetti();
