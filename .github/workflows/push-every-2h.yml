@@ -16,5 +16,5 @@ jobs:
       - name: Send notice
         env:
           ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
-          ONESIGNAL_APP_ID: a65eeca1-05fa-40ae-a172-ddbd75fc14f0
+          ONESIGNAL_APP_ID: 5028cc5a-ef4e-43c1-9d48-5411082e4bc3
         run: node scripts/send-push.mjs

@@ -1,7 +1,7 @@
 // Phone (external) notifications for one player, sent through OneSignal.
 // Needs ONESIGNAL_REST_KEY in the Vercel environment variables; without it every call quietly does nothing,
 // so the game itself never depends on it. A failure here never changes the answer the player gets.
-const APP_ID = process.env.ONESIGNAL_APP_ID || "a65eeca1-05fa-40ae-a172-ddbd75fc14f0";
+const APP_ID = process.env.ONESIGNAL_APP_ID || "5028cc5a-ef4e-43c1-9d48-5411082e4bc3";
 const SITE = "https://master-ludo-w-seven.vercel.app";
 const ICON = SITE + "/icon-512.png";       // the game logo, shown big in the notification
 const BADGE = SITE + "/badge-96.png";      // white logo on transparent: the small icon in the phone's status bar
