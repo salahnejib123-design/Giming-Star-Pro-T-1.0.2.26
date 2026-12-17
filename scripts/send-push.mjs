@@ -57,8 +57,9 @@ async function send(extra) {
   return { res, text: await res.text() };
 }
 // only players who have not opened the game for 2 hours or more; if that filter is refused, everyone who allowed notifications
-let r = await send({ filters: [{ field: "last_session", relation: ">", hours_ago: "2" }] });
-if (r.res.status === 400) { console.log("filter refused:", r.text); r = await send({ included_segments: ["Subscribed Users"] }); }
+const manual = process.env.EVERYONE === "1";   // a hand-started run (a test) goes to every subscribed phone
+let r = manual ? await send({ included_segments: ["Subscribed Users"] }) : await send({ filters: [{ field: "last_session", relation: ">", hours_ago: "2" }] });
+if (!manual && r.res.status === 400) { console.log("filter refused:", r.text); r = await send({ included_segments: ["Subscribed Users"] }); }
 console.log(slot, "OneSignal status", r.res.status, r.text);
 try { const j = JSON.parse(r.text); if (!j.id || j.recipients === 0) console.log("WARNING: nobody received it (no phone is subscribed yet, or the filter matched nobody)"); } catch (e) { /* ignored */ }
 if (!r.res.ok) process.exit(1);
