@@ -1,7 +1,7 @@
-name: Push three times a day
+name: Push five times a day
 on:
   schedule:
-    - cron: "0 10,15,19 * * *"
+    - cron: "0 9,12,15,18,21 * * *"
   workflow_dispatch:
 permissions:
   contents: read

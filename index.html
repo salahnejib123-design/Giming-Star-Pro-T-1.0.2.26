@@ -9043,7 +9043,38 @@ $('btnInstall').addEventListener('click', async () => {
   showInstallHelp();
 });
 syncInstallBtn();
+/* install banner: on every entry from a web address (not installed, not in a frame) a slim card slides down from the top with the logo and the name, like the browser's own install bar */
+(function installBar() {
+  if (!/^https?:$/.test(location.protocol) || inFrame || INSTALLED || inNativeShell) return;
+  const st = document.createElement('style');
+  st.textContent = '#instBar{position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:10px;right:10px;margin:0 auto;max-width:480px;z-index:99990;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;direction:rtl;color:#fff;font-family:var(--f-body);background:linear-gradient(135deg,rgba(10,53,144,.96),rgba(6,36,104,.96));border:1px solid rgba(176,215,255,.55);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 3px rgba(92,192,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform:translateY(-140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),opacity .3s}#instBar.on{transform:none;opacity:1}#instBar img{width:46px;height:46px;border-radius:12px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}#instBar b{flex:1;min-width:0;font:700 16px/1.2 var(--f-head);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#instBar .ib-go{flex:none;border:0;border-radius:999px;padding:10px 20px;font:700 14px var(--f-body);color:#3a2600;background:linear-gradient(180deg,#ffe27a,#ffc21a);box-shadow:0 4px 0 #d98e00,0 8px 16px rgba(255,194,26,.35);cursor:pointer}#instBar .ib-go:active{transform:translateY(2px);box-shadow:0 2px 0 #d98e00}#instBar .ib-x{flex:none;width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;color:#c3dcff;background:rgba(255,255,255,.12);font:400 18px/1 var(--f-body);cursor:pointer;padding:0}@media (prefers-reduced-motion:reduce){#instBar{transition:opacity .2s}}';
+  document.head.appendChild(st);
+  let bar = null;
+  const hide = () => { if (!bar) return; bar.classList.remove('on'); const b = bar; bar = null; setTimeout(() => b.remove(), 500); };
+  const show = () => {
+    if (bar || document.getElementById('instBar')) return;
+    bar = document.createElement('div'); bar.id = 'instBar'; bar.setAttribute('role', 'dialog');
+    const img = document.createElement('img'); img.src = 'icon-192.png'; img.alt = ''; img.onerror = () => { img.src = 'icon-512.png'; };
+    const name = document.createElement('b'); name.textContent = 'Master Ludo';
+    const go = document.createElement('button'); go.className = 'ib-go'; go.type = 'button'; go.textContent = T('تثبيت');
+    const x = document.createElement('button'); x.className = 'ib-x'; x.type = 'button'; x.setAttribute('aria-label', T('إغلاق')); x.textContent = '✕';
+    bar.append(img, name, go, x); document.body.appendChild(bar);
+    requestAnimationFrame(() => requestAnimationFrame(() => bar && bar.classList.add('on')));
+    x.addEventListener('click', hide);
+    go.addEventListener('click', async () => {
+      const ev = deferredInstall; hide();
+      if (!ev) return;
+      deferredInstall = null;
+      try { ev.prompt(); await ev.userChoice; } catch (e) { /* dismissed */ }
+      syncInstallBtn();
+    });
+  };
+  window.addEventListener('beforeinstallprompt', () => setTimeout(show, 1500));
+  window.addEventListener('appinstalled', hide);
+})();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && document.querySelector('link[rel="manifest"]')) {
+  { const had = !!navigator.serviceWorker.controller; let once = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || once) return; once = true; try { toast(T('للعبة تحديث جديد، أعد فتحها لتجربته'), 6000); } catch (e) { /* ignore */ } }); }
   window.addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').then((reg) => { reg.update().catch(() => {}); }).catch(() => {}); } catch (e) { /* ignore */ } });
 }
 
@@ -9173,8 +9204,8 @@ function osAskOnce() {
     chAsk(T('إشعارات الهاتف'), T('هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟'), T('نعم، فعّلها'), () => notifAsk());
   } catch (e) { /* ignored */ }
 }
-Object.assign(I18N.en, { 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on', 'إغلاق': 'Close' });
-Object.assign(I18N.fr, { 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
+Object.assign(I18N.en, { 'للعبة تحديث جديد، أعد فتحها لتجربته': 'The game has an update, reopen it to try it', 'تثبيت': 'Install', 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on', 'إغلاق': 'Close' });
+Object.assign(I18N.fr, { 'للعبة تحديث جديد، أعد فتحها لتجربته': 'Le jeu a une mise à jour, rouvrez-le pour l\'essayer', 'تثبيت': 'Installer', 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
 function init() {
   startOneSignal();
   i18nCapture($('app'));
