@@ -4649,10 +4649,11 @@ function arcOver(o) {
 }
 $('agOverAgain').addEventListener('click', () => { Sound.sfx('click'); closeModal('m-ag-over'); if (arcOverAgain) arcOverAgain(); });
 $('agOverHub').addEventListener('click', () => { Sound.sfx('click'); arcClose(); });
-const ARC_IMG = { flasks: 1, xo: 1, c4: 1, merge: 1, race: 1, snake: 1, mines: 1, brick: 1, hop: 1 };   // games whose card uses a picture (assets/arcade/<id>.webp); the others get the same framed look around their drawing
+const ARC_PLAIN = { xo: 1, race: 1 };   // these two keep their original drawing and look
+const ARC_IMG = { flasks: 1, c4: 1, merge: 1, snake: 1, mines: 1, brick: 1, hop: 1 };   // games whose card uses a picture (assets/arcade/<id>.webp); the others get the same framed look around their drawing
 function arcIcon(el, id, g) {
   if (ARC_IMG[id]) { el.classList.add('im'); const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = 'assets/arcade/' + id + '.webp'; im.onerror = () => { el.classList.remove('im'); el.innerHTML = g.icon; }; el.appendChild(im); }
-  else { el.classList.add('fr'); el.innerHTML = g.icon; }
+  else { if (!ARC_PLAIN[id]) el.classList.add('fr'); el.innerHTML = g.icon; }
 }
 function arcFillRules(el, onlyId) {
   ARC.order.forEach((id) => {
