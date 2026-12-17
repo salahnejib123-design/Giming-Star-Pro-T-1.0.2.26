@@ -9179,6 +9179,8 @@ function startOneSignal() {
   window.OneSignalDeferred.push(function (OneSignal) {
     OneSignal.init({ appId: ONESIGNAL_APP_ID, allowLocalhostAsSecureOrigin: true, serviceWorkerPath: 'sw.js', serviceWorkerParam: { scope: '/' } }).then(() => {
       // phone notifications are for when the game is not on screen: while it is open, the in-game popups already show the same news
+      { let n = 0; const t = setInterval(() => { if (!$('splash').hidden && ++n < 40) return; clearInterval(t); setTimeout(osAskOnce, 1200); }, 1000); }
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(osAskOnce, 800); });
       try { OneSignal.Notifications.addEventListener('foregroundWillDisplay', (ev) => { if (document.visibilityState === 'visible') ev.preventDefault(); }); } catch (e) { /* older SDK */ }
     }).catch(() => {});
   });
@@ -9198,9 +9200,14 @@ function osUnlink() { if (!OS_LINKED) return; OS_LINKED = ''; osRun((OS) => OS.l
 // once, after the first online sign-in: offer the phone notifications (the browser then asks for its own permission)
 function osAskOnce() {
   try {
-    if (store.get('gs_push_asked', '') || !('Notification' in window) || Notification.permission !== 'default') return;
-    if (!$('splash').hidden) return;
-    store.set('gs_push_asked', '1');
+    if (!ONESIGNAL_APP_ID || !('Notification' in window)) return;
+    const p = Notification.permission;
+    // already allowed (maybe before this phone was signed up): make sure the phone is really subscribed
+    if (p === 'granted') { osRun((OS) => { if (OS.User && OS.User.PushSubscription && !OS.User.PushSubscription.optedIn) return OS.User.PushSubscription.optIn(); }); return; }
+    if (p !== 'default' || !$('splash').hidden) return;
+    const last = +store.get('gs_push_ask_at', 0) || 0;                    // offered again every 12 hours until the player answers, on any entry, signed in or not
+    if (Date.now() - last < 43200000) return;
+    store.set('gs_push_ask_at', Date.now());
     chAsk(T('إشعارات الهاتف'), T('هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟'), T('نعم، فعّلها'), () => notifAsk());
   } catch (e) { /* ignored */ }
 }

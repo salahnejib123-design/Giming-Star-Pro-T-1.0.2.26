@@ -60,4 +60,5 @@ async function send(extra) {
 let r = await send({ filters: [{ field: "last_session", relation: ">", hours_ago: "2" }] });
 if (r.res.status === 400) { console.log("filter refused:", r.text); r = await send({ included_segments: ["Subscribed Users"] }); }
 console.log(slot, "OneSignal status", r.res.status, r.text);
+try { const j = JSON.parse(r.text); if (!j.id || j.recipients === 0) console.log("WARNING: nobody received it (no phone is subscribed yet, or the filter matched nobody)"); } catch (e) { /* ignored */ }
 if (!r.res.ok) process.exit(1);
