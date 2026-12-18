@@ -1055,6 +1055,13 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .mt-sq.mt-cap::after{content:"";position:absolute;inset:6%;border-radius:50%;border:3px solid rgba(200,30,50,.7)}
 .mt-piece{width:86%;height:86%;transition:transform .25s ease;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .mt-sq:hover .mt-piece{transform:translateY(-2px)}
+/* modern look for the memory and star-cards faces: the symbol sits on a glossy round badge */
+.mf.back{background:radial-gradient(circle at 50% 30%,#31377a,#141846);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(0,0,40,.35)}
+.mf.back::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle at 35% 28%,#fff,rgba(205,215,255,.8) 55%,rgba(140,160,255,.5));box-shadow:0 0 16px rgba(150,170,255,.6)}
+.memcard.ok .back{background:radial-gradient(circle at 50% 30%,#2a9a63,#0f4a30);box-shadow:0 0 16px rgba(80,230,140,.75)}
+.pcard:not(.back):not(.wild){background:radial-gradient(circle at 30% 18%,#fff,transparent 55%),linear-gradient(160deg,#fff,color-mix(in srgb,var(--c) 24%,#fff));box-shadow:0 4px 10px rgba(2,6,40,.45),inset 0 0 0 2px color-mix(in srgb,var(--c) 28%,transparent)}
+.pcard:not(.back) .cm::before{content:"";position:absolute;width:64%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle at 35% 28%,#fff,color-mix(in srgb,var(--c) 32%,#fff) 75%);box-shadow:0 2px 8px color-mix(in srgb,var(--c) 45%,transparent)}
+.pcard.wild .cm::before{display:none}
 </style>
 <style>
 .olPlayCard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(127,188,255,.2),rgba(255,194,26,.16));color:inherit;font:inherit;cursor:pointer}
@@ -5234,41 +5241,37 @@ const RC = (() => {
       c.globalCompositeOperation = 'source-over';
     }
   }
-  function carShape(c, x, y, s, col, o) {
-    o = o || {}; const kind = o.kind || 'sedan';
-    if (kind === 'truck') { truckShape(c, x, y, s, col, o); return; }
-    const K = KD[kind] || KD.sedan, w = K.w * s, hgt = K.h * s, k = s, tall = kind === 'suv';
+  function carShape(c, x, y, s, col, o) {   // ONE rounded car (rear view) for the player and all traffic; only the colour changes
+    o = o || {}; const k = s, w = 76 * s, hgt = 60 * s, bw = w * 0.86;
     c.save(); c.translate(x, y);
     if (o.rot) { c.translate(0, -hgt * 0.4); c.rotate(o.rot); c.translate(0, hgt * 0.4); }
     if (o.tilt) c.transform(1, 0, o.tilt * 0.1, 1, 0, 0);
-    c.fillStyle = 'rgba(0,0,0,.5)'; c.beginPath(); c.ellipse(0, 0, w * 0.58, 7 * k, 0, 0, 7); c.fill();
-    if (o.glow) { const g = c.createRadialGradient(0, 0, 4, 0, 0, w * 0.8); g.addColorStop(0, 'rgba(60,220,255,.6)'); g.addColorStop(1, 'rgba(60,220,255,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(0, 2 * k, w * 0.8, 17 * k, 0, 0, 7); c.fill(); }
-    c.fillStyle = '#07070d'; rr(c, -w * 0.49, -16 * k, 14 * k, 16 * k, 3 * k); c.fill(); rr(c, w * 0.49 - 14 * k, -16 * k, 14 * k, 16 * k, 3 * k); c.fill();
-    c.fillStyle = 'rgba(190,200,230,.16)'; c.fillRect(-w * 0.49 + 2 * k, -14 * k, 3 * k, 11 * k); c.fillRect(w * 0.49 - 5 * k, -14 * k, 3 * k, 11 * k);
-    const bg = c.createLinearGradient(0, -hgt * 0.62, 0, -4 * k); bg.addColorStop(0, o.light || shade(col, 0.18)); bg.addColorStop(0.5, col); bg.addColorStop(1, shade(col, -0.5));
-    c.fillStyle = bg; rr(c, -w / 2, -hgt * 0.62, w, hgt * 0.56, 9 * k); c.fill();
-    c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = Math.max(0.6, 1.1 * k); c.beginPath(); c.moveTo(-w * 0.44, -hgt * 0.6); c.lineTo(w * 0.44, -hgt * 0.6); c.stroke();
-    const cw = w * K.cw, ch = hgt * K.ch, cy = -hgt * 0.58, bw = w * (tall ? 0.44 : 0.4);
-    c.fillStyle = shade(col, -0.18); c.beginPath(); c.moveTo(-bw, cy); c.lineTo(-cw / 2, cy - ch); c.lineTo(cw / 2, cy - ch); c.lineTo(bw, cy); c.closePath(); c.fill();
-    const gg = c.createLinearGradient(0, cy - ch, 0, cy); gg.addColorStop(0, '#2c3d82'); gg.addColorStop(1, '#080d2a');
-    const gw = w * (tall ? 0.4 : 0.34);
-    c.fillStyle = gg; c.beginPath(); c.moveTo(-gw, cy - 2 * k); c.lineTo(-cw / 2 + 4 * k, cy - ch + 3 * k); c.lineTo(cw / 2 - 4 * k, cy - ch + 3 * k); c.lineTo(gw, cy - 2 * k); c.closePath(); c.fill();
-    c.fillStyle = 'rgba(255,255,255,.2)'; c.beginPath(); c.moveTo(-cw / 2 + 6 * k, cy - ch + 4 * k); c.lineTo(-cw / 6, cy - ch + 4 * k); c.lineTo(-cw / 3, cy - 3 * k); c.lineTo(-cw / 2 - 2 * k, cy - 3 * k); c.fill();
-    if (o.spoiler || kind === 'sport') { c.fillStyle = shade(col, -0.6); c.fillRect(-w * 0.52, cy - ch - 5 * k, w * 1.04, 4.5 * k); c.fillRect(-w * 0.42, cy - ch - 1 * k, 4 * k, 7 * k); c.fillRect(w * 0.42 - 4 * k, cy - ch - 1 * k, 4 * k, 7 * k); c.fillStyle = col; c.fillRect(-w * 0.52, cy - ch - 5 * k, w * 1.04, 1.4 * k); }
-    if (o.taxi) { c.fillStyle = '#fff6b8'; rr(c, -w * 0.12, cy - ch - 8 * k, w * 0.24, 8 * k, 2 * k); c.fill(); c.fillStyle = '#222'; c.fillRect(-w * 0.09, cy - ch - 5.5 * k, w * 0.18, 1.6 * k); }
+    c.fillStyle = 'rgba(0,0,0,.5)'; c.beginPath(); c.ellipse(0, 0, w * 0.56, 7 * k, 0, 0, 7); c.fill();
+    if (o.glow) { const g = c.createRadialGradient(0, 0, 4, 0, 0, w * 0.8); g.addColorStop(0, 'rgba(255,90,200,.55)'); g.addColorStop(1, 'rgba(255,90,200,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(0, 2 * k, w * 0.8, 12 * k, 0, 0, 7); c.fill(); }
+    c.fillStyle = '#0a0a14'; rr(c, -bw / 2 - 3 * k, -hgt * 0.3, 9 * k, hgt * 0.3, 3 * k); c.fill(); rr(c, bw / 2 - 6 * k, -hgt * 0.3, 9 * k, hgt * 0.3, 3 * k); c.fill();
+    const gc = o.grad || [shade(col, 0.28), col, shade(col, -0.42)];
+    const bg = c.createLinearGradient(0, -hgt, 0, -hgt * 0.04); bg.addColorStop(0, gc[0]); bg.addColorStop(0.5, gc[1]); bg.addColorStop(1, gc[2]);
+    c.fillStyle = bg; rr(c, -bw / 2, -hgt * 0.66, bw, hgt * 0.6, bw * 0.22); c.fill(); rr(c, -bw * 0.41, -hgt, bw * 0.82, hgt * 0.58, bw * 0.26); c.fill();
+    c.fillStyle = gc[1]; [-1, 1].forEach((sd) => { rr(c, sd < 0 ? -bw / 2 - 4 * k : bw / 2 - 2 * k, -hgt * 0.72, 6 * k, 8 * k, 3 * k); c.fill(); });
+    c.fillStyle = 'rgba(255,255,255,.2)'; rr(c, -bw * 0.3, -hgt * 0.985, bw * 0.6, hgt * 0.07, 3 * k); c.fill();
+    const gg = c.createLinearGradient(0, -hgt * 0.9, 0, -hgt * 0.6); gg.addColorStop(0, '#3b4192'); gg.addColorStop(1, '#14173d');
+    c.fillStyle = gg; rr(c, -bw * 0.33, -hgt * 0.9, bw * 0.66, hgt * 0.3, 6 * k); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.16)'; c.beginPath(); c.moveTo(-bw * 0.28, -hgt * 0.88); c.lineTo(-bw * 0.06, -hgt * 0.88); c.lineTo(-bw * 0.17, -hgt * 0.62); c.lineTo(-bw * 0.3, -hgt * 0.62); c.fill();
+    if (o.taxi) { c.fillStyle = '#fff6b8'; rr(c, -w * 0.12, -hgt - 7 * k, w * 0.24, 8 * k, 2 * k); c.fill(); }
     if (o.police) {
-      const f = Math.floor(RC.t * 9) & 1; c.fillStyle = '#101018'; c.fillRect(-w * 0.22, cy - ch - 5 * k, w * 0.44, 5 * k);
-      c.fillStyle = f ? '#ff2a3a' : '#5a0f18'; c.fillRect(-w * 0.22, cy - ch - 5 * k, w * 0.22, 5 * k); c.fillStyle = f ? '#0f2a5a' : '#2f7bff'; c.fillRect(0, cy - ch - 5 * k, w * 0.22, 5 * k);
-      if (s > 0.3) { c.globalCompositeOperation = 'lighter'; const gx = (f ? -1 : 1) * w * 0.11, g = c.createRadialGradient(gx, cy - ch - 2 * k, 1, gx, cy - ch - 2 * k, 34 * k); g.addColorStop(0, f ? 'rgba(255,40,60,.8)' : 'rgba(60,130,255,.8)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.beginPath(); c.arc(gx, cy - ch - 2 * k, 34 * k, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over'; }
-      c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(-w * 0.5, -hgt * 0.36, w, 3.5 * k);
+      const f = Math.floor(RC.t * 9) & 1; c.fillStyle = f ? '#ff2a3a' : '#5a0f18'; rr(c, -w * 0.2, -hgt - 6 * k, w * 0.2, 7 * k, 2 * k); c.fill(); c.fillStyle = f ? '#0f2a5a' : '#2f7bff'; rr(c, 0, -hgt - 6 * k, w * 0.2, 7 * k, 2 * k); c.fill();
     }
-    lights(c, w, hgt, k, o, s);
-    c.fillStyle = '#e9edf7'; rr(c, -w * 0.1, -hgt * 0.27, w * 0.2, 6 * k, 1.5 * k); c.fill();
-    c.fillStyle = '#12121c'; c.fillRect(-w * 0.5, -hgt * 0.14, w, 5 * k);
-    c.fillStyle = '#2a2a38'; [-1, 1].forEach((sd) => { c.beginPath(); c.arc(sd * w * 0.24, -hgt * 0.1, 3.2 * k, 0, 7); c.fill(); });
+    c.fillStyle = o.brake ? '#ff8aa0' : '#ff3b5c'; rr(c, -bw * 0.43, -hgt * 0.5, bw * 0.25, 8 * k, 4 * k); c.fill(); rr(c, bw * 0.18, -hgt * 0.5, bw * 0.25, 8 * k, 4 * k); c.fill();
+    if (s > 0.3) {
+      c.globalCompositeOperation = 'lighter';
+      [-1, 1].forEach((sd) => { const gx = sd * bw * 0.305, gy = -hgt * 0.5 + 4 * k, gr = (o.brake ? 30 : 20) * k, g = c.createRadialGradient(gx, gy, 1, gx, gy, gr); g.addColorStop(0, 'rgba(255,50,90,.7)'); g.addColorStop(1, 'rgba(255,50,90,0)'); c.fillStyle = g; c.beginPath(); c.arc(gx, gy, gr, 0, 7); c.fill(); });
+      c.globalCompositeOperation = 'source-over';
+    }
+    c.fillStyle = 'rgba(0,0,0,.22)'; rr(c, -bw * 0.36, -hgt * 0.28, bw * 0.72, hgt * 0.17, 5 * k); c.fill();
+    c.fillStyle = '#eef1fb'; rr(c, -bw * 0.1, -hgt * 0.24, bw * 0.2, 6 * k, 1.5 * k); c.fill();
     if (o.flame) {
-      const f = c.createLinearGradient(0, -6 * k, 0, 18 * k); f.addColorStop(0, 'rgba(255,255,255,.95)'); f.addColorStop(0.35, 'rgba(90,210,255,.85)'); f.addColorStop(1, 'rgba(60,90,255,0)');
-      c.fillStyle = f; [-1, 1].forEach((sd) => { c.beginPath(); c.moveTo(sd * w * 0.24 - 5 * k, -6 * k); c.lineTo(sd * w * 0.24 + 5 * k, -6 * k); c.lineTo(sd * w * 0.24, (16 + Math.random() * 12) * k); c.fill(); });
+      const f = c.createLinearGradient(0, -6 * k, 0, 18 * k); f.addColorStop(0, 'rgba(255,255,255,.95)'); f.addColorStop(0.35, 'rgba(255,120,220,.85)'); f.addColorStop(1, 'rgba(140,80,255,0)');
+      c.fillStyle = f; [-1, 1].forEach((sd) => { c.beginPath(); c.moveTo(sd * w * 0.22 - 5 * k, -6 * k); c.lineTo(sd * w * 0.22 + 5 * k, -6 * k); c.lineTo(sd * w * 0.22, (16 + Math.random() * 12) * k); c.fill(); });
     }
     c.restore();
   }
@@ -5389,10 +5392,13 @@ Object.assign(RC, (() => {
     for (let y = HOR; y < H; y += 2, i++) {
       const u = (y + 1 - HOR) / (H - HOR), half = hw(u), cx = cxAt(u, R.curve), p = par[i];
       c.fillStyle = p ? rA : rB; c.fillRect(cx - half, y, half * 2, 2.6);
-      const ew = Math.max(1.2, half * 0.075); c.fillStyle = p ? eA : eB; c.fillRect(cx - half - ew, y, ew, 2.6); c.fillRect(cx + half, y, ew, 2.6);
-      if (p) { const lw = Math.max(0.6, 3.2 * u); c.fillStyle = 'rgba(255,255,255,.78)'; c.fillRect(cx - half / 3 - lw / 2, y, lw, 2.6); c.fillRect(cx + half / 3 - lw / 2, y, lw, 2.6); }
+      const ew = Math.max(1.4, half * 0.05); c.fillStyle = 'rgba(105,228,255,.95)'; c.fillRect(cx - half - ew, y, ew, 2.6); c.fillRect(cx + half, y, ew, 2.6);   // glowing blue edge lines
+      if (p) { const lw = Math.max(0.8, 3.8 * u); c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(cx - half / 3 - lw / 2, y, lw, 2.6); c.fillRect(cx + half / 3 - lw / 2, y, lw, 2.6); }
       else if (u > 0.55) { c.fillStyle = 'rgba(0,0,0,.07)'; c.fillRect(cx - half * 0.55, y, half * 0.18, 2.6); c.fillRect(cx + half * 0.37, y, half * 0.18, 2.6); }    // tyre-worn tracks
     }
+    c.save(); c.strokeStyle = 'rgba(130,238,255,.9)'; c.lineWidth = 2; c.shadowColor = '#4fd8ff'; c.shadowBlur = 9;
+    [-1, 1].forEach((sd) => { c.beginPath(); for (let k = 0; k <= 30; k++) { const u = k / 30, px = cxAt(u, R.curve) + sd * hw(u), py = yAt(u); if (k) c.lineTo(px, py); else c.moveTo(px, py); } c.stroke(); });
+    c.restore();
     const fog = c.createLinearGradient(0, HOR, 0, HOR + 80); fog.addColorStop(0, css(Z.fog, 0.6)); fog.addColorStop(1, css(Z.fog, 0)); c.fillStyle = fog; c.fillRect(0, HOR, W, 80);
     c.strokeStyle = css(Z.rail, 0.9); c.lineWidth = 2; c.shadowColor = css(Z.rail); c.shadowBlur = 8;
     [-1, 1].forEach((sd) => { c.beginPath(); for (let k = 0; k <= 30; k++) { const u = k / 30, px = cxAt(u, R.curve) + sd * hw(u) * 1.09, py = yAt(u); if (k) c.lineTo(px, py); else c.moveTo(px, py); } c.stroke(); });
@@ -5577,7 +5583,7 @@ Object.assign(RC, (() => {
     const tilt = R.st === 'over' ? R.spin : (R.steer || (R.tgt != null ? clamp((R.tgt - R.px) * 3, -1, 1) : 0)) + ((R.keys.r ? 1 : 0) - (R.keys.l ? 1 : 0));
     const nitro = R.nitro > 0;
     if (nitro && R.st === 'run') { c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(x, y - 20, 4, x, y - 20, 120); g.addColorStop(0, 'rgba(60,200,255,.55)'); g.addColorStop(1, 'rgba(60,200,255,0)'); c.fillStyle = g; c.fillRect(x - 130, y - 140, 260, 180); c.restore(); }
-    carShape(c, x, y, u, '#2a8cff', { kind: 'sport', glow: 1, tilt, rot: R.st === 'over' ? R.spin * 0.6 : 0, flame: R.st === 'run' && (nitro || R.v > 74), brake: R.st === 'over', light: '#8fd0ff' });
+    carShape(c, x, y, u, '#ff4fa3', { grad: ['#ff80ac', '#e85aa8', '#8c52ee'], glow: 1, tilt, rot: R.st === 'over' ? R.spin * 0.6 : 0, flame: R.st === 'run' && (nitro || R.v > 74), brake: R.st === 'over' });
     if (R.shield > 0 && R.st !== 'over') {
       const a = R.shield < 1.5 ? (Math.sin(RC.t * 22) > 0 ? 1 : 0.35) : 1;
       c.save(); c.globalAlpha = a; c.translate(x, y - 24); const g = c.createRadialGradient(0, 0, 18, 0, 0, 70); g.addColorStop(0, 'rgba(59,255,176,0)'); g.addColorStop(0.8, 'rgba(59,255,176,.28)'); g.addColorStop(1, 'rgba(160,255,220,.7)');
@@ -5668,7 +5674,7 @@ Object.assign(RC, (() => {
 /* ===== Neon Racer — part 4/4: game logic, power-ups, engine sound, controls, registration ===== */
 (() => {
   const { W, H, UP, DP, LANES, clamp, ZONES, ZLEN, hw, cxAt, yAt, zoneAt } = RC;
-  const PAL = ['#ff3b6b', '#ffb02e', '#2ee6a6', '#9b6bff', '#e9eeff', '#ff7a2e', '#35c9ff'];
+  const PAL = ['#ff3b3b', '#ffb02e', '#2ee6a6', '#5be15a', '#e9eeff', '#ff7a2e', '#35c9ff'];   // the player's car is pink-purple, so traffic avoids those
   const KINDS = [['sedan', 40], ['sport', 18], ['suv', 16], ['truck', 10], ['taxi', 10], ['police', 6]];
   const SPEED = { sedan: [12, 26], sport: [22, 30], suv: [12, 22], truck: [8, 13], taxi: [12, 20], police: [16, 24] };
   const HALF = { sedan: 0.27, sport: 0.28, suv: 0.3, truck: 0.33, taxi: 0.27, police: 0.27 };
