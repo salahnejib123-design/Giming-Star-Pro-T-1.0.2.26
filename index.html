@@ -8321,11 +8321,20 @@ async function olAnswerRequest(id, accept) {
   olInvDone(); olRefresh();
 }
 // called on every check: queues the new events (a challenge, its answer, a friend request)
+// everything that is addressed to this player (a friend request, a challenge, its answer) is also kept in the bell list, once each, with the red badge
+function olInboxNote(key, title, text) {
+  try {
+    const ks = store.get('gs_inbox_keys', []); const seen = Array.isArray(ks) ? ks : [];
+    if (seen.includes(key)) return;
+    seen.push(key); store.set('gs_inbox_keys', seen.slice(-200));
+    const m = getMeta(); m.notes = [{ title, text, vars: {}, unread: true, at: Date.now() }].concat(m.notes || []).slice(0, 40); saveMeta(m); refreshNotifBadge();
+  } catch (e) { /* ignored */ }
+}
 function olNotify(chal, friends) {
   const boot = !OL_BOOTED; OL_BOOTED = true;
   const nowS = Date.now() + OL_SKEW;
   const live = new Set();           // requests and challenges that still wait for an answer
-  const add = (key, item, waiting) => { if (waiting) { live.add(key); item.waitKey = key; } if (OL_SEEN.has(key)) return; OL_SEEN.add(key); if (!boot || waiting) olInvPush(item); };
+  const add = (key, item, waiting) => { if (waiting) { live.add(key); item.waitKey = key; } if (OL_SEEN.has(key)) return; OL_SEEN.add(key); olInboxNote(key, item.title, item.text); if (!boot || waiting) olInvPush(item); };
   chal.forEach((c) => {
     const until = Date.parse(c.expires_at) - OL_SKEW;
     if (olMe && c.to_user === olMe.id && c.status === 'pending' && until > nowS) {
