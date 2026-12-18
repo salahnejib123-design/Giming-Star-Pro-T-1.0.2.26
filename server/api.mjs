@@ -192,6 +192,13 @@ async function nudgeFriend(uid, body) {   // a friend who is out of the game or 
 }
 async function runRpc(uid, name, body) {
   if (name === "nudge_friend") return nudgeFriend(uid, body);
+  if (name === "respond_friend_request") {   // a refusal removes the request completely, for both players, whatever the state was
+    const acc = body.accept ?? body.p_accept;
+    if (acc === false || acc === "false") {
+      await pool.query("DELETE FROM friendships WHERE user_a = $1 AND user_b = $2 AND status = 'pending'", [body.requester ?? body.p_requester, uid]);
+      return [{ respond_friend_request: "declined" }];
+    }
+  }
   const pre = await beforeRpc(uid, name, body);
   const rows = await asPlayer(uid, (client) => callRpc(client, name, body));
   await afterRpc(uid, name, body, rows, pre);
