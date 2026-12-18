@@ -531,6 +531,9 @@ html[data-theme=night] .glass,html[data-theme=night] .modal .card{background:lin
     radial-gradient(70% 55% at 70% 95%,rgba(0,200,200,.35),transparent 70%),
     radial-gradient(60% 50% at 8% 90%,rgba(255,90,160,.28),transparent 70%),
     linear-gradient(180deg,#0b1240 0%,#0a0f33 55%,#060822 100%)}
+/* the game's own background: the Ludo board pattern, with a soft dark veil so the texts stay clear */
+body,#s-game,#s-chess{background-color:#0a1f5c;background-image:linear-gradient(180deg,rgba(4,10,40,.2),rgba(4,10,40,.5)),url(assets/bg-board.webp);background-size:cover;background-position:center;background-attachment:fixed}
+body::before{opacity:.2}body::after{opacity:.35}
 .btn.small,.btn.big{box-shadow:0 6px 18px rgba(2,6,40,.38),inset 0 1px 0 rgba(255,255,255,.55)}
 
 /* ===== v1.7 — Arcade, gear button, modern icon plates ===== */
