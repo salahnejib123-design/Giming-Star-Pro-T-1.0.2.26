@@ -1,8 +1,9 @@
 // The five daily phone notifications (the scheduled job runs this at five times a day).
 // They go to players who allowed notifications and have not opened the game for some hours.
 // Needs the ONESIGNAL_REST_KEY secret. Nothing is written to the repository and nothing appears inside the game.
-const KEY = process.env.ONESIGNAL_REST_KEY, APP = process.env.ONESIGNAL_APP_ID;
+const KEY = (process.env.ONESIGNAL_REST_KEY || process.env.ONESIGNAL_REST_API_KEY || "").trim(), APP = process.env.ONESIGNAL_APP_ID;
 if (!KEY || !APP) { console.log("ONESIGNAL_REST_KEY is missing"); process.exit(1); }
+console.log("key length", KEY.length, "starts", KEY.slice(0, 9));   // never prints the rest of the key
 const SITE = "https://master-ludo-w-seven.vercel.app";
 const SLOTS = {   // morning, noon, afternoon, late, evening (UTC hours of the five runs: 9, 12, 15, 18, 21)
   morning: [

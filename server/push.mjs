@@ -43,7 +43,7 @@ export const TEXTS = {
 
 // topic: a new notice with the same topic replaces the earlier one in the phone's tray (this is how a cancel clears it)
 export async function pushTo(uid, text, { topic, ttl = 86400, kind = "event" } = {}) {
-  const key = process.env.ONESIGNAL_REST_KEY;
+  const key = (process.env.ONESIGNAL_REST_KEY || process.env.ONESIGNAL_REST_API_KEY || "").trim();
   if (!key || !uid || !text) return false;
   try {
     const ctl = new AbortController();

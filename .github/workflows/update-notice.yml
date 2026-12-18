@@ -13,6 +13,6 @@ jobs:
           node-version: "20"
       - name: Send update notice
         env:
-          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY || secrets.ONESIGNAL_REST_API_KEY }}
           ONESIGNAL_APP_ID: 5028cc5a-ef4e-43c1-9d48-5411082e4bc3
         run: node scripts/send-update.mjs

@@ -15,7 +15,7 @@ jobs:
           node-version: "20"
       - name: Send notice
         env:
-          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY || secrets.ONESIGNAL_REST_API_KEY }}
           ONESIGNAL_APP_ID: 5028cc5a-ef4e-43c1-9d48-5411082e4bc3
           EVERYONE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: node scripts/send-push.mjs
