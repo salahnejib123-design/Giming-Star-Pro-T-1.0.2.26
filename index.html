@@ -106,7 +106,7 @@ html.force-land body{position:fixed;top:0;left:50%;transform:translateX(-50%);he
 .topupbtn svg{width:23px;height:23px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .notifround svg{width:19px;height:19px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 .notifitem{display:grid;gap:8px;padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.notifitem .ol-del{display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,120,130,.45);background:rgba(255,80,95,.14);color:#ffb3b9;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}.notifitem .ol-del:active{transform:scale(.96)}.notifitem{transition:opacity .25s,transform .25s}.notifitem.gone{opacity:0;transform:translateX(30px)}
+.notifitem .ol-del,#btnNotifAll{display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,120,130,.45);background:rgba(255,80,95,.14);color:#ffb3b9;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}.notifitem .ol-del:active,#btnNotifAll:active{transform:scale(.96)}.notifitem .ol-del[hidden],#btnNotifAll[hidden]{display:none}.notifitem{transition:opacity .25s,transform .25s}.notifitem.gone{opacity:0;transform:translateX(30px)}
 .notifitem.fresh{border-color:#ffd24a;box-shadow:0 0 0 1px rgba(255,210,74,.35),0 10px 26px rgba(255,210,74,.14)}
 .notifitem small{font-size:.78rem;opacity:.8}
 .notifitem .nt{display:flex;align-items:center;gap:8px}
@@ -1548,6 +1548,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <div class="modal" id="m-notif" hidden>
   <div class="card glass" role="dialog" aria-modal="true" aria-labelledby="t-notif" style="display:grid;gap:12px;max-height:88dvh;overflow:auto">
     <h2 id="t-notif" style="margin:0;text-align:center">الإشعارات</h2>
+    <div style="display:flex;justify-content:flex-end"><button class="ol-del" id="btnNotifAll" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5"/></svg><span>حذف الكل</span></button></div>
     <div id="notifList" style="display:grid;gap:10px"></div>
     <button class="btn primary" id="btnNotifPerm" type="button" style="width:100%">تفعيل إشعارات الهاتف</button>
     <button class="btn" type="button" data-close="m-notif" style="width:100%">إغلاق</button>
@@ -9244,8 +9245,8 @@ function osAskOnce() {
     chAsk(T('إشعارات الهاتف'), T('هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟'), T('نعم، فعّلها'), () => notifAsk());
   } catch (e) { /* ignored */ }
 }
-Object.assign(I18N.en, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is not available now: you have {d} diamonds. It opens again when your balance drops to {m} diamonds or less.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "This time: {n} coins and {d} diamonds", "غير متاح الآن": "Not available now", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is available now. After each top-up you cannot top up again until your balance drops to {m} diamonds or less."}); Object.assign(I18N.en, { 'تم قبول طلب الصداقة': 'Friend request accepted', '{n} قبل صداقتك.': '{n} accepted your friendship.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': '{n} is not in the game right now, we sent an invitation notification', '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': '{n} has no internet right now, we sent an invitation notification', 'للعبة تحديث جديد، أعد فتحها لتجربته': 'The game has an update, reopen it to try it', 'تثبيت': 'Install', 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on', 'إغلاق': 'Close' });
-Object.assign(I18N.fr, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge n'est pas disponible : vous avez {d} diamants. Elle rouvre quand votre solde tombe à {m} diamants ou moins.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "Cette fois : {n} pièces et {d} diamants", "غير متاح الآن": "Indisponible pour le moment", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge est disponible. Après chaque recharge, vous ne pouvez pas recharger avant que votre solde tombe à {m} diamants ou moins."}); Object.assign(I18N.fr, { 'تم قبول طلب الصداقة': "Demande d'ami acceptée", '{n} قبل صداقتك.': '{n} a accepté votre amitié.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': "{n} n'est pas dans le jeu pour le moment, nous lui avons envoyé une notification", '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': "{n} n'a pas d'internet pour le moment, nous lui avons envoyé une notification", 'للعبة تحديث جديد، أعد فتحها لتجربته': 'Le jeu a une mise à jour, rouvrez-le pour l\'essayer', 'تثبيت': 'Installer', 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
+Object.assign(I18N.en, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is not available now: you have {d} diamonds. It opens again when your balance drops to {m} diamonds or less.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "This time: {n} coins and {d} diamonds", "غير متاح الآن": "Not available now", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is available now. After each top-up you cannot top up again until your balance drops to {m} diamonds or less."}); Object.assign(I18N.en, { 'حذف الكل': 'Delete all' }); Object.assign(I18N.en, { 'تم قبول طلب الصداقة': 'Friend request accepted', '{n} قبل صداقتك.': '{n} accepted your friendship.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': '{n} is not in the game right now, we sent an invitation notification', '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': '{n} has no internet right now, we sent an invitation notification', 'للعبة تحديث جديد، أعد فتحها لتجربته': 'The game has an update, reopen it to try it', 'تثبيت': 'Install', 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on', 'إغلاق': 'Close' });
+Object.assign(I18N.fr, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge n'est pas disponible : vous avez {d} diamants. Elle rouvre quand votre solde tombe à {m} diamants ou moins.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "Cette fois : {n} pièces et {d} diamants", "غير متاح الآن": "Indisponible pour le moment", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge est disponible. Après chaque recharge, vous ne pouvez pas recharger avant que votre solde tombe à {m} diamants ou moins."}); Object.assign(I18N.fr, { 'حذف الكل': 'Tout supprimer' }); Object.assign(I18N.fr, { 'تم قبول طلب الصداقة': "Demande d'ami acceptée", '{n} قبل صداقتك.': '{n} a accepté votre amitié.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': "{n} n'est pas dans le jeu pour le moment, nous lui avons envoyé une notification", '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': "{n} n'a pas d'internet pour le moment, nous lui avons envoyé une notification", 'للعبة تحديث جديد، أعد فتحها لتجربته': 'Le jeu a une mise à jour, rouvrez-le pour l\'essayer', 'تثبيت': 'Installer', 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
 function init() {
   startOneSignal();
   i18nCapture($('app'));
@@ -9624,7 +9625,7 @@ function notifDelete(it, card) {                      // at once, no question as
     else { const hid = notifHidden(); hid.push(notifKey(it)); store.set('gs_notif_hide', hid.slice(-200)); }
   } catch (e) { /* ignore */ }
   card.classList.add('gone');
-  setTimeout(() => { const box = card.parentNode; card.remove(); if (box && !box.children.length) box.appendChild(h('p', 'muted', T('لا توجد إشعارات حالياً'))); }, 250);
+  setTimeout(() => { const box = card.parentNode; card.remove(); if (box && !box.children.length) box.appendChild(h('p', 'muted', T('لا توجد إشعارات حالياً'))); const ab = $('btnNotifAll'); if (ab) ab.hidden = !document.querySelector('#notifList .ol-del'); }, 250);
   refreshNotifBadge();
 }
 async function loadNotifs() {
@@ -9641,6 +9642,7 @@ function renderNotifs(remote) {
   const m = getMeta(); const local = (m.notes || []);
   const hid = notifHidden();
   const items = local.map((n) => Object.assign({ local: true }, n)).concat(remote.filter((r) => !hid.includes(notifKey(r))));
+  const allBtn = $('btnNotifAll'); if (allBtn) allBtn.hidden = !items.some((it) => !(it.code && !it.used));
   if (!items.length) { box.appendChild(h('p', 'muted', T('لا توجد إشعارات حالياً'))); return; }
   items.forEach((it) => {
     const card = h('div', 'notifitem');
@@ -9679,6 +9681,16 @@ async function refreshNotifBadge() {
   b.hidden = !open; b.textContent = String(open);
 }
 $('btnNotif').addEventListener('click', openNotif);
+$('btnNotifAll').addEventListener('click', async () => {      // at once, no question asked; an unused recharge code stays
+  Sound.sfx('click');
+  try {
+    const m = getMeta(); m.notes = (m.notes || []).filter((n) => n.code && !n.used); saveMeta(m);
+    const remote = await loadNotifs(); const hid = notifHidden();
+    remote.forEach((r) => { if (!(r.code && !r.used)) hid.push(notifKey(r)); });
+    store.set('gs_notif_hide', hid.slice(-200)); renderNotifs(remote);
+  } catch (e) { /* ignore */ }
+  refreshNotifBadge();
+});
 $('btnNotifPerm').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); notifAsk(); });
 refreshNotifBadge();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkPayReturn(); });
