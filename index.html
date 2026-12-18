@@ -102,6 +102,7 @@ html.force-land body{position:fixed;top:0;left:50%;transform:translateX(-50%);he
 .notifround[hidden]{display:none}
 .pills{display:inline-flex;align-items:center;gap:6px}
 .topupbtn:active,.notifround:active{transform:scale(.94)}
+#topNote.warn{color:#ffd24a;font-weight:700}
 .topupbtn svg{width:23px;height:23px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .notifround svg{width:19px;height:19px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 .notifitem{display:grid;gap:8px;padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -1558,6 +1559,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   <div class="card glass" role="dialog" aria-modal="true" aria-labelledby="t-topup" style="display:grid;gap:12px;max-height:88dvh;overflow:auto">
     <h2 id="t-topup" style="margin:0;text-align:center">شحن اللعبة</h2>
     <p class="muted" style="margin:0;text-align:center;line-height:1.7">زيارة تطبيق بنكيلي لمدة خمس دقائق تمنحك <b>500 ماسة</b> تستعملها في المتجر.</p>
+    <p id="topNote" class="muted" style="margin:0;text-align:center;line-height:1.7;font-size:.9rem"></p>
     <div class="credit" style="width:100%"><span>رقم الشحن</span><b dir="ltr" id="payNum">+222 36 79 79 04</b></div>
     <button class="btn" id="payCopy" type="button" style="width:100%">نسخ الرقم</button>
     <h3 style="margin:4px 0 0">ادفع عبر تطبيق بنكيلي</h3>
@@ -9242,8 +9244,8 @@ function osAskOnce() {
     chAsk(T('إشعارات الهاتف'), T('هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟'), T('نعم، فعّلها'), () => notifAsk());
   } catch (e) { /* ignored */ }
 }
-Object.assign(I18N.en, { 'تم قبول طلب الصداقة': 'Friend request accepted', '{n} قبل صداقتك.': '{n} accepted your friendship.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': '{n} is not in the game right now, we sent an invitation notification', '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': '{n} has no internet right now, we sent an invitation notification', 'للعبة تحديث جديد، أعد فتحها لتجربته': 'The game has an update, reopen it to try it', 'تثبيت': 'Install', 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on', 'إغلاق': 'Close' });
-Object.assign(I18N.fr, { 'تم قبول طلب الصداقة': "Demande d'ami acceptée", '{n} قبل صداقتك.': '{n} a accepté votre amitié.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': "{n} n'est pas dans le jeu pour le moment, nous lui avons envoyé une notification", '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': "{n} n'a pas d'internet pour le moment, nous lui avons envoyé une notification", 'للعبة تحديث جديد، أعد فتحها لتجربته': 'Le jeu a une mise à jour, rouvrez-le pour l\'essayer', 'تثبيت': 'Installer', 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
+Object.assign(I18N.en, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is not available now: you have {d} diamonds. It opens again when your balance drops to {m} diamonds or less.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "This time: {n} coins and {d} diamonds", "غير متاح الآن": "Not available now", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is available now. After each top-up you cannot top up again until your balance drops to {m} diamonds or less."}); Object.assign(I18N.en, { 'تم قبول طلب الصداقة': 'Friend request accepted', '{n} قبل صداقتك.': '{n} accepted your friendship.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': '{n} is not in the game right now, we sent an invitation notification', '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': '{n} has no internet right now, we sent an invitation notification', 'للعبة تحديث جديد، أعد فتحها لتجربته': 'The game has an update, reopen it to try it', 'تثبيت': 'Install', 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on', 'إغلاق': 'Close' });
+Object.assign(I18N.fr, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge n'est pas disponible : vous avez {d} diamants. Elle rouvre quand votre solde tombe à {m} diamants ou moins.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "Cette fois : {n} pièces et {d} diamants", "غير متاح الآن": "Indisponible pour le moment", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge est disponible. Après chaque recharge, vous ne pouvez pas recharger avant que votre solde tombe à {m} diamants ou moins."}); Object.assign(I18N.fr, { 'تم قبول طلب الصداقة': "Demande d'ami acceptée", '{n} قبل صداقتك.': '{n} a accepté votre amitié.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': "{n} n'est pas dans le jeu pour le moment, nous lui avons envoyé une notification", '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': "{n} n'a pas d'internet pour le moment, nous lui avons envoyé une notification", 'للعبة تحديث جديد، أعد فتحها لتجربته': 'Le jeu a une mise à jour, rouvrez-le pour l\'essayer', 'تثبيت': 'Installer', 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
 function init() {
   startOneSignal();
   i18nCapture($('app'));
@@ -9468,6 +9470,14 @@ checkUpdate();
 /* ---------- top-up: the payment apps, the reward for visiting them, and diamond codes ---------- */
 const PAY_NUMBER = '+22236797904';
 const PAY_KEY = 'gs_pay_pending', PAY_WAIT = 120000, DIA_WAIT = 300000, PAY_REWARD = 1000, DIA_CODE = 500;
+// top-up rules: a top-up fills the diamonds to 500 (never above); the next one opens only when the balance is 20 or less;
+// the visit reward in coins goes down with each top-up (1000, 500, 300, 100) and then starts again
+const DIA_MAX = 500, DIA_REOPEN = 20, COIN_CYCLE = [1000, 500, 300, 100];
+function topupInfo() {
+  const m = getMeta(), dia = getWallet().dia || 0, n = Number.isInteger(m.topN) ? m.topN : Object.keys(m.dpay || {}).length;
+  return { dia, ok: dia <= DIA_REOPEN, coins: COIN_CYCLE[n % COIN_CYCLE.length], n };
+}
+function topupBlockedText(dia) { return T('الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.', { d: dia, m: DIA_REOPEN }); }
 // the device id is random and saved once; the server gives one code per device and app
 function devId() {
   try { let d = localStorage.getItem('gs_dev'); if (!d) { d = Array.from({ length: 4 }, () => Math.floor(Math.random() * 4294967296).toString(36)).join(''); localStorage.setItem('gs_dev', d); } return d; } catch (e) { return 'nodev'; }
@@ -9526,31 +9536,34 @@ function checkPayReturn() {
   if (!q || !q.id) return;
   const el = Date.now() - q.t;
   if (el < PAY_WAIT) { toast(T('ابقَ في تطبيق بنكيلي دقيقتين على الأقل لتحصل على المكافأة'), 3200); return; }
-  const m = getMeta(); m.pay = m.pay || {}; m.dpay = m.dpay || {};
+  const info = topupInfo();
+  if (!info.ok) { toast(topupBlockedText(info.dia), 4200); return; }
+  const m = getMeta(); m.rd = m.rd || { c: false, d: false }; if (!Number.isInteger(m.topN)) m.topN = info.n;
   const a = PAY_APPS.find((x) => x.id === q.id), name = a ? a.name : '';
-  let gotAny = false;
-  const giveCoins = !m.pay[q.id], giveDia = el >= DIA_WAIT && !m.dpay[q.id];
-  if (giveCoins) m.pay[q.id] = Date.now();
-  if (giveDia) m.dpay[q.id] = Date.now();
+  let gotAny = false, coins = 0, dia = 0;
+  const giveCoins = !m.rd.c, giveDia = el >= DIA_WAIT && !m.rd.d;
+  if (giveCoins) { m.rd.c = true; coins = COIN_CYCLE[m.topN % COIN_CYCLE.length]; }
+  if (giveDia) { m.rd.d = true; dia = Math.max(0, DIA_MAX - info.dia); m.topN += 1; m.rd = null; }   // a finished top-up: the next one starts the cycle again
   saveMeta(m);
-  if (giveCoins) { addCoins(PAY_REWARD); gotAny = true; inboxAdd('مكافأة الزيارة', '+{n} عملة لزيارتك {app}', { n: PAY_REWARD, app: name }); }
-  if (giveDia) { addDia(DIA_CODE); gotAny = true; inboxAdd('مكافأة الشحن', '+{n} ماسة لزيارتك {app}', { n: DIA_CODE, app: name }); }
+  if (coins) { addCoins(coins); gotAny = true; inboxAdd('مكافأة الزيارة', '+{n} عملة لزيارتك {app}', { n: coins, app: name }); }
+  if (dia) { addDia(dia); gotAny = true; inboxAdd('مكافأة الشحن', '+{n} ماسة لزيارتك {app}', { n: dia, app: name }); }
   renderCoins(); renderDia(); renderPayApps();
   if (gotAny) Sound.sfx('coin');
   else if (el < DIA_WAIT) toast(T('ابقَ خمس دقائق بالضبط في بنكيلي لتحصل على الماس'), 3200);
-  else toast(T('تم استلام مكافأة هذا التطبيق من قبل'), 2400);
-  if (el < DIA_WAIT && m.pay[q.id] && !m.dpay[q.id]) { try { localStorage.setItem(PAY_KEY, JSON.stringify(q)); } catch (e) { /* ignore */ } }
+  if (el < DIA_WAIT && getMeta().rd && getMeta().rd.c) { try { localStorage.setItem(PAY_KEY, JSON.stringify(q)); } catch (e) { /* ignore */ } }
 }
 function renderPayApps() {
   const box = $('payApps'); if (!box) return;
   const m = getMeta(); box.innerHTML = '';
   PAY_APPS.forEach((a) => {
     const b = h('button', 'payapp'); b.type = 'button'; b.style.setProperty('--c', a.c);
-    const got = !!(m.pay && m.pay[a.id]);
-    const i = h('i', null, a.letter); if (a.logo) { const im = h('img'); im.decoding = 'sync'; im.src = a.logo; im.alt = ''; im.width = 44; im.height = 44; i.classList.add('logo-i'); i.textContent = ''; i.appendChild(im); } const sp = h('span', null, T(a.name)); sp.appendChild(h('small', null, got ? T('تم استلام المكافأة ✓') : T('مكافأة {n} عملة مرة واحدة', { n: PAY_REWARD })));
+    const info = topupInfo();
+    const i = h('i', null, a.letter); if (a.logo) { const im = h('img'); im.decoding = 'sync'; im.src = a.logo; im.alt = ''; im.width = 44; im.height = 44; i.classList.add('logo-i'); i.textContent = ''; i.appendChild(im); } const sp = h('span', null, T(a.name)); sp.appendChild(h('small', null, info.ok ? T('مكافأة هذه المرة: {n} عملة و{d} ماسة', { n: info.coins, d: DIA_MAX }) : T('غير متاح الآن')));
     b.append(i, sp);
     b.addEventListener('click', () => {
-      Sound.sfx('click'); setPayPending(a.id);
+      Sound.sfx('click');
+      { const inf = topupInfo(); if (!inf.ok) { toast(topupBlockedText(inf.dia), 4200); return; } }
+      setPayPending(a.id);
       const link = payLink(a);
       if (link.indexOf('intent://') === 0) { location.href = link; return; }
       let w = null; try { w = window.open(link, '_blank'); } catch (e) { /* blocked */ }
@@ -9558,6 +9571,7 @@ function renderPayApps() {
     });
     box.appendChild(b);
   });
+  const nt = $('topNote'); if (nt) { const inf = topupInfo(); nt.textContent = inf.ok ? T('الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.', { m: DIA_REOPEN }) : topupBlockedText(inf.dia); nt.classList.toggle('warn', !inf.ok); }
 }
 function renderDia() { const d = getWallet().dia || 0; document.querySelectorAll('.diaval').forEach((n) => { n.textContent = d; }); }
 function openTopup() { renderPayApps(); renderDia(); const cm = $('codeMsg'); if (cm) cm.textContent = ''; openModal('m-topup'); }
