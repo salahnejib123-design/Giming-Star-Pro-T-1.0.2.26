@@ -106,7 +106,10 @@ html.force-land body{position:fixed;top:0;left:50%;transform:translateX(-50%);he
 .topupbtn svg{width:23px;height:23px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .notifround svg{width:19px;height:19px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 .notifitem{display:grid;gap:8px;padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.notifitem .ol-del,#btnNotifAll{display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,120,130,.45);background:rgba(255,80,95,.14);color:#ffb3b9;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}.notifitem .ol-del:active,#btnNotifAll:active{transform:scale(.96)}.notifitem .ol-del[hidden],#btnNotifAll[hidden]{display:none}.notifitem{transition:opacity .25s,transform .25s}.notifitem.gone{opacity:0;transform:translateX(30px)}
+.notifitem .ol-del,#btnNotifAll{display:inline-flex;align-items:center;gap:5px;margin-inline-start:auto;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,120,130,.45);background:rgba(255,80,95,.14);color:#ffb3b9;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}.notifitem .ol-del:active,#btnNotifAll:active{transform:scale(.96)}.notifitem .ol-del[hidden],#btnNotifAll[hidden]{display:none}@keyframes niIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.notifitem{animation:niIn .3s cubic-bezier(.2,.8,.3,1) both;transition:max-height .34s cubic-bezier(.4,0,.2,1),padding .34s cubic-bezier(.4,0,.2,1),margin .34s cubic-bezier(.4,0,.2,1),opacity .24s ease,transform .3s cubic-bezier(.4,0,.2,1),border-width .34s;overflow:hidden}
+.notifitem.gone{max-height:0!important;padding-top:0;padding-bottom:0;margin-bottom:-10px;border-width:0;opacity:0;transform:translateX(34px) scale(.96)}
+.ol-row{animation:niIn .26s cubic-bezier(.2,.8,.3,1) both}
 .notifitem.fresh{border-color:#ffd24a;box-shadow:0 0 0 1px rgba(255,210,74,.35),0 10px 26px rgba(255,210,74,.14)}
 .notifitem small{font-size:.78rem;opacity:.8}
 .notifitem .nt{display:flex;align-items:center;gap:8px}
@@ -9619,13 +9622,18 @@ function copyText(t, done) {
 $('payCopy').addEventListener('click', () => { copyText(PAY_NUMBER, () => toast(T('تم نسخ الرقم'), 1600)); });
 const notifKey = (it) => String(it.id || ((it.title || '') + '|' + (it.text || '') + '|' + (it.code || '')));
 const notifHidden = () => { const v = store.get('gs_notif_hide', []); return Array.isArray(v) ? v : []; };
+function notifGone(card, delay) {                    // the card fades and slides away, then the ones below glide up
+  card.style.maxHeight = card.offsetHeight + 'px'; void card.offsetHeight;
+  if (delay) card.style.transitionDelay = delay + 'ms';
+  card.classList.add('gone');
+}
 function notifDelete(it, card) {                      // at once, no question asked
   try {
     if (it.local) { const m = getMeta(); m.notes = (m.notes || []).filter((n) => n.at !== it.at); saveMeta(m); }
     else { const hid = notifHidden(); hid.push(notifKey(it)); store.set('gs_notif_hide', hid.slice(-200)); }
   } catch (e) { /* ignore */ }
-  card.classList.add('gone');
-  setTimeout(() => { const box = card.parentNode; card.remove(); if (box && !box.children.length) box.appendChild(h('p', 'muted', T('لا توجد إشعارات حالياً'))); const ab = $('btnNotifAll'); if (ab) ab.hidden = !document.querySelector('#notifList .ol-del'); }, 250);
+  notifGone(card);
+  setTimeout(() => { const box = card.parentNode; card.remove(); if (box && !box.children.length) box.appendChild(h('p', 'muted', T('لا توجد إشعارات حالياً'))); const ab = $('btnNotifAll'); if (ab) ab.hidden = !document.querySelector('#notifList .ol-del'); }, 360);
   refreshNotifBadge();
 }
 async function loadNotifs() {
@@ -9683,6 +9691,10 @@ async function refreshNotifBadge() {
 $('btnNotif').addEventListener('click', openNotif);
 $('btnNotifAll').addEventListener('click', async () => {      // at once, no question asked; an unused recharge code stays
   Sound.sfx('click');
+  const goners = Array.from(document.querySelectorAll('#notifList .notifitem')).filter((c) => c.querySelector('.ol-del'));
+  goners.slice(0, 8).forEach((c, i) => notifGone(c, i * 45));
+  goners.slice(8).forEach((c) => notifGone(c, 360));
+  if (goners.length) await new Promise((r) => setTimeout(r, Math.min(goners.length, 8) * 45 + 380));
   try {
     const m = getMeta(); m.notes = (m.notes || []).filter((n) => n.code && !n.used); saveMeta(m);
     const remote = await loadNotifs(); const hid = notifHidden();
