@@ -2205,6 +2205,10 @@ const Sound = {
       if (this.ctx.state === 'suspended') this.ctx.resume();
     } catch (e) { this.ctx = null; }
   },
+  _loadDice(ctx) {   // fetch and decode the three dice clips once; any failure keeps the synthesized sound
+    if (this._dice) return; this._dice = [];
+    [1, 2, 3].forEach(n => fetch('assets/sfx/dice' + n + '.mp3').then(r => r.arrayBuffer()).then(ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no))).then(b => this._dice.push(b)).catch(() => {}));
+  },
   _build(ctx) {
     this.ctx = ctx;
     const comp = ctx.createDynamicsCompressor();
@@ -2215,6 +2219,7 @@ const Sound = {
     lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08;
     this.master.connect(comp); comp.connect(lim); lim.connect(ctx.destination);
     this.mg = ctx.createGain(); this.mg.connect(this.master);
+    this._loadDice(ctx);
     this.sg = ctx.createGain(); this.sg.gain.value = 1.7;   // 1.0.3.26: effects a little louder, same sound
     const sfl = ctx.createBiquadFilter(); sfl.type = 'lowpass'; sfl.frequency.value = 5600; sfl.Q.value = 0.45;     // 1.0.2.92: the effects bus is rounded off above ~5.6 kHz (soft, never piercing)
     this.sg.connect(sfl); sfl.connect(this.master);
@@ -2303,7 +2308,11 @@ const Sound = {
     switch (name) {
       case 'click': T(920, 0.1, 'sine', 0.34, 0, 660, 0.12, 0.01); T(1840, 0.05, 'sine', 0.045, 0, null, 0.08, 0.01); break;      // soft round bubble tap
       case 'turn': this.bell(N(17), 0, 0.1); this.bell(N(22), 0.13, 0.085); break;
-      case 'dice': {            // gentle shake in the hand, a light throw, tumbling softly to rest
+      case 'dice': {            // the dice clips (assets/sfx/dice1-3.mp3, ~0.5 s); if they are not loaded yet, the soft synthesized roll below
+        if (this._dice && this._dice.length) {
+          const b = this._dice[Math.floor(Math.random() * this._dice.length)], src = this.ctx.createBufferSource(), g = this.ctx.createGain();
+          src.buffer = b; g.gain.value = 1.15; src.connect(g); g.connect(this.sg); src.start(); break;
+        }
         const t = (x) => x * k;
         for (let i = 0; i < 7; i++) this.clack(t(i * 0.07 + Math.random() * 0.012), 0.03 + Math.random() * 0.012, 700);
         [0.58, 0.7, 0.84, 1.0].forEach((at, i) => this.clack(t(at), 0.05 - i * 0.01, 640 - i * 60));
@@ -3195,9 +3204,9 @@ function setFace(c, n) {
 async function animateDice(c, final) {   // the real result is known first: the last frame of the tumble is that result, so nothing changes after it
   const g = DICE[c]; if (!g) return;
   const bk = isBot(c) ? 0.6 : 1;      // the robot's dice tumbles a little faster
-  g.style.setProperty('--dur', Math.round(scaleMs(1050 * bk)) + 'ms');
+  g.style.setProperty('--dur', Math.round(scaleMs(520 * bk)) + 'ms');
   g.classList.remove('settle'); g.classList.add('rolling');
-  const steps = [50, 55, 60, 70, 80, 95, 115, 140, 170, 210];
+  const steps = [34, 38, 42, 48, 56, 66, 80, 96];   // ~0.46 s in total: the length of the dice sound
   for (let i = 0; i < steps.length; i++) { setFace(c, i === steps.length - 1 ? final : 1 + Math.floor(Math.random() * 6)); await wait(steps[i] * bk); }
   g.classList.remove('rolling'); g.classList.add('settle');
   setTimeout(() => g.classList.remove('settle'), 450);
