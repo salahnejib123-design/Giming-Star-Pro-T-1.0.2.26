@@ -9487,7 +9487,7 @@ const PAY_NUMBER = '+22236797904';
 const PAY_KEY = 'gs_pay_pending', PAY_WAIT = 120000, DIA_WAIT = 300000, PAY_REWARD = 1000, DIA_CODE = 500;
 // top-up rules: a top-up fills the diamonds to 500 (never above); the next one opens only when the balance is 20 or less;
 // the visit reward in coins goes down with each top-up (1000, 500, 300, 100) and then starts again
-const DIA_MAX = 500, DIA_REOPEN = 20, COIN_CYCLE = [1000, 500, 300, 100];
+const DIA_MAX = 500, DIA_REOPEN = 100, COIN_CYCLE = [1000, 500, 300, 100];
 function topupInfo() {
   const m = getMeta(), dia = getWallet().dia || 0, n = Number.isInteger(m.topN) ? m.topN : Object.keys(m.dpay || {}).length;
   return { dia, ok: dia <= DIA_REOPEN, coins: COIN_CYCLE[n % COIN_CYCLE.length], n };
