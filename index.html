@@ -1066,6 +1066,10 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .pcard:not(.back):not(.wild){background:radial-gradient(circle at 30% 18%,#fff,transparent 55%),linear-gradient(160deg,#fff,color-mix(in srgb,var(--c) 24%,#fff));box-shadow:0 4px 10px rgba(2,6,40,.45),inset 0 0 0 2px color-mix(in srgb,var(--c) 28%,transparent)}
 .pcard:not(.back) .cm::before{content:"";position:absolute;width:64%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle at 35% 28%,#fff,color-mix(in srgb,var(--c) 32%,#fff) 75%);box-shadow:0 2px 8px color-mix(in srgb,var(--c) 45%,transparent)}
 .pcard.wild .cm::before{display:none}
+/* long text never breaks the layout: one line, and "..." where the phone has no more room */
+#whoami,.tile b,.btn.big b,.btn.big small,.notifitem .nt b,.ol-row b,.lead-list b,.credit b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.big>span:not(.ic){min-width:0;flex:1}
+.tile b{display:block}.notifitem .nt b{min-width:0}.ol-row b{display:block;min-width:0}
 </style>
 <style>
 .olPlayCard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(127,188,255,.2),rgba(255,194,26,.16));color:inherit;font:inherit;cursor:pointer}
@@ -7830,6 +7834,9 @@ async function doLogin(e) {
     if (h !== users[key].h) { err.textContent = T('كلمة المرور غير صحيحة.'); Sound.sfx('err'); return; }
     store.set('gs_session', { name: users[key].n, guest: false });
   } else {
+    if (name.length > 10) { err.textContent = T('اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.'); Sound.sfx('err'); return; }
+    if (pass.length > 10) { err.textContent = T('كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.'); Sound.sfx('err'); return; }
+    if (nick.length > 10) { err.textContent = T('لقب الأونلاين يجب ألا يزيد على 10 أحرف.'); $('loginNick').focus(); Sound.sfx('err'); return; }
     const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
     users[key] = { n: name, s: salt, h: await hashPass(pass, salt) };
     store.set('gs_users', users); store.set('gs_session', { name, guest: false });
@@ -7874,6 +7881,7 @@ $('btnChPass').addEventListener('click', () => {
 $('cpSave').addEventListener('click', async () => {
   const a = $('cpNew').value, b = $('cpNew2').value;
   if (a.length < 6) { $('cpMsg').textContent = T('كلمة السر 6 أحرف على الأقل'); return; }
+  if (a.length > 10) { $('cpMsg').textContent = T('كلمة المرور يجب ألا تزيد على 10 أحرف.'); return; }
   if (a !== b) { $('cpMsg').textContent = T('كلمتا السر غير متطابقتين'); return; }
   $('cpSave').disabled = true; $('cpMsg').textContent = '';
   try {
@@ -10059,6 +10067,8 @@ Object.assign(I18N.en,{"الإصدار 1.0.4.00: الإشعارات تُقرأ �
 Object.assign(I18N.fr,{"الإصدار 1.0.4.00: الإشعارات تُقرأ من ملف الإشعارات مباشرة، فلا يظهر طلب فاشل، والإصدار ظاهر في كل الشاشات": "Version 1.0.4.00 : les notifications sont lues directement depuis leur fichier, donc aucune requête échouée n'apparaît ; la version s'affiche sur tous les écrans"});
 Object.assign(I18N.en,{"الإصدار 1.0.4.10: الاسم Master Ludo ws مربوط بالموقع في بيانات محركات البحث، وخريطة الموقع باسم Master Ludo ws": "Version 1.0.4.10: the name Master Ludo ws is linked to the site in search engine data, and the sitemap is named Master Ludo ws"});
 Object.assign(I18N.fr,{"الإصدار 1.0.4.10: الاسم Master Ludo ws مربوط بالموقع في بيانات محركات البحث، وخريطة الموقع باسم Master Ludo ws": "Version 1.0.4.10 : le nom Master Ludo ws est lié au site dans les données des moteurs de recherche, et le plan du site porte le nom Master Ludo ws"});
+Object.assign(I18N.en, {"اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.": "The new account name must not be longer than 10 characters.", "كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.": "The new account password must not be longer than 10 characters.", "لقب الأونلاين يجب ألا يزيد على 10 أحرف.": "The online nickname must not be longer than 10 characters.", "كلمة المرور يجب ألا تزيد على 10 أحرف.": "The password must not be longer than 10 characters."});
+Object.assign(I18N.fr, {"اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.": "Le nom du nouveau compte ne doit pas dépasser 10 caractères.", "كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.": "Le mot de passe du nouveau compte ne doit pas dépasser 10 caractères.", "لقب الأونلاين يجب ألا يزيد على 10 أحرف.": "Le pseudo en ligne ne doit pas dépasser 10 caractères.", "كلمة المرور يجب ألا تزيد على 10 أحرف.": "Le mot de passe ne doit pas dépasser 10 caractères."});
 if (LANG !== 'ar') relang();
 </script>
 <div id="verFloat" dir="ltr">v1.0.4.10</div>
