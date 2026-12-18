@@ -1,0 +1,71 @@
+# Builds about.html and the <noscript> text in index.html from llms.txt (the single source of the public description).
+import re, html
+src = open('llms.txt', encoding='utf-8').read().split('\n')
+def inl(t):
+    t = html.escape(t)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+    return re.sub(r'(https?://[^\s)،]+)', lambda m: '<a href="%s" rel="noopener">%s</a>' % (m.group(1), m.group(1)), t)
+out, lst = [], None
+def close():
+    global lst
+    if lst: out.append('</%s>' % lst); lst = None
+for ln in src:
+    if ln.startswith('# ') or ln.strip() == '---' or not ln.strip(): close(); continue
+    if ln.startswith('### '): close(); out.append('<h3>%s</h3>' % inl(ln[4:])); continue
+    if ln.startswith('## '): close(); out.append('<h2>%s</h2>' % inl(ln[3:])); continue
+    m = re.match(r'^(\s*)- (.*)', ln)
+    if m:
+        if lst != 'ul': close(); out.append('<ul>'); lst = 'ul'
+        out.append('<li>%s</li>' % inl(m.group(2))); continue
+    m = re.match(r'^(\d+)\. (.*)', ln)
+    if m:
+        if lst != 'ol': close(); out.append('<ol>'); lst = 'ol'
+        out.append('<li>%s</li>' % inl(m.group(2))); continue
+    close(); out.append('<p>%s</p>' % inl(ln.strip()))
+close()
+body = '\n'.join(out)
+DESC = open('llms.txt', encoding='utf-8').read().split('\n')[2]
+page = '''<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Master Ludo (ماستر لودو) — التعريف باللعبة</title>
+<meta name="description" content="Master Ludo ws (ماستر لودو): لودو وشطرنج و12 لعبة في صالة ألعاب، مجانية من المتصفح بلا تحميل. العب أونلاين مع أصدقائك أو ضد منافس عشوائي أو ضد الروبوت، وخصّص قطعك من المتجر.">
+<link rel="canonical" href="https://master-ludo-w-seven.vercel.app/about.html">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Master Ludo: full text">
+<link rel="icon" href="favicon.ico">
+<meta property="og:title" content="Master Ludo (ماستر لودو) — التعريف باللعبة">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://master-ludo-w-seven.vercel.app/about.html">
+<meta property="og:image" content="https://master-ludo-w-seven.vercel.app/og-share.jpg">
+<style>
+body{margin:0;background:#0a1240;color:#eaf0ff;font:16px/1.9 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:1.8rem;margin:.2em 0;color:#ffd23a}
+h2{font-size:1.25rem;margin:1.8em 0 .4em;padding-top:.6em;border-top:1px solid rgba(255,255,255,.15);color:#8fd0ff}
+h3{font-size:1.05rem;margin:1.2em 0 .2em;color:#ffd23a}
+p,li{color:#dbe5ff}li{margin:.25em 0}
+a{color:#ffd23a;word-break:break-all;direction:ltr;unicode-bidi:isolate}b{color:#fff}
+img.poster{display:block;max-width:300px;width:70%;margin:14px auto;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.play{display:inline-block;margin:10px 0 4px;padding:12px 26px;border-radius:14px;background:linear-gradient(#ffd23a,#f29a00);color:#2a1700;font-weight:800;text-decoration:none;direction:rtl}
+</style>
+</head>
+<body>
+<main>
+<h1>Master Ludo (ماستر لودو)</h1>
+<a class="play" href="https://master-ludo-w-seven.vercel.app/">العب الآن</a>
+<img class="poster" src="og-image.jpg" width="756" height="1344" alt="Master Ludo: لودو وشطرنج وصالة ألعاب، العب أونلاين مع أصدقائك" loading="lazy">
+''' + body + '''
+</main>
+</body>
+</html>
+'''
+open('about.html', 'w', encoding='utf-8').write(page)
+s = open('index.html', encoding='utf-8').read()
+blk = '<!--ml-text-->\n<noscript><main dir="rtl" lang="ar" style="max-width:760px;margin:0 auto;padding:18px;color:#222;background:#fff;line-height:1.8"><h1>Master Ludo (ماستر لودو)</h1><p><a href="about.html">صفحة التعريف الكاملة</a> · <a href="llms.txt">النص الكامل</a></p>\n' + body + '\n</main></noscript>\n<!--/ml-text-->'
+if '<!--ml-text-->' in s:
+    s = re.sub(r'<!--ml-text-->.*?<!--/ml-text-->', lambda m: blk, s, flags=re.S)
+else:
+    s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + blk, s, count=1)
+open('index.html', 'w', encoding='utf-8').write(s)
