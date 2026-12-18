@@ -1005,6 +1005,7 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .ol-list > small.muted{padding:4px 2px}
 .ol-avsel{margin-top:2px}
 .ol-avsel button{min-height:40px;padding:8px}
+.ol-row.ol-fr{flex-wrap:nowrap;padding:7px 10px;gap:8px}.ol-row.ol-fr .av{width:34px;height:34px;flex:0 0 34px}.ol-row.ol-fr .ol-grow{min-width:0}.ol-row.ol-fr .ol-chal{flex:0 0 auto;min-height:34px;padding:5px 16px}.ol-row.ol-fr .ol-del{align-self:center;margin-inline-start:0;padding:7px;order:3}.ol-row.ol-fr .ol-del span{display:none}.ol-row.ol-fr .ol-chal{order:2}
 .ol-row .btn.small{min-height:36px;padding:6px 12px}
 .ol-row select{display:none}
 .ol-msg{text-align:center}
@@ -1407,15 +1408,15 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
         <h3><span class="ic" data-ic="swords"></span>التحديات<em class="ol-count" id="olChalN"></em></h3>
         <div id="olChallenges" class="ol-list"></div>
       </section>
-      <section class="ol-section">
-        <h3><span class="ic" data-ic="group"></span>أصدقاؤك<em class="ol-count" id="olFriN"></em></h3>
-        <div id="olFriends" class="ol-list"></div>
-      </section>
             </div>
       <div class="ol-pane" data-pane="req">
       <section class="ol-section">
         <h3><span class="ic" data-ic="user"></span>طلبات الصداقة<em class="ol-count" id="olPendN"></em></h3>
         <div id="olPending" class="ol-list"></div>
+      </section>
+      <section class="ol-section">
+        <h3><span class="ic" data-ic="group"></span>أصدقاؤك<em class="ol-count" id="olFriN"></em></h3>
+        <div id="olFriends" class="ol-list"></div>
       </section>
             </div>
       <div class="ol-pane" data-pane="me">
@@ -7847,7 +7848,7 @@ function olDraw(friends, chal) {
   const fl = $('olFriends'); fl.replaceChildren();
   const rank = { green: 0, red: 1, gray: 2 };
   friends.filter((f) => f.status === 'accepted').sort((a, b) => rank[olState(a)] - rank[olState(b)] || a.username.localeCompare(b.username)).forEach((f) => {
-    const row = olRow(f.username, olState(f), AV_PERSON);
+    const row = olRow(f.username, olState(f), AV_PERSON); row.classList.add('ol-fr');
     const del = h('button', 'ol-del'); del.type = 'button'; del.setAttribute('aria-label', T('حذف الصديق'));
     del.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5"/></svg><span>' + T('حذف') + '</span>';
     del.addEventListener('click', () => chAsk(T('حذف الصديق'), T('هل تريد حذف {n} من أصدقائك؟', { n: f.username }), T('حذف'), () => olAct('rpc/remove_friend', { p_friend: f.user_id }, T('أُزيل الصديق'))));
