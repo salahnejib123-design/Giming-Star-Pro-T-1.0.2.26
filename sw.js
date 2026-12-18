@@ -15,6 +15,7 @@ self.addEventListener('fetch', (e) => {
   const sameOrigin = url.origin === location.origin;
   const fonts = /(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !fonts) return;
+  if (req.mode === 'navigate' && !/(\/|index\.html)$/.test(url.pathname)) return;   // other pages (about.html ...) load normally and never replace the saved game page
   if (req.mode === 'navigate') {   // 1.0.3.1: the newest page from the network first; the saved copy only when offline
     e.respondWith(fetch(req).then((r) => { if (r.ok) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put('./index.html', cp)); } return r; })
       .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./offline.html'))));
