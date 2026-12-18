@@ -44,7 +44,6 @@ const base = {
   url: SITE + "/",
   chrome_web_icon: SITE + "/icon-512.png",      // the game logo
   chrome_web_badge: SITE + "/badge-96.png",     // the white logo in the phone's status bar
-  chrome_web_image: SITE + "/og-image.jpg",     // the game banner under the text
   web_push_topic: "daily",                      // the new one replaces the old one in the tray
   ttl: 10800,
   priority: 10,

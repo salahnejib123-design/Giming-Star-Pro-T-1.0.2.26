@@ -9589,7 +9589,7 @@ function renderNotifPerm() {
 function sysNotify(title, body, tag) {
   try {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    const opts = { body, tag: tag || 'ml', icon: 'icon-512.png', badge: 'badge-96.png', image: 'icon-512.png', renotify: true, lang: LANG, dir: LANGS[LANG].dir };
+    const opts = { body, tag: tag || 'ml', icon: 'icon-512.png', badge: 'badge-96.png', renotify: true, lang: LANG, dir: LANGS[LANG].dir };
     if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, opts)).catch(() => { try { new Notification(title, opts); } catch (e) { /* ignore */ } });
     else new Notification(title, opts);
   } catch (e) { /* not supported */ }
