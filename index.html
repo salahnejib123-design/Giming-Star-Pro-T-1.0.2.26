@@ -2356,7 +2356,7 @@ const Sound = {
   },
   /* ---- the game song (game.mp3): for Ludo, chess and the arcade games only (not the arcade menu).
      Its end melts into its beginning (the same blend as the official song), and its level matches the official song. ---- */
-  GAME_SONG: { file: 'game.mp3', fade: 3, gain: 1.8 },
+  GAME_SONG: { file: 'game-calm.mp3', fade: 3, gain: 1.8 },
   GAME_SCREENS: ['s-game', 's-chess', 's-play'],
   _rms(buf) { const a = buf.getChannelData(0); let q = 0, n = 0; for (let i = 0; i < a.length; i += 4) { q += a[i] * a[i]; n++; } return Math.sqrt(q / Math.max(1, n)) || 1e-6; },
   _gameLevel() { const keep = (this.screen === 's-game' || this.screen === 's-chess') ? 0.6 : 1; return settings.music ? settings.musicVol * this.gameGain * keep : 0; },   // Ludo and chess: slightly quiet
