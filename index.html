@@ -811,6 +811,10 @@ button.pcard.ok:hover{transform:translateY(-14px)}
   -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 85%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 85%)}
 .splash::after{content:"";position:absolute;width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(120,160,255,.28),transparent 65%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
 html[data-theme=night] .splash{background-color:#04061a}
+/* start screen: same Ludo-board background (placed after the aurora rules so it wins) */
+.splash{background-color:#0a1f5c;background-image:linear-gradient(180deg,rgba(4,10,40,.2),rgba(4,10,40,.5)),url(assets/bg-board.webp);background-size:cover;background-position:center}
+html[data-theme=night] .splash{background-color:#04061a}
+.splash::before{opacity:.35}.splash::after{opacity:.35}
 .splash .title{text-shadow:0 0 24px rgba(255,210,58,.45)}
 
 /* ===== v1.0.2.90: emoji replaced by the game's line icons ===== */
