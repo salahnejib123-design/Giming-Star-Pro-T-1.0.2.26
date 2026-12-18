@@ -27,6 +27,10 @@ export const TEXTS = {
     h: { ar: t === "chess" ? "♟️ تحدٍّ في الشطرنج" : "🎲 تحدٍّ في لودو", en: t === "chess" ? "♟️ Chess challenge" : "🎲 Ludo challenge", fr: t === "chess" ? "♟️ Défi aux échecs" : "🎲 Défi au Ludo" },
     b: { ar: `${n} يتحداك الآن في ${g(t).ar}!\nادخل اللعبة وأجب خلال 30 ثانية.`, en: `${n} is challenging you to ${g(t).en} right now!\nOpen the game and answer within 30 seconds.`, fr: `${n} vous défie ${t === "chess" ? g(t).fr : "au " + g(t).fr} !\nOuvrez le jeu et répondez en 30 secondes.` },
   }),
+  challengeInvite: (n, t) => ({
+    h: { ar: t === "chess" ? "♟️ " + n + " يريد تحديك" : "🎲 " + n + " يريد تحديك", en: (t === "chess" ? "♟️ " : "🎲 ") + n + " wants to challenge you", fr: (t === "chess" ? "♟️ " : "🎲 ") + n + " veut vous défier" },
+    b: { ar: `يدعوك صديقك إلى ${g(t).ar}.\nادخل اللعبة الآن وابدأ المباراة معه!`, en: `Your friend invites you to play ${g(t).en}.\nOpen the game now and start the match!`, fr: `Votre ami vous invite à jouer ${t === "chess" ? g(t).fr : "au " + g(t).fr}.\nOuvrez le jeu et lancez la partie !` },
+  }),
   challengeCancelled: (n) => ({
     h: { ar: "↩️ أُلغي التحدي", en: "↩️ Challenge cancelled", fr: "↩️ Défi annulé" },
     b: { ar: `${n} ألغى التحدي. لا شيء مطلوب منك.`, en: `${n} cancelled the challenge. Nothing to do.`, fr: `${n} a annulé le défi. Rien à faire.` },

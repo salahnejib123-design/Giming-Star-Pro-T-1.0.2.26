@@ -116,6 +116,7 @@ const RPC = {
   decline_challenge: ["p_challenge_id"],
   cancel_challenge: ["p_challenge_id"],
   list_my_challenges: [],
+  nudge_friend: ["p_friend", "p_game_type"],   // not a database function: only sends the phone invitation (see runRpc)
   get_match: ["p_match_id"],
   match_players: ["p_match_id"],
   resign_match: ["p_match_id"],
@@ -177,7 +178,20 @@ async function afterRpc(uid, name, body, rows, pre) {
     }
   } catch (e) { console.error("after rpc", String(e?.message ?? e)); }
 }
+const NUDGED = new Map();
+async function nudgeFriend(uid, body) {   // a friend who is out of the game or offline: the player sees a notice, the friend gets a phone notification
+  const to = body.friend ?? body.p_friend, game = (body.game_type ?? body.p_game_type) === "chess" ? "chess" : "friends";
+  if (!to || to === uid) throw new Error("invalid");
+  const { rows } = await pool.query("SELECT 1 FROM friendships WHERE status = 'accepted' AND ((user_a = $1 AND user_b = $2) OR (user_a = $2 AND user_b = $1))", [uid, to]);
+  if (!rows.length) throw new Error("not_friends");
+  const key = uid + ">" + to, now = Date.now();
+  if (NUDGED.get(key) > now - 60000) return [{ nudge_friend: "wait" }];   // once a minute per friend
+  NUDGED.set(key, now); if (NUDGED.size > 500) NUDGED.clear();
+  await pushTo(to, TEXTS.challengeInvite(await nameOf(uid), game), { topic: "inv-" + uid, ttl: 3600, kind: "challenge_invite" });
+  return [{ nudge_friend: "sent" }];
+}
 async function runRpc(uid, name, body) {
+  if (name === "nudge_friend") return nudgeFriend(uid, body);
   const pre = await beforeRpc(uid, name, body);
   const rows = await asPlayer(uid, (client) => callRpc(client, name, body));
   await afterRpc(uid, name, body, rows, pre);
