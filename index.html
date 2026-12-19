@@ -1087,10 +1087,10 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 /* ===== Main menu = designed picture, every island is a real button ===== */
 html:has(#s-menu:not([hidden])) body{padding:0!important;background:none!important}
 html:has(#s-menu:not([hidden])) body::before,html:has(#s-menu:not([hidden])) body::after{display:none!important}
-html:has(#s-menu:not([hidden]))::before{content:"";position:fixed;inset:-30px;z-index:-1;background:#0b1d52 url(assets/menu-ui.webp) center/cover;filter:blur(42px) brightness(.85) saturate(1.1)}
+html:has(#s-menu:not([hidden]))::before{content:"";position:fixed;inset:-30px;z-index:-1;background:#0b1d52 url(assets/menu-ui-2.webp) center/cover;filter:blur(42px) brightness(.85) saturate(1.1)}
 html:has(#s-menu:not([hidden])){overflow-x:clip}
-#s-menu{position:relative;container-type:inline-size;width:max(100%,min(calc(100dvh*.5625),126%));max-width:none;aspect-ratio:756/1344;min-height:0;padding:0;display:block;margin:0;left:50%;transform:translateX(-50%);
-  background:url(assets/menu-ui.webp) center/100% 100% no-repeat}
+#s-menu{position:relative;container-type:inline-size;width:max(100%,min(calc(100dvh*.5625),126%));max-width:none;aspect-ratio:756/1344;min-height:0;padding:0;display:block;margin:0;left:50%;transform:translateX(-50%);direction:ltr;
+  background:url(assets/menu-ui-2.webp) center/100% 100% no-repeat}
 #s-menu .menu-list,#s-menu .tiles,#s-menu .profile,#s-menu .pinfo,#s-menu .row{display:contents}
 #s-menu .brand{position:static}
 #s-menu .brand>.logo,#s-menu .brand>.title,#s-menu .brand>.fly-bat{display:none}
@@ -1131,6 +1131,7 @@ html:has(#s-menu:not([hidden])){overflow-x:clip}
 #s-menu #lvTitle{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;padding:0!important}
 #s-menu #lvTitle::before,#s-menu #lvTitle::after{display:none!important}
 #s-menu .coinpill{display:contents}
+#s-menu .coinpill::before,#s-menu .coinpill::after{display:none!important;content:none!important}
 #s-menu .coinpill svg{display:none}
 #s-menu [data-len="5"]{font-size:1.9cqw}#s-menu [data-len="6"]{font-size:1.55cqw}
 #s-menu .hv{position:absolute;left:24.074%;top:16.295%;width:50.794%;height:0.744%;margin:0;z-index:7;pointer-events:none}
