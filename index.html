@@ -42,8 +42,8 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@600;700;800&family=Readex+Pro:wght@300;400;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@600;700;800&family=Readex+Pro:wght@300;400;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;600;700&display=swap"></noscript>
 <style>#verFloat{position:fixed;left:6px;bottom:4px;z-index:9999;font:600 10px/1 system-ui,sans-serif;color:#fff;opacity:.55;pointer-events:none;text-shadow:0 1px 2px #000}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
 
@@ -1084,57 +1084,6 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 #agBody button:active{transform:scale(.96)}
 .xomark.still path,.xomark.still circle{animation:none;stroke-dashoffset:0}
 #whoami{flex:1 1 55%;min-width:0}.lvbadge{flex:0 0 auto;max-width:42%}
-/* ===== Main menu = the designed picture, every island is a real button ===== */
-#s-menu{position:relative;container-type:inline-size;width:min(100vw,calc(100dvh*.6));max-width:none;aspect-ratio:768/1280;min-height:0;margin:max(0px,calc((100dvh - 24px - min(100vw,100dvh*.6)/.6)/2)) calc(50% - 50vw + (100vw - min(100vw,100dvh*.6))/2) 0;padding:0;display:block;
-  background:url(assets/menu-ui-2.webp) center/100% 100% no-repeat}
-#s-menu .menu-list{display:contents}
-#s-menu .brand{position:static}
-#s-menu .brand>.logo,#s-menu .brand>.title,#s-menu .brand>.fly-bat{display:none}
-#s-menu .btn.big,#s-menu .tile{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;position:absolute!important;min-height:0!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible;
-  color:transparent!important;text-shadow:none!important;font-size:0!important;border-radius:5cqw;z-index:6;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .15s}
-#s-menu .btn.big::before,#s-menu .btn.big::after,#s-menu .tile::before,#s-menu .tile::after{display:none!important}
-#s-menu .btn.big>*,#s-menu .tile>.ic{display:none!important}
-#s-menu .btn.big:hover,#s-menu .tile:hover{filter:none}
-#s-menu .btn.big:active,#s-menu .tile:active{background:rgba(255,255,255,.22)!important;transform:scale(.97)}
-#s-menu #btnResume[hidden]{display:block!important}
-#s-menu .tile b{font-size:0}
-#s-menu .tile .badge{font-size:2.8cqw;top:.5cqw;inset-inline-end:.8cqw;min-width:4.4cqw;height:4.4cqw;line-height:4.4cqw;color:#fff}
-#s-menu #btnResume{left:25.39%;top:19.92%;width:50.78%;height:11.17%}
-#s-menu #btnBot{left:15.36%;top:31.41%;width:34.11%;height:12.34%}
-#s-menu #btnOnline{left:47.14%;top:36.09%;width:37.50%;height:15.86%}
-#s-menu #btnMulti{left:14.97%;top:44.38%;width:35.55%;height:14.06%}
-#s-menu #btnChess{left:47.53%;top:52.50%;width:36.46%;height:12.73%}
-#s-menu #btnArcade{left:15.62%;top:62.89%;width:34.51%;height:10.55%}
-#s-menu #btnShop{left:50.52%;top:66.80%;width:35.42%;height:14.84%}
-#s-menu #btnRules{left:67.97%;top:82.81%;width:15.62%;height:6.25%}
-#s-menu #btnStats{left:50.78%;top:82.81%;width:15.62%;height:6.25%}
-#s-menu #tAch{left:33.59%;top:82.81%;width:15.89%;height:6.25%}
-#s-menu #tDaily{left:16.02%;top:82.81%;width:16.02%;height:6.25%}
-#s-menu #tHist{left:67.97%;top:89.84%;width:15.62%;height:6.64%}
-#s-menu #tLead{left:50.78%;top:89.84%;width:15.62%;height:6.64%}
-#s-menu #tTips{left:33.59%;top:89.84%;width:15.89%;height:6.64%}
-#s-menu #tShare{left:16.02%;top:89.84%;width:16.02%;height:6.64%}
-#s-menu .tiles{display:contents}
-#s-menu #btnInstall{position:absolute;left:5%;width:90%;bottom:.6%;z-index:7;min-height:0;padding:1.6cqw}
-#s-menu .profile{position:absolute;z-index:7;left:15.8%;top:8.4%;width:68.6%;height:10.6%;margin:0;padding:3.2cqw 2.2cqw 1.2cqw;gap:2cqw;align-items:center;border-radius:4.4cqw;
-  background:linear-gradient(180deg,#2a4aa6,#16307a)!important;border:.5cqw solid rgba(170,210,255,.7)!important;box-shadow:0 .8cqw 0 rgba(8,20,80,.5),inset 0 .4cqw 0 rgba(255,255,255,.35)!important}
-#s-menu .pav{width:9cqw;height:9cqw}
-#s-menu .profile{font-family:'Baloo Bhaijaan 2',var(--f-head)}
-#s-menu .profile *{font-family:inherit}
-#s-menu .profile::before{content:'';position:absolute;pointer-events:none;z-index:2;inset-inline:-.5cqw;top:-1.8cqw;height:5.4cqw;border-radius:4cqw 4cqw 0 0;background:radial-gradient(ellipse 1.7cqw 2cqw at 2.2cqw 3.4cqw,#dff0ff 96%,transparent 100%) 0 0/8cqw 5.4cqw repeat-x,radial-gradient(ellipse 1.3cqw 2.6cqw at 4.8cqw 3.2cqw,#fff 96%,transparent 100%) 0 0/12cqw 5.4cqw repeat-x,linear-gradient(#fff,#e2f2ff) 0 0/100% 3cqw no-repeat;filter:drop-shadow(0 .4cqw 0 rgba(120,170,230,.55))}
-#s-menu #whoami{font-size:3.4cqw;line-height:1.2;font-weight:800}
-#s-menu .lvbadge{min-height:0!important;height:auto!important;font-size:2.9cqw;padding:.6cqw 2cqw;min-width:0;width:max-content;line-height:1.3}
-#s-menu #lvXp{font-size:2.6cqw;line-height:1.2}
-#s-menu .coinpill{font-size:3cqw;padding:.4cqw 1.6cqw;gap:1cqw}
-#s-menu .coinpill svg{width:3.8cqw;height:3.8cqw}
-#s-menu .hv{margin-top:.4cqw}
-#s-menu .gearbtn{width:7.5cqw;height:7.5cqw;min-height:0;padding:0}
-#s-menu .gearbtn svg,#s-menu .gearbtn .ic{width:4.6cqw;height:4.6cqw}
-#s-menu #btnTopup,#s-menu #btnNotif{position:absolute;z-index:7;inset-inline-end:auto;left:16.3%;width:max(5.6cqw,38px);height:max(5.6cqw,38px)}
-#s-menu #btnTopup{top:19.2%}
-#s-menu #btnNotif{top:calc(19.2% + max(5.6cqw,38px) + 6px)}
-@media (min-width:900px){#s-arcade{max-width:1000px}.aggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1250px){#s-arcade{max-width:1180px}.aggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <style>
 .olPlayCard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(127,188,255,.2),rgba(255,194,26,.16));color:inherit;font:inherit;cursor:pointer}
@@ -1503,11 +1452,11 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   <div class="menu-list">
     <button class="btn big blue" id="btnResume" hidden><span class="ic" data-ic="play"></span><span><b>استئناف المباراة</b><small>Resume saved match</small></span></button>
     <button class="btn big primary" id="btnBot"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت ذكي</b><small>AI Bot Mode</small></span></button>
-    <button class="btn big blue" id="btnOnline" style="overflow:visible"><span class="ic" data-ic="group"></span><span><b>أونلاين</b><small>Online · أصدقاء وتحديات (يحتاج إنترنت)</small></span></button>
+    <button class="btn big blue" id="btnOnline" style="overflow:visible"><img class="sit sit-l" src="assets/creatures/lizard.png" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أونلاين</b><small>Online · أصدقاء وتحديات (يحتاج إنترنت)</small></span></button>
     <button class="btn big orange" id="btnMulti"><span class="ic" data-ic="group"></span><span><b>أصدقاء وروبوتات</b><small>Multiplayer · 2–4 · صديق أو روبوت لكل مقعد</small></span></button>
   </div>
   <button class="btn big slate" id="btnChess"><span class="ic" data-ic="chess"></span><span><b>الشطرنج</b><small>Chess · أصدقاء أو روبوت</small></span></button>
-  <button class="btn big teal" id="btnArcade" style="overflow:visible"><span class="ic" data-ic="gamepad"></span><span><b>صالة الألعاب</b><small>Arcade · ألعاب ترفيهية وسيارات</small></span></button>
+  <button class="btn big teal" id="btnArcade" style="overflow:visible"><img class="sit sit-o" src="assets/creatures/octopus.png" alt="" draggable="false"><span class="ic" data-ic="gamepad"></span><span><b>صالة الألعاب</b><small>Arcade · ألعاب ترفيهية وسيارات</small></span></button>
   <button class="btn big purple" id="btnShop"><span class="ic" data-ic="bag"></span><span><b>المتجر</b><small>Shop · أشكال القطع والتلميحات</small></span></button>
   <div class="tiles t4">
     <button class="tile" id="btnRules" style="--a:#7ab8ff"><span class="ic" data-ic="book"></span><b>القواعد والرموز</b></button>
@@ -2876,22 +2825,10 @@ function getWallet() {
   return w;
 }
 let shownCoins = null;
-function tweenNum(n, to) {
-  to = +to || 0;
-  if (n._to === to) return;
-  const from = n._v == null ? 0 : n._v; n._to = to; const t0 = performance.now(), dur = 800;
-  cancelAnimationFrame(n._raf);
-  const step = (t) => {
-    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    n._v = Math.round(from + (to - from) * e); n.textContent = n._v;
-    if (k < 1) n._raf = requestAnimationFrame(step); else { n._v = to; n.textContent = to; }
-  };
-  n._raf = requestAnimationFrame(step);
-}
 function renderCoins() {
   const c = getWallet().coins;
-  document.querySelectorAll('.coinval').forEach((n) => tweenNum(n, c));
-  document.querySelectorAll('.diacount').forEach((n) => tweenNum(n, getWallet().dia || 0));
+  document.querySelectorAll('.coinval').forEach((n) => { n.textContent = c; });
+  document.querySelectorAll('.diacount').forEach((n) => { n.textContent = getWallet().dia || 0; });
   if (shownCoins != null && c > shownCoins) {
     document.querySelectorAll('.coinpill').forEach((p) => { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); });
   }
