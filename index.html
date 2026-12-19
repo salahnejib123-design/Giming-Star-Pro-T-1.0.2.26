@@ -1088,7 +1088,8 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 html:has(#s-menu:not([hidden])) body{padding:0!important;background:none!important}
 html:has(#s-menu:not([hidden])) body::before,html:has(#s-menu:not([hidden])) body::after{display:none!important}
 html:has(#s-menu:not([hidden]))::before{content:"";position:fixed;inset:-30px;z-index:-1;background:#0b1d52 url(assets/menu-ui.webp) center/cover;filter:blur(42px) brightness(.85) saturate(1.1)}
-#s-menu{position:relative;container-type:inline-size;width:min(100%,calc(100dvh*.5625));max-width:none;aspect-ratio:756/1344;min-height:0;padding:0;display:block;margin:max(0px,calc((100dvh - min(177.78%,100dvh))/2)) auto 0;
+html:has(#s-menu:not([hidden])){overflow-x:clip}
+#s-menu{position:relative;container-type:inline-size;width:max(100%,min(calc(100dvh*.5625),126%));max-width:none;aspect-ratio:756/1344;min-height:0;padding:0;display:block;margin:0;left:50%;transform:translateX(-50%);
   background:url(assets/menu-ui.webp) center/100% 100% no-repeat}
 #s-menu .menu-list,#s-menu .tiles,#s-menu .profile,#s-menu .pinfo,#s-menu .row{display:contents}
 #s-menu .brand{position:static}
@@ -1127,6 +1128,8 @@ html:has(#s-menu:not([hidden]))::before{content:"";position:fixed;inset:-30px;z-
 #s-menu #lvXp{position:absolute;left:50.265%;top:14.435%;width:24.735%;height:1.339%;margin:0;padding:0;display:flex;align-items:center;white-space:nowrap;overflow:hidden;z-index:7;pointer-events:none;font-family:"Baloo Bhaijaan 2",var(--f-head),sans-serif;line-height:1;justify-content:flex-start;direction:rtl;font-size:1.95cqw;font-weight:600;color:#a9c1f2;margin-top:0}
 #s-menu .coinval{position:absolute;left:43.386%;top:14.062%;width:4.630%;height:2.083%;margin:0;padding:0;display:flex;align-items:center;white-space:nowrap;overflow:hidden;z-index:7;pointer-events:none;font-family:"Baloo Bhaijaan 2",var(--f-head),sans-serif;line-height:1;justify-content:flex-end;direction:ltr;font-size:2.3cqw;font-weight:800;color:#ffd53d;text-shadow:0 .25cqw 0 #6b4a00}
 #s-menu .diacount{position:absolute;left:24.206%;top:14.062%;width:5.026%;height:2.083%;margin:0;padding:0;display:flex;align-items:center;white-space:nowrap;overflow:hidden;z-index:7;pointer-events:none;font-family:"Baloo Bhaijaan 2",var(--f-head),sans-serif;line-height:1;justify-content:flex-end;direction:ltr;font-size:2.3cqw;font-weight:800;color:#ffd53d;text-shadow:0 .25cqw 0 #6b4a00}
+#s-menu #lvTitle{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;padding:0!important}
+#s-menu #lvTitle::before,#s-menu #lvTitle::after{display:none!important}
 #s-menu .coinpill{display:contents}
 #s-menu .coinpill svg{display:none}
 #s-menu [data-len="5"]{font-size:1.9cqw}#s-menu [data-len="6"]{font-size:1.55cqw}
@@ -1138,11 +1141,7 @@ html:has(#s-menu:not([hidden]))::before{content:"";position:fixed;inset:-30px;z-
 #s-menu #btnNotif{inset:auto!important;left:13.228%;top:22.768%;width:7.937%;height:3.274%}
 #s-menu #btnNotif .nbadge,#s-menu #btnNotif .badge{opacity:1!important;font-size:2.4cqw}
 #s-menu #btnInstall{position:absolute;left:5%;width:90%;bottom:.6%;z-index:7;min-height:0;padding:1.6cqw}
-html:has(#s-menu:not([hidden]))::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.8;
-  background-image:radial-gradient(2px 2px at 20px 30px,#fff 90%,transparent),radial-gradient(1.6px 1.6px at 90px 80px,#fff 90%,transparent),radial-gradient(2.4px 2.4px at 150px 140px,#fff 90%,transparent),radial-gradient(1.5px 1.5px at 60px 170px,#fff 90%,transparent),radial-gradient(2px 2px at 40px 60px,#fff 90%,transparent),radial-gradient(1.6px 1.6px at 120px 20px,#fff 90%,transparent);
-  background-size:190px 200px,190px 200px,190px 200px,190px 200px,277px 233px,277px 233px;animation:snowFall 14s linear infinite}
-@keyframes snowFall{to{background-position:0 200px,0 200px,0 200px,0 200px,0 233px,0 233px}}
-@media (prefers-reduced-motion:reduce){#s-menu .btn.big::after,#s-menu .tile::after,html:has(#s-menu:not([hidden]))::after{animation:none}}
+@media (prefers-reduced-motion:reduce){#s-menu .btn.big::after,#s-menu .tile::after{animation:none}}
 </style>
 <style>
 .olPlayCard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(127,188,255,.2),rgba(255,194,26,.16));color:inherit;font:inherit;cursor:pointer}
