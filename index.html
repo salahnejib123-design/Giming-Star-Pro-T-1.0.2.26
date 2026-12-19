@@ -1084,6 +1084,61 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 #agBody button:active{transform:scale(.96)}
 .xomark.still path,.xomark.still circle{animation:none;stroke-dashoffset:0}
 #whoami{flex:1 1 55%;min-width:0}.lvbadge{flex:0 0 auto;max-width:42%}
+/* ===== Snow-island look (menu + shared touches) ===== */
+.screen .btn.big::before,.screen .agcard .agsnow,#s-menu .profile::before,#s-menu .tile::before{content:"";position:absolute;pointer-events:none;z-index:2;inset-inline:-2px;top:-3px;height:26px;border-radius:16px 16px 0 0;
+  background:radial-gradient(ellipse 8px 9px at 10px 16px,#dff0ff 96%,transparent 100%) 0 0/38px 26px repeat-x,radial-gradient(ellipse 6px 12px at 22px 15px,#fff 96%,transparent 100%) 0 0/57px 26px repeat-x,linear-gradient(#fff,#e2f2ff) 0 0/100% 15px no-repeat;
+  filter:drop-shadow(0 2px 0 rgba(120,170,230,.55))}
+#s-menu .btn.big{--c1:#6cb4ff;--c2:#2b62d8;--c3:#173a8f;min-height:92px;border:2px solid rgba(255,255,255,.65);border-radius:26px;overflow:visible;padding:24px 16px 12px;padding-inline-end:84px;
+  background:linear-gradient(180deg,var(--c1),var(--c2))!important;text-shadow:0 2px 0 rgba(0,0,40,.4);
+  box-shadow:0 7px 0 var(--c3),0 16px 24px rgba(0,8,50,.45),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -10px 18px rgba(0,0,0,.12)!important}
+#s-menu .btn.big::before{top:-8px;inset-inline:-3px}
+#s-menu .btn.big::after{display:none}
+#s-menu .btn.big:active{transform:translateY(4px);box-shadow:0 3px 0 var(--c3),0 8px 14px rgba(0,8,50,.4),inset 0 2px 0 rgba(255,255,255,.5)!important}
+#s-menu #btnBot{--c1:#62df75;--c2:#1d9a3b;--c3:#0d5f24}
+#s-menu #btnOnline{--c1:#48ccff;--c2:#1b6fe4;--c3:#0e3f95}
+#s-menu #btnMulti{--c1:#ebb571;--c2:#a8662a;--c3:#5e3512}
+#s-menu #btnChess{--c1:#b4bfd8;--c2:#5f6e90;--c3:#343f5b}
+#s-menu #btnArcade{--c1:#38dfcd;--c2:#12808f;--c3:#07474f}
+#s-menu #btnShop{--c1:#b890ff;--c2:#6030cc;--c3:#341a80}
+.mas{position:absolute;inset-inline-end:14px;bottom:8px;font-size:2.7rem;line-height:1;pointer-events:none;z-index:3;filter:drop-shadow(0 4px 3px rgba(0,0,40,.45));animation:masBob 3.6s ease-in-out infinite}
+@keyframes masBob{50%{transform:translateY(-5px) rotate(5deg)}}
+#s-menu .profile{position:relative;margin-top:8px;padding-top:20px;background:linear-gradient(180deg,#27479b,#142b70)!important;border:2px solid rgba(170,210,255,.6)!important;border-radius:24px}
+#s-menu .tiles .tile{position:relative;padding-top:16px;border-radius:18px;border:2px solid color-mix(in srgb,var(--a) 70%,#fff 10%);
+  background:linear-gradient(180deg,#2a4aa6,#16307a)!important;box-shadow:0 5px 0 color-mix(in srgb,var(--a) 45%,#0a1850),0 10px 16px rgba(0,8,50,.4),inset 0 1px 0 rgba(255,255,255,.35)!important}
+#s-menu .tile::before{top:-5px;height:18px;background:radial-gradient(ellipse 5px 6px at 8px 11px,#dff0ff 96%,transparent 100%) 0 0/26px 18px repeat-x,linear-gradient(#fff,#e2f2ff) 0 0/100% 10px no-repeat}
+#s-menu .profile::before{top:-8px}
+#s-menu .brand .logo{width:80px;height:80px}
+.screen .glass{position:relative}
+html:has(#s-menu:not([hidden]))::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.85;
+  background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff 90%,transparent),radial-gradient(2px 2px at 90px 80px,#fff 90%,transparent),radial-gradient(3px 3px at 150px 140px,#fff 90%,transparent),radial-gradient(1.8px 1.8px at 60px 170px,#fff 90%,transparent);
+  background-size:190px 200px;animation:snowFall 12s linear infinite}
+@keyframes snowFall{to{background-position:0 200px}}
+html:has(#s-menu:not([hidden]))::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;
+  background:radial-gradient(circle at 0 0,rgba(225,242,255,.5),transparent 20%),radial-gradient(circle at 100% 0,rgba(225,242,255,.5),transparent 20%),radial-gradient(circle at 0 100%,rgba(225,242,255,.4),transparent 18%),radial-gradient(circle at 100% 100%,rgba(225,242,255,.4),transparent 18%)}
+@media (prefers-reduced-motion:reduce){.mas,html:has(#s-menu:not([hidden]))::before{animation:none}}
+.agcard{border:2px solid color-mix(in srgb,var(--a) 55%,#fff 25%)}
+.agcard .agsnow{top:-4px;height:18px;background:radial-gradient(ellipse 5px 6px at 8px 11px,#dff0ff 96%,transparent 100%) 0 0/26px 18px repeat-x,linear-gradient(#fff,#e2f2ff) 0 0/100% 10px no-repeat;border-radius:14px 14px 0 0}
+#s-menu .brand .logo{margin-inline:0}
+#s-menu .brand .title{margin:0}
+img.mas.mimg{width:78px;height:auto;bottom:6px;inset-inline-end:10px}
+#s-menu .menu-list{grid-template-columns:minmax(0,1fr)}
+#s-menu .profile .lvbadge{flex:none;width:max-content}
+@media (min-width:760px){#s-menu .profile .lvbadge{min-width:130px}}
+@media (min-width:960px){#s-menu .btn.big{padding-inline-end:76px}#s-menu .btn.big b{font-size:1.4rem}.mas{font-size:2.3rem}img.mas.mimg{width:66px}}
+@media (min-width:760px){
+  #s-menu{max-width:880px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-content:center}
+  #s-menu>.profile,#s-menu>.brand,#s-menu>.tiles,#s-menu>#btnInstall,#btnResume{grid-column:1/-1}
+  #s-menu .menu-list{display:contents}
+  #s-menu .brand{flex-direction:row;justify-content:center;gap:16px;min-height:96px}
+  #s-menu .btn.big{min-height:108px}#s-menu .btn.big b{font-size:1.65rem}
+  #s-arcade{max-width:900px}.aggrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:960px){
+  #s-menu{max-width:1120px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #s-menu .btn.big{min-height:100px}
+  #s-arcade{max-width:1120px}.aggrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:760px) and (max-height:760px){#s-menu{gap:14px 18px}#s-menu .btn.big{min-height:92px}#s-menu .brand{min-height:80px}#s-menu .brand .logo{width:64px;height:64px}}
 </style>
 <style>
 .olPlayCard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(127,188,255,.2),rgba(255,194,26,.16));color:inherit;font:inherit;cursor:pointer}
@@ -1450,14 +1505,14 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
     <h1 class="title name-en" lang="en">Master Ludo</h1>
   </div>
   <div class="menu-list">
-    <button class="btn big blue" id="btnResume" hidden><span class="ic" data-ic="play"></span><span><b>استئناف المباراة</b><small>Resume saved match</small></span></button>
-    <button class="btn big primary" id="btnBot"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت ذكي</b><small>AI Bot Mode</small></span></button>
-    <button class="btn big blue" id="btnOnline" style="overflow:visible"><img class="sit sit-l" src="assets/creatures/lizard.png" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أونلاين</b><small>Online · أصدقاء وتحديات (يحتاج إنترنت)</small></span></button>
-    <button class="btn big orange" id="btnMulti"><span class="ic" data-ic="group"></span><span><b>أصدقاء وروبوتات</b><small>Multiplayer · 2–4 · صديق أو روبوت لكل مقعد</small></span></button>
+    <button class="btn big blue" id="btnResume" hidden><i class="mas" aria-hidden="true">🛡️</i><span class="ic" data-ic="play"></span><span><b>استئناف المباراة</b><small>Resume saved match</small></span></button>
+    <button class="btn big primary" id="btnBot"><img class="mas mimg" src="assets/creatures/lizard.png" alt="" draggable="false"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت ذكي</b><small>AI Bot Mode</small></span></button>
+    <button class="btn big blue" id="btnOnline" style="overflow:visible"><i class="mas" aria-hidden="true">🌐</i><span class="ic" data-ic="group"></span><span><b>أونلاين</b><small>Online · أصدقاء وتحديات (يحتاج إنترنت)</small></span></button>
+    <button class="btn big orange" id="btnMulti"><i class="mas" aria-hidden="true">🎲</i><span class="ic" data-ic="group"></span><span><b>أصدقاء وروبوتات</b><small>Multiplayer · 2–4 · صديق أو روبوت لكل مقعد</small></span></button>
   </div>
-  <button class="btn big slate" id="btnChess"><span class="ic" data-ic="chess"></span><span><b>الشطرنج</b><small>Chess · أصدقاء أو روبوت</small></span></button>
-  <button class="btn big teal" id="btnArcade" style="overflow:visible"><img class="sit sit-o" src="assets/creatures/octopus.png" alt="" draggable="false"><span class="ic" data-ic="gamepad"></span><span><b>صالة الألعاب</b><small>Arcade · ألعاب ترفيهية وسيارات</small></span></button>
-  <button class="btn big purple" id="btnShop"><span class="ic" data-ic="bag"></span><span><b>المتجر</b><small>Shop · أشكال القطع والتلميحات</small></span></button>
+  <button class="btn big slate" id="btnChess"><img class="mas mimg" src="assets/creatures/octopus.png" alt="" draggable="false"><span class="ic" data-ic="chess"></span><span><b>الشطرنج</b><small>Chess · أصدقاء أو روبوت</small></span></button>
+  <button class="btn big teal" id="btnArcade" style="overflow:visible"><i class="mas" aria-hidden="true">🕹️</i><span class="ic" data-ic="gamepad"></span><span><b>صالة الألعاب</b><small>Arcade · ألعاب ترفيهية وسيارات</small></span></button>
+  <button class="btn big purple" id="btnShop"><i class="mas" aria-hidden="true">🛍️</i><span class="ic" data-ic="bag"></span><span><b>المتجر</b><small>Shop · أشكال القطع والتلميحات</small></span></button>
   <div class="tiles t4">
     <button class="tile" id="btnRules" style="--a:#7ab8ff"><span class="ic" data-ic="book"></span><b>القواعد والرموز</b></button>
     <button class="tile" id="btnStats" style="--a:#5be3c8"><span class="ic" data-ic="chart"></span><b>إحصائياتي</b></button>
@@ -4981,7 +5036,7 @@ function arcRenderHub() {
   const box = $('agGrid'); box.innerHTML = '';
   ARC.order.forEach((id) => {
     const g = ARC.games[id]; if (!g) return;
-    const b = h('button', 'agcard'); b.type = 'button'; b.style.setProperty('--a', g.accent); b.dataset.g = id;
+    const b = h('button', 'agcard'); b.type = 'button'; b.style.setProperty('--a', g.accent); b.dataset.g = id; b.appendChild(h('i', 'agsnow'));
     const ic = h('span', 'agic'); arcIcon(ic, id, g);
     const tx = h('span', 'agtx'); tx.append(h('b', null, T(g.name)), h('small', null, T(g.meaning)));
     const best = g.bestText ? g.bestText() : ''; if (best) tx.appendChild(h('em', null, best));
