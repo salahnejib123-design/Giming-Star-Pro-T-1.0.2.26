@@ -1070,6 +1070,18 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 #whoami,.tile b,.btn.big b,.btn.big small,.notifitem .nt b,.ol-row b,.lead-list b,.credit b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn.big>span:not(.ic){min-width:0;flex:1}
 .tile b{display:block}.notifitem .nt b{min-width:0}.ol-row b{display:block;min-width:0}
+/* flasks: glass test tubes (like the picture) and smoother motion in the arcade */
+.agtube .tin{transition:transform .28s cubic-bezier(.3,1.3,.5,1);transform-box:fill-box;transform-origin:50% 0}
+.agtube .rim{stroke:rgba(175,225,255,.95);stroke-width:2.4;filter:drop-shadow(0 0 3px rgba(110,200,255,.65))}
+.agtube .lip{fill:rgba(215,240,255,.5);stroke:rgba(255,255,255,.85);stroke-width:1.4}
+.agtube .shine2{stroke:rgba(255,255,255,.22);stroke-width:2;stroke-linecap:round;fill:none}
+.agtube.sel .tin{transform:translateY(-16px)}
+.stream{animation-delay:.12s}
+.gem{display:block;width:1em;height:1em;filter:drop-shadow(0 2px 3px rgba(0,0,50,.35))}
+.mf.back .gem{width:62%;height:62%}.pcard .cm .gem{width:62%;height:62%}.cgsuit b .gem,.cgsw .gem{width:1.3em;height:1.3em;margin:auto}.pcard .cs .gem{width:1em;height:1em}
+.mf{transition:transform .46s cubic-bezier(.2,.85,.25,1.05)}
+#agBody button,#agBody .btn,.agbar .btn{transition:transform .14s ease,box-shadow .14s ease,filter .14s ease,background-color .14s}
+#agBody button:active{transform:scale(.96)}
 </style>
 <style>
 .olPlayCard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(127,188,255,.2),rgba(255,194,26,.16));color:inherit;font:inherit;cursor:pointer}
@@ -4333,6 +4345,10 @@ Object.assign(ICONS, {
   close: '<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>',
   mute: '<path class="d" d="M4 9.500h3.400L12 5.600v12.800l-4.600-3.900H4z"/><path d="M4 9.500h3.400L12 5.600v12.800l-4.600-3.900H4z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>'
 });
+/* modern glossy icons (inline SVG) for the memory and star-cards games; unknown symbols stay as text */
+const GEM = {"⭐": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M32 5l8 18 19 2-14 13 5 19-18-10-18 10 5-19L5 25l19-2z\" fill=\"#ffc21a\" stroke=\"#e08a00\" stroke-width=\"2.5\" /><path d=\"M32 11l5 12-9 5-10 1z\" fill=\"rgba(255,255,255,.45)\" /></svg>", "🌙": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M44 7a25 25 0 1 0 13 37A21 21 0 0 1 44 7z\" fill=\"#ffd86b\" stroke=\"#e0a020\" stroke-width=\"2.5\" /><ellipse cx=\"24\" cy=\"30\" rx=\"5\" ry=\"9\" fill=\"rgba(255,255,255,.45)\" transform=\"rotate(25 24 30)\"/></svg>", "⚡": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M37 4 14 35h14l-4 25 27-34H36z\" fill=\"#ffd02a\" stroke=\"#e08a00\" stroke-width=\"2.5\" /><path d=\"M36 9 22 31h8z\" fill=\"rgba(255,255,255,.45)\" /></svg>", "💧": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M32 5C22 21 14 30 14 42a18 18 0 0 0 36 0C50 30 42 21 32 5z\" fill=\"#3db8ff\" stroke=\"#1b7fd6\" stroke-width=\"2.5\" /><ellipse cx=\"24\" cy=\"42\" rx=\"4\" ry=\"8\" fill=\"rgba(255,255,255,.45)\" transform=\"rotate(15 24 42)\"/></svg>", "🍀": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"23\" cy=\"23\" r=\"11\" fill=\"#35d07f\" stroke=\"#1e9e55\" stroke-width=\"2\"/><circle cx=\"41\" cy=\"23\" r=\"11\" fill=\"#35d07f\" stroke=\"#1e9e55\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"40\" r=\"11\" fill=\"#35d07f\" stroke=\"#1e9e55\" stroke-width=\"2\"/><circle cx=\"41\" cy=\"40\" r=\"11\" fill=\"#35d07f\" stroke=\"#1e9e55\" stroke-width=\"2\"/><path d=\"M32 32q4 14 12 24\" fill=\"none\" stroke=\"#1e9e55\" stroke-width=\"4\" /><circle cx=\"32\" cy=\"31\" r=\"5\" fill=\"#7be3a3\"/></svg>", "💎": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M17 9h30l11 14-26 33L6 23z\" fill=\"#4fd4ff\" stroke=\"#1b8fd6\" stroke-width=\"2.5\" /><path d=\"M6 23h52M25 9l-5 14 12 33 12-33-5-14\" fill=\"none\" stroke=\"rgba(255,255,255,.7)\" stroke-width=\"2\" /><path d=\"M17 9h12l-5 14H10z\" fill=\"rgba(255,255,255,.45)\" /></svg>", "🔥": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M32 4c2 13 18 19 18 36a18 18 0 0 1-36 0c0-9 4-13 9-18 1 6 4 9 7 10C28 24 30 14 32 4z\" fill=\"#ff7a1a\" stroke=\"#e0480a\" stroke-width=\"2.5\" /><path d=\"M32 30c5 7 9 9 9 15a9 9 0 0 1-18 0c0-5 4-7 9-15z\" fill=\"#ffd02a\" /></svg>", "☁️": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"23\" cy=\"38\" r=\"12\" fill=\"#eef4ff\"/><circle cx=\"37\" cy=\"30\" r=\"15\" fill=\"#eef4ff\"/><circle cx=\"49\" cy=\"41\" r=\"10\" fill=\"#eef4ff\"/><rect x=\"13\" y=\"38\" width=\"44\" height=\"14\" rx=\"7\" fill=\"#eef4ff\"/><ellipse cx=\"34\" cy=\"24\" rx=\"8\" ry=\"4\" fill=\"rgba(255,255,255,.9)\"/><rect x=\"13\" y=\"46\" width=\"44\" height=\"6\" rx=\"3\" fill=\"rgba(140,170,230,.35)\"/></svg>", "🚀": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M32 4c11 8 15 21 12 35H20C17 25 21 12 32 4z\" fill=\"#f2f5ff\" stroke=\"#aab8e6\" stroke-width=\"2.5\" /><path d=\"M32 4c5 3 8 8 10 14H22c2-6 5-11 10-14z\" fill=\"#ff4d5e\" /><circle cx=\"32\" cy=\"28\" r=\"5.5\" fill=\"#3db8ff\" stroke=\"#1b7fd6\" stroke-width=\"2\"/><path d=\"M20 31 8 46l13-3zM44 31l12 15-13-3z\" fill=\"#ff4d5e\" /><path d=\"M26 41l6 18 6-18z\" fill=\"#ff9f2e\" /></svg>", "🎯": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"32\" cy=\"32\" r=\"26\" fill=\"#ff4d5e\" stroke=\"#c92f43\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"32\" r=\"19\" fill=\"#fff\"/><circle cx=\"32\" cy=\"32\" r=\"12\" fill=\"#ff4d5e\"/><circle cx=\"32\" cy=\"32\" r=\"6\" fill=\"#fff\"/><circle cx=\"32\" cy=\"32\" r=\"2.5\" fill=\"#ff4d5e\"/></svg>", "🍒": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"20\" cy=\"45\" r=\"11\" fill=\"#ff3b5c\" stroke=\"#c01f40\" stroke-width=\"2\"/><circle cx=\"43\" cy=\"47\" r=\"11\" fill=\"#ff3b5c\" stroke=\"#c01f40\" stroke-width=\"2\"/><path d=\"M20 35C23 20 30 13 38 8M43 37C43 25 40 15 38 8\" fill=\"none\" stroke=\"#5a8a2a\" stroke-width=\"3\" /><ellipse cx=\"46\" cy=\"11\" rx=\"9\" ry=\"5\" fill=\"#35d07f\" stroke=\"#1e9e55\" stroke-width=\"2\" transform=\"rotate(-20 46 11)\"/><ellipse cx=\"16\" cy=\"42\" rx=\"3\" ry=\"5\" fill=\"rgba(255,255,255,.45)\" transform=\"rotate(20 16 42)\"/></svg>", "🎲": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"8\" y=\"8\" width=\"48\" height=\"48\" rx=\"11\" fill=\"#fff\" stroke=\"#c4cff0\" stroke-width=\"2.5\"/><circle cx=\"22\" cy=\"22\" r=\"4.2\" fill=\"#3a2fa0\"/><circle cx=\"42\" cy=\"22\" r=\"4.2\" fill=\"#3a2fa0\"/><circle cx=\"32\" cy=\"32\" r=\"4.2\" fill=\"#3a2fa0\"/><circle cx=\"22\" cy=\"42\" r=\"4.2\" fill=\"#3a2fa0\"/><circle cx=\"42\" cy=\"42\" r=\"4.2\" fill=\"#3a2fa0\"/></svg>", "🌊": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M4 38c7-11 14-11 20 0s14 11 20 0c4-7 10-8 16-3v24H4z\" fill=\"#3db8ff\" stroke=\"#1b7fd6\" stroke-width=\"2.5\" /><path d=\"M4 30c7-11 14-11 20 0s14 11 20 0c4-7 10-8 16-3\" fill=\"none\" stroke=\"rgba(255,255,255,.85)\" stroke-width=\"3.5\" /></svg>", "🪐": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"32\" cy=\"32\" r=\"16\" fill=\"#ff9f2e\" stroke=\"#d9731a\" stroke-width=\"2\"/><ellipse cx=\"32\" cy=\"32\" rx=\"29\" ry=\"9\" fill=\"none\" stroke=\"#ffd86b\" stroke-width=\"4.5\" transform=\"rotate(-20 32 32)\"/><ellipse cx=\"25\" cy=\"26\" rx=\"5\" ry=\"3\" fill=\"rgba(255,255,255,.45)\" transform=\"rotate(-30 25 26)\"/></svg>", "☄️": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M42 38 5 6l8 26 14 14z\" fill=\"#ff7a1a\" stroke=\"#e0480a\" stroke-width=\"2\" opacity=\".85\"/><circle cx=\"44\" cy=\"44\" r=\"13\" fill=\"#ffc04a\" stroke=\"#e08a00\" stroke-width=\"2.5\"/><circle cx=\"40\" cy=\"40\" r=\"4\" fill=\"rgba(255,255,255,.45)\"/></svg>", "🦊": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M8 8l15 14-9 14z\" fill=\"#ff8a2a\" stroke=\"#d96a10\" stroke-width=\"2\" /><path d=\"M56 8 41 22l9 14z\" fill=\"#ff8a2a\" stroke=\"#d96a10\" stroke-width=\"2\" /><path d=\"M13 24h38c4 9 0 21-19 31C13 45 9 33 13 24z\" fill=\"#ff8a2a\" stroke=\"#d96a10\" stroke-width=\"2\" /><path d=\"M13 37c7 2 13 8 19 18-11-4-17-10-19-18zM51 37c-7 2-13 8-19 18 11-4 17-10 19-18z\" fill=\"#fff\" /><circle cx=\"24\" cy=\"35\" r=\"3\" fill=\"#2b2466\"/><circle cx=\"40\" cy=\"35\" r=\"3\" fill=\"#2b2466\"/><circle cx=\"32\" cy=\"52\" r=\"3.8\" fill=\"#2b2466\"/></svg>", "🐬": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M5 41C11 21 30 12 49 21c5 3 8 7 10 13-6-2-10-1-14 3-6 6-14 12-25 10-7-1-11-3-15-6z\" fill=\"#3db8ff\" stroke=\"#1b7fd6\" stroke-width=\"2.5\" /><path d=\"M30 17l6-12 5 15z\" fill=\"#1b7fd6\" /><path d=\"M9 43c12 7 27 5 38-9-8 15-23 21-38 9z\" fill=\"#bfe9ff\" /><circle cx=\"47\" cy=\"27\" r=\"2.6\" fill=\"#1a2a66\"/></svg>", "🐸": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"32\" cy=\"40\" rx=\"24\" ry=\"17\" fill=\"#4cd964\" stroke=\"#2aa53e\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"23\" r=\"9\" fill=\"#4cd964\" stroke=\"#2aa53e\" stroke-width=\"2\"/><circle cx=\"44\" cy=\"23\" r=\"9\" fill=\"#4cd964\" stroke=\"#2aa53e\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"23\" r=\"5.5\" fill=\"#fff\"/><circle cx=\"44\" cy=\"23\" r=\"5.5\" fill=\"#fff\"/><circle cx=\"21\" cy=\"24\" r=\"3\" fill=\"#1a2a66\"/><circle cx=\"43\" cy=\"24\" r=\"3\" fill=\"#1a2a66\"/><path d=\"M18 43q14 10 28 0\" fill=\"none\" stroke=\"#1d7a2c\" stroke-width=\"3\" /></svg>", "🐝": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"32\" cy=\"37\" rx=\"19\" ry=\"15\" fill=\"#ffd02a\" stroke=\"#e0a000\" stroke-width=\"2\"/><path d=\"M25 24v26M39 24v26\" fill=\"none\" stroke=\"#2b2466\" stroke-width=\"5.5\" /><ellipse cx=\"22\" cy=\"19\" rx=\"10\" ry=\"6\" fill=\"rgba(255,255,255,.85)\" stroke=\"#b4c6ea\" stroke-width=\"2\" transform=\"rotate(-25 22 19)\"/><ellipse cx=\"42\" cy=\"19\" rx=\"10\" ry=\"6\" fill=\"rgba(255,255,255,.85)\" stroke=\"#b4c6ea\" stroke-width=\"2\" transform=\"rotate(25 42 19)\"/><circle cx=\"50\" cy=\"35\" r=\"2.4\" fill=\"#2b2466\"/></svg>", "🍓": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M32 59C14 47 8 33 12 23c4-8 16-8 20-2 4-6 16-6 20 2 4 10-2 24-20 36z\" fill=\"#ff3b5c\" stroke=\"#c01f40\" stroke-width=\"2.5\" /><path d=\"M18 19l14 7 14-7-7 9H25z\" fill=\"#35d07f\" stroke=\"#1e9e55\" stroke-width=\"2\" /><ellipse cx=\"24\" cy=\"34\" rx=\"1.6\" ry=\"2.6\" fill=\"#ffe9a0\"/><ellipse cx=\"34\" cy=\"40\" rx=\"1.6\" ry=\"2.6\" fill=\"#ffe9a0\"/><ellipse cx=\"42\" cy=\"32\" rx=\"1.6\" ry=\"2.6\" fill=\"#ffe9a0\"/><ellipse cx=\"30\" cy=\"48\" rx=\"1.6\" ry=\"2.6\" fill=\"#ffe9a0\"/><ellipse cx=\"40\" cy=\"46\" rx=\"1.6\" ry=\"2.6\" fill=\"#ffe9a0\"/><ellipse cx=\"22\" cy=\"42\" rx=\"1.6\" ry=\"2.6\" fill=\"#ffe9a0\"/></svg>", "🍇": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"20\" cy=\"26\" r=\"8.5\" fill=\"#9b5cff\" stroke=\"#6a35c4\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"26\" r=\"8.5\" fill=\"#9b5cff\" stroke=\"#6a35c4\" stroke-width=\"2\"/><circle cx=\"44\" cy=\"26\" r=\"8.5\" fill=\"#9b5cff\" stroke=\"#6a35c4\" stroke-width=\"2\"/><circle cx=\"26\" cy=\"38\" r=\"8.5\" fill=\"#9b5cff\" stroke=\"#6a35c4\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"38\" r=\"8.5\" fill=\"#9b5cff\" stroke=\"#6a35c4\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"50\" r=\"8.5\" fill=\"#9b5cff\" stroke=\"#6a35c4\" stroke-width=\"2\"/><path d=\"M32 18V6\" fill=\"none\" stroke=\"#6b4a2a\" stroke-width=\"3\" /><ellipse cx=\"41\" cy=\"9\" rx=\"8\" ry=\"4.5\" fill=\"#35d07f\" stroke=\"#1e9e55\" stroke-width=\"2\" transform=\"rotate(-20 41 9)\"/><circle cx=\"18\" cy=\"23\" r=\"2.6\" fill=\"rgba(255,255,255,.45)\"/><circle cx=\"30\" cy=\"23\" r=\"2.6\" fill=\"rgba(255,255,255,.45)\"/></svg>", "🍏": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M32 20c-6-6-20-4-20 14 0 14 10 24 20 22 10 2 20-8 20-22 0-18-14-20-20-14z\" fill=\"#7ed321\" stroke=\"#4f9d10\" stroke-width=\"2.5\" /><path d=\"M32 20c0-6 2-10 6-14\" fill=\"none\" stroke=\"#6b4a2a\" stroke-width=\"3\" /><ellipse cx=\"42\" cy=\"10\" rx=\"8\" ry=\"4.5\" fill=\"#35d07f\" stroke=\"#1e9e55\" stroke-width=\"2\" transform=\"rotate(-25 42 10)\"/><ellipse cx=\"21\" cy=\"36\" rx=\"3.5\" ry=\"8\" fill=\"rgba(255,255,255,.45)\" transform=\"rotate(15 21 36)\"/></svg>", "🍋": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"32\" cy=\"34\" rx=\"25\" ry=\"17\" fill=\"#ffe14a\" stroke=\"#e0b800\" stroke-width=\"2\" transform=\"rotate(-18 32 34)\"/><path d=\"M8 43l-3 4 6-1zM56 25l3-4-6 1z\" fill=\"#e0b800\" /><ellipse cx=\"25\" cy=\"30\" rx=\"6\" ry=\"3.5\" fill=\"rgba(255,255,255,.45)\" transform=\"rotate(-18 25 30)\"/></svg>", "🌈": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M6 46a26 26 0 0 1 52 0\" fill=\"none\" stroke=\"#ff4d5e\" stroke-width=\"6\" /><path d=\"M13 46a19 19 0 0 1 38 0\" fill=\"none\" stroke=\"#ffd02a\" stroke-width=\"6\" /><path d=\"M20 46a12 12 0 0 1 24 0\" fill=\"none\" stroke=\"#3db8ff\" stroke-width=\"6\" /><circle cx=\"9\" cy=\"48\" r=\"7\" fill=\"#fff\"/><circle cx=\"55\" cy=\"48\" r=\"7\" fill=\"#fff\"/><circle cx=\"16\" cy=\"50\" r=\"6\" fill=\"#fff\"/><circle cx=\"48\" cy=\"50\" r=\"6\" fill=\"#fff\"/></svg>", "🚫": "<svg class=\"gem\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"32\" cy=\"32\" r=\"23\" fill=\"rgba(255,255,255,.08)\" stroke=\"#ff4d5e\" stroke-width=\"7\"/><path d=\"M16 16l32 32\" fill=\"none\" stroke=\"#ff4d5e\" stroke-width=\"7\" /></svg>"};
+const gemOf = (e) => GEM[String(e).replace(/\uFE0F/g, '')] || GEM[e];
+function setGem(el, e) { const g = gemOf(e); if (g) el.innerHTML = g; else el.textContent = e; return el; }
 /* emoji -> the game's own line icons (toasts, titles, chips, log, rules). Content emoji (memory cards, mines, card suits) stay as they are. */
 const EMO_IC = {
   '🏅': ['medal', '#ffd23a'], '🏆': ['trophy', '#ffd23a'], '✅': ['check', '#52e08a'], '💡': ['bulb', '#ffd23a'], '🎁': ['gift', '#ff7ac8'],
@@ -5003,6 +5019,7 @@ document.addEventListener('pointerdown', (e) => { const b = e.target.closest && 
   const COL = ['#ff4d5e', '#ff9f2e', '#ffd93b', '#35d07f', '#22c7d6', '#3d7bff', '#9b5cff', '#ff6fb5', '#b6e04a'];
   const SYM = ['●', '◆', '▲', '■', '★', '♥', '✚', '☾', '✿'];
   const CAP = 4, UH = 36, TW = 46, GAP = 20;
+  const mixc = (hx, t) => { const n = parseInt(hx.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; const f = (v) => Math.round(t > 0 ? v + (255 - v) * t : v * (1 + t)); return `rgb(${f(r)},${f(g)},${f(b)})`; };
   const S = { lvl: 1, tubes: [], sel: -1, hist: [], extra: 0, arm: false, moves: 0, busy: false, over: false };
   const TUBE_COST = 30, TUBE_MAX = 2;
   const solved = (t) => t.length === CAP && t.every((x) => x === t[0]);
@@ -5044,23 +5061,30 @@ document.addEventListener('pointerdown', (e) => { const b = e.target.closest && 
     const defs = sv('defs', null, svg);
     const cp = sv('clipPath', { id: 'agTubeClip' }, defs);
     sv('path', { d: `M0 0 H${TW} V${L.th - TW / 2} a${TW / 2} ${TW / 2} 0 0 1 ${-TW} 0 Z` }, cp);
+    COL.forEach((cc, ci) => {   // each liquid colour: light on the left, deeper on the right, like glass
+      const lg = sv('linearGradient', { id: 'agL' + ci, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+      sv('stop', { offset: 0, 'stop-color': mixc(cc, 0.35) }, lg); sv('stop', { offset: 0.45, 'stop-color': cc }, lg); sv('stop', { offset: 1, 'stop-color': mixc(cc, -0.3) }, lg);
+    });
+    const gg = sv('linearGradient', { id: 'agGlass', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    sv('stop', { offset: 0, 'stop-color': '#dff0ff', 'stop-opacity': '.28' }, gg); sv('stop', { offset: 0.5, 'stop-color': '#dff0ff', 'stop-opacity': '.06' }, gg); sv('stop', { offset: 1, 'stop-color': '#dff0ff', 'stop-opacity': '.2' }, gg);
     const g = sv('linearGradient', { id: 'agSheen', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
     sv('stop', { offset: 0, 'stop-color': '#fff', 'stop-opacity': '.45' }, g); sv('stop', { offset: .35, 'stop-color': '#fff', 'stop-opacity': '.05' }, g); sv('stop', { offset: 1, 'stop-color': '#000', 'stop-opacity': '.25' }, g);
     S.tubes.forEach((t, i) => {
       const p = L.pos[i];
       const tg = sv('g', { class: 'agtube' + (S.sel === i ? ' sel' : '') + (solved(t) ? ' done' : ''), transform: `translate(${p.x} ${p.y})`, 'data-i': i }, svg);
       const inner = sv('g', { class: 'tin' }, tg);
-      sv('path', { d: `M0 0 H${TW} V${L.th - TW / 2} a${TW / 2} ${TW / 2} 0 0 1 ${-TW} 0 Z`, class: 'glass', fill: 'rgba(255,255,255,.07)' }, inner);
+      sv('path', { d: `M0 0 H${TW} V${L.th - TW / 2} a${TW / 2} ${TW / 2} 0 0 1 ${-TW} 0 Z`, class: 'glass', fill: 'url(#agGlass)' }, inner);
       const liq = sv('g', { 'clip-path': 'url(#agTubeClip)' }, inner);
       t.forEach((c, k) => {
         const y = L.th - 6 - (k + 1) * UH + (k === 0 ? 0 : 0);
-        sv('rect', { x: 2, y: y, width: TW - 4, height: UH + (k === 0 ? 8 : 0), fill: COL[c] }, liq);
-        sv('rect', { x: 2, y: y, width: TW - 4, height: UH + (k === 0 ? 8 : 0), fill: 'url(#agSheen)' }, liq);
+        sv('rect', { x: 2, y: y, width: TW - 4, height: UH + (k === 0 ? 8 : 0), fill: 'url(#agL' + c + ')' }, liq);
         sv('rect', { x: 2, y: y, width: TW - 4, height: 1.5, fill: 'rgba(255,255,255,.55)' }, liq);
-        const tx = sv('text', { x: TW / 2, y: y + UH / 2 + 5, 'text-anchor': 'middle', class: 'sym' }, liq); tx.textContent = SYM[c];
+        sv('circle', { cx: 12 + ((c * 7 + k * 11 + i * 5) % 22), cy: y + 9 + ((c * 3 + i + k) % 16), r: 1.8 + (c % 2), fill: 'rgba(255,255,255,.35)', stroke: 'rgba(255,255,255,.6)', 'stroke-width': .6 }, liq);
+        if (k === t.length - 1) sv('ellipse', { cx: TW / 2, cy: y + 1, rx: (TW - 4) / 2, ry: 3, fill: mixc(COL[c], 0.45), opacity: .85 }, liq);
+        const tx = sv('text', { x: TW / 2, y: y + UH / 2 + 5, 'text-anchor': 'middle', class: 'sym' }, liq); tx.textContent = SYM[c]; tx.setAttribute('opacity', '.5');
       });
       sv('path', { d: `M0 0 H${TW} V${L.th - TW / 2} a${TW / 2} ${TW / 2} 0 0 1 ${-TW} 0 Z`, class: 'rim', fill: 'none' }, inner);
-      sv('path', { d: `M7 8 V${L.th - 30}`, class: 'shine' }, inner);
+      sv('path', { d: `M8 10 V${L.th - 34}`, class: 'shine' }, inner); sv('path', { d: `M${TW - 7} 14 V${L.th - 44}`, class: 'shine2' }, inner);
       sv('rect', { x: -6, y: -4, width: TW + 12, height: 6, rx: 3, class: 'lip' }, inner);
       sv('rect', { x: -4, y: -14, width: TW + 8, height: L.th + 24, fill: 'transparent', 'data-i': i }, tg);
     });
@@ -5080,13 +5104,15 @@ document.addEventListener('pointerdown', (e) => { const b = e.target.closest && 
     n = Math.min(n, CAP - B.length);
     S.hist.push(JSON.stringify({ t: S.tubes, m: S.moves })); S.busy = true;
     const L = S.L, pb = L.pos[b], surf = L.th - 6 - B.length * UH;
-    const st = sv('rect', { x: pb.x + TW / 2 - 4, y: pb.y - 20, width: 8, height: surf + 20, fill: COL[c], class: 'stream', rx: 3 }, S.svg);
+    const pa = L.pos[a], sg = S.sign = pb.x >= pa.x ? 1 : -1, src = S.svg.querySelector('.agtube[data-i="' + a + '"] .tin');
+    const st = sv('rect', { x: pb.x + TW / 2 - 4, y: pb.y - 16, width: 8, height: surf + 16, fill: COL[c], class: 'stream', rx: 3 }, S.svg);
+    if (src) { src.style.transition = 'transform .26s cubic-bezier(.3,1.2,.5,1)'; requestAnimationFrame(() => { src.style.transform = 'translate(' + (pb.x - pa.x - sg * TW * 0.45) + 'px,' + (pb.y - pa.y - 30) + 'px) rotate(' + sg * 34 + 'deg)'; }); }
     Sound.sfx('swap');
     setTimeout(() => {
       for (let k = 0; k < n; k++) B.push(A.pop());
       S.moves++; S.sel = -1; S.busy = false; if (st.parentNode) st.remove(); render();
       if (isWin()) win();
-    }, 320);
+    }, 420);
   }
   function undo() { if (!S.hist.length || S.busy) return; const o = JSON.parse(S.hist.pop()); S.tubes = o.t; S.moves = o.m;  S.sel = -1; render(); }
   function addTube() {
@@ -5320,7 +5346,7 @@ document.addEventListener('pointerdown', (e) => { const b = e.target.closest && 
     const grid = h('div', 'memgrid agfit'); grid.style.setProperty('--cols', z.c); grid.style.setProperty('--rows', z.r);
     S.cards.forEach((cd, i) => {
       const b = h('button', 'memcard' + (cd.open || cd.ok ? ' open' : '') + (cd.ok ? ' ok' : '')); b.type = 'button'; b.setAttribute('aria-label', T('بطاقة {n}', { n: i + 1 }));
-      const f = h('span', 'mf front'), k = h('span', 'mf back', cd.e); b.append(f, k);
+      const f = h('span', 'mf front'), k = setGem(h('span', 'mf back'), cd.e); b.append(f, k);
       b.addEventListener('click', () => flip(i, b)); grid.appendChild(b);
     });
     body.appendChild(grid); S.grid = grid;
@@ -6310,8 +6336,8 @@ Object.assign(RC, (() => {
     const col = c.s >= 0 ? SUITC[c.s] : '#7a5cff'; b.style.setProperty('--c', col);
     const rk = c.t === 'n' ? String(c.r) : c.t === 'skip' ? '»' : c.t === 'd2' ? '+2' : c.t === 'w4' ? '+4' : '✦';
     const mid = c.t === 'w' || c.t === 'w4' ? '🌈' : c.t === 'skip' ? '🚫' : emo(c.s);
-    b.append(h('span', 'cr tl', rk), h('span', 'cm', mid), h('span', 'cr br', rk));
-    if (c.t === 'd2') b.appendChild(h('span', 'cs', emo(c.s)));
+    b.append(h('span', 'cr tl', rk), setGem(h('span', 'cm'), mid), h('span', 'cr br', rk));
+    if (c.t === 'd2') b.appendChild(setGem(h('span', 'cs'), emo(c.s)));
     b.setAttribute('aria-label', cardLabel(c));
     return b;
   }
@@ -6351,7 +6377,7 @@ Object.assign(RC, (() => {
     pile.disabled = !canDraw; pile.addEventListener('click', () => { Sound.init(); doDraw(v); });
     const disc = h('div', 'cgdisc'); const tp = top();
     disc.appendChild(cardEl(tp, { top: 1, pop: 1 }));
-    const sb = h('div', 'cgsuit'); sb.style.setProperty('--c', SUITC[S.suit]); sb.append(h('small', null, T('اللون')), h('b', null, emo(S.suit))); disc.appendChild(sb);
+    const sb = h('div', 'cgsuit'); sb.style.setProperty('--c', SUITC[S.suit]); sb.append(h('small', null, T('اللون')), setGem(h('b'), emo(S.suit))); disc.appendChild(sb);
     mid.append(pile, disc);
     if (S.pend > 0) mid.appendChild(h('div', 'cgpend', '+' + S.pend));
     wrap.appendChild(mid);
@@ -6360,7 +6386,7 @@ Object.assign(RC, (() => {
     if (pendingPick()) {
       const pk = h('div', 'cgpick'); pk.appendChild(h('b', null, T('اختر اللون الجديد')));
       const row = h('div', 'cgpickrow');
-      for (let s = 0; s < 4; s++) { const bt = h('button', 'cgsw'); bt.type = 'button'; bt.dataset.suit = s; bt.style.setProperty('--c', SUITC[s]); bt.textContent = emo(s); bt.setAttribute('aria-label', T(SUITN[s]));
+      for (let s = 0; s < 4; s++) { const bt = h('button', 'cgsw'); bt.type = 'button'; bt.dataset.suit = s; bt.style.setProperty('--c', SUITC[s]); setGem(bt, emo(s)); bt.setAttribute('aria-label', T(SUITN[s]));
         bt.addEventListener('click', () => { const c = S.pickCard; S.phase = 'play'; S.pickCard = null; play(v, c, s); }); row.appendChild(bt); }
       pk.appendChild(row); wrap.appendChild(pk);
     } else {
