@@ -1082,6 +1082,8 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .mf{transition:transform .46s cubic-bezier(.2,.85,.25,1.05)}
 #agBody button,#agBody .btn,.agbar .btn{transition:transform .14s ease,box-shadow .14s ease,filter .14s ease,background-color .14s}
 #agBody button:active{transform:scale(.96)}
+.xomark.still path,.xomark.still circle{animation:none;stroke-dashoffset:0}
+#whoami{flex:1 1 55%;min-width:0}.lvbadge{flex:0 0 auto;max-width:42%}
 </style>
 <style>
 .olPlayCard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(127,188,255,.2),rgba(255,194,26,.16));color:inherit;font:inherit;cursor:pointer}
@@ -5110,9 +5112,10 @@ document.addEventListener('pointerdown', (e) => { const b = e.target.closest && 
     Sound.sfx('swap');
     setTimeout(() => {
       for (let k = 0; k < n; k++) B.push(A.pop());
-      S.moves++; S.sel = -1; S.busy = false; if (st.parentNode) st.remove(); render();
-      if (isWin()) win();
-    }, 420);
+      S.moves++; S.sel = -1; if (st.parentNode) st.remove();
+      if (src) { src.style.transition = 'transform .3s cubic-bezier(.3,1.1,.5,1)'; src.style.transform = ''; }   // the tube glides home first
+      setTimeout(() => { S.busy = false; render(); if (isWin()) win(); }, src ? 300 : 0);
+    }, 400);
   }
   function undo() { if (!S.hist.length || S.busy) return; const o = JSON.parse(S.hist.pop()); S.tubes = o.t; S.moves = o.m;  S.sel = -1; render(); }
   function addTube() {
@@ -5169,11 +5172,11 @@ document.addEventListener('pointerdown', (e) => { const b = e.target.closest && 
     const cor = [0, 2, 6, 8].filter((i) => !b[i]); if (cor.length && Math.random() < 0.8) return cor[rnd(cor.length)];
     return free[rnd(free.length)];
   }
-  function reset(keepScore) { clearTimeout(S.timer); S.b = Array(9).fill(''); S.res = null; S.line = null; S.busy = false; if (!keepScore) { S.sc = { X: 0, O: 0, D: 0 }; S.first = 'X'; } S.turn = S.first; render(); if (S.mode !== 'friend' && S.turn === 'O') botGo(); }
+  function reset(keepScore) { clearTimeout(S.timer); S.last = -1; S.b = Array(9).fill(''); S.res = null; S.line = null; S.busy = false; if (!keepScore) { S.sc = { X: 0, O: 0, D: 0 }; S.first = 'X'; } S.turn = S.first; render(); if (S.mode !== 'friend' && S.turn === 'O') botGo(); }
   function botGo() { S.busy = true; render(); S.timer = setTimeout(() => { const m = moveFor('O'); S.busy = false; place(m, true); }, 520); }
   function place(i, byBot) {
     if (S.res || S.b[i] || (S.busy && !byBot)) return;
-    S.b[i] = S.turn; Sound.sfx(S.turn === 'X' ? 'land' : 'shield', 3);
+    S.b[i] = S.turn; S.last = i; Sound.sfx(S.turn === 'X' ? 'land' : 'shield', 3);
     const w = win(S.b);
     if (w) { S.res = w.p; S.line = w.l; S.sc[w.p]++; finish(w.p); }
     else if (full(S.b)) { S.res = 'D'; S.sc.D++; finish('D'); }
@@ -5208,8 +5211,8 @@ document.addEventListener('pointerdown', (e) => { const b = e.target.closest && 
       const cell = sv('rect', { x: cx - 46, y: cy - 46, width: 92, height: 92, rx: 16, fill: 'transparent', class: 'xocell' + (S.b[i] || S.res || S.busy ? '' : ' free'), 'data-i': i }, svg);
       cell.addEventListener('click', () => place(i, false));
       const v = S.b[i], hot = S.line && S.line.includes(i);
-      if (v === 'X') { const g2 = sv('g', { class: 'xomark x' + (hot ? ' hot' : '') }, svg); sv('path', { d: `M${cx - 24} ${cy - 24} L${cx + 24} ${cy + 24}` }, g2); sv('path', { d: `M${cx + 24} ${cy - 24} L${cx - 24} ${cy + 24}` }, g2); }
-      if (v === 'O') { const g2 = sv('g', { class: 'xomark o' + (hot ? ' hot' : '') }, svg); sv('circle', { cx, cy, r: 26 }, g2); }
+      if (v === 'X') { const g2 = sv('g', { class: 'xomark x' + (hot ? ' hot' : '') + (i === S.last ? '' : ' still') }, svg); sv('path', { d: `M${cx - 24} ${cy - 24} L${cx + 24} ${cy + 24}` }, g2); sv('path', { d: `M${cx + 24} ${cy - 24} L${cx - 24} ${cy + 24}` }, g2); }
+      if (v === 'O') { const g2 = sv('g', { class: 'xomark o' + (hot ? ' hot' : '') + (i === S.last ? '' : ' still') }, svg); sv('circle', { cx, cy, r: 26 }, g2); }
     }
   }
   arcReg({
