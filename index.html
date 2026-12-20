@@ -7969,6 +7969,7 @@ $('btnGuest').addEventListener('click', () => { Sound.init(); store.set('gs_sess
 $('btnAccept').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); store.set('gs_terms', true); closeModal('m-terms'); goMenu(); });
 $('btnChPass').addEventListener('click', () => {
   Sound.sfx('click');
+  if (session() && session().guest) { toast(T('الضيف ليس له كلمة سر. أنشئ حساباً أولاً.'), 3200); return; }
   if (!olTok() || !store.get('gs_online_cred', null)) { toast(T('سجّل الدخول أونلاين أولاً'), 2600); return; }
   chAsk(T('تغيير كلمة السر'), T('هل تريد تغيير كلمة السر لحسابك؟'), T('متابعة'), () => {
     $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = ''; openModal('m-chpass'); $('cpNew').focus();
@@ -7996,7 +7997,7 @@ function wipeLocalAccount(name) {
   ['gs_session', 'gs_online_token', 'gs_online_cred', 'gs_save', 'gs_avatar', 'gs_online_game', 'gs_online_color', 'gs_online_names', 'gs_nick_pending', 'gs_notif_hide', 'gs_inbox_keys', 'gs_out_pend', 'gs_push_ask_at'].forEach((k) => store.del(k));
   try { Object.keys(localStorage).forEach((k) => { if (/^gs_/.test(k) && n && (k.endsWith('_' + n) || k.endsWith('_' + low))) localStorage.removeItem(k); }); } catch (e) { /* ignore */ }
 }
-$('btnDelAcc').addEventListener('click', () => { Sound.sfx('click'); chAsk(T('حذف الحساب'), T('هل تريد حذف هذا الحساب؟'), T('نعم'), async () => {
+$('btnDelAcc').addEventListener('click', () => { Sound.sfx('click'); chAsk(T('حذف الحساب'), (session() && session().guest) ? T('هل تريد حذف بيانات الضيف (العملات والإحصاءات)؟') : T('هل تريد حذف هذا الحساب؟'), T('نعم'), async () => {
   const s0 = session(), nm = s0 && s0.name;
   if (store.get('gs_online_token', null)) {
     try { await olCall('delete-account', {}); }
@@ -10172,6 +10173,7 @@ Object.assign(I18N.en,{"الإصدار 1.0.4.00: الإشعارات تُقرأ �
 Object.assign(I18N.fr,{"الإصدار 1.0.4.00: الإشعارات تُقرأ من ملف الإشعارات مباشرة، فلا يظهر طلب فاشل، والإصدار ظاهر في كل الشاشات": "Version 1.0.4.00 : les notifications sont lues directement depuis leur fichier, donc aucune requête échouée n'apparaît ; la version s'affiche sur tous les écrans"});
 Object.assign(I18N.en,{"الإصدار 1.0.4.10: الاسم Master Ludo ws مربوط بالموقع في بيانات محركات البحث، وخريطة الموقع باسم Master Ludo ws": "Version 1.0.4.10: the name Master Ludo ws is linked to the site in search engine data, and the sitemap is named Master Ludo ws"});
 Object.assign(I18N.fr,{"الإصدار 1.0.4.10: الاسم Master Ludo ws مربوط بالموقع في بيانات محركات البحث، وخريطة الموقع باسم Master Ludo ws": "Version 1.0.4.10 : le nom Master Ludo ws est lié au site dans les données des moteurs de recherche, et le plan du site porte le nom Master Ludo ws"});
+Object.assign(I18N.en, {"الضيف ليس له كلمة سر. أنشئ حساباً أولاً.": "A guest has no password. Create an account first.", "هل تريد حذف بيانات الضيف (العملات والإحصاءات)؟": "Delete the guest data (coins and stats)?"}); Object.assign(I18N.fr, {"الضيف ليس له كلمة سر. أنشئ حساباً أولاً.": "Un invité n'a pas de mot de passe. Créez d'abord un compte.", "هل تريد حذف بيانات الضيف (العملات والإحصاءات)؟": "Supprimer les données de l'invité (pièces et statistiques) ?"});
 Object.assign(I18N.en, {"سياسة الخصوصية": "Privacy policy", "شروط الاستخدام": "Terms of use"}); Object.assign(I18N.fr, {"سياسة الخصوصية": "Politique de confidentialité", "شروط الاستخدام": "Conditions d'utilisation"});
 Object.assign(I18N.en, {"اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.": "The new account name must not be longer than 10 characters.", "كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.": "The new account password must not be longer than 10 characters.", "لقب الأونلاين يجب ألا يزيد على 10 أحرف.": "The online nickname must not be longer than 10 characters.", "كلمة المرور يجب ألا تزيد على 10 أحرف.": "The password must not be longer than 10 characters."});
 Object.assign(I18N.fr, {"اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.": "Le nom du nouveau compte ne doit pas dépasser 10 caractères.", "كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.": "Le mot de passe du nouveau compte ne doit pas dépasser 10 caractères.", "لقب الأونلاين يجب ألا يزيد على 10 أحرف.": "Le pseudo en ligne ne doit pas dépasser 10 caractères.", "كلمة المرور يجب ألا تزيد على 10 أحرف.": "Le mot de passe ne doit pas dépasser 10 caractères."});
