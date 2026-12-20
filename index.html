@@ -8190,7 +8190,7 @@ function sentCard(text, rec) {
   const c = $('sentCard'); clearTimeout(EMO.sentT);
   c.className = 'sentcard' + (rec ? ' rec' : ''); c.innerHTML = rec ? '<i></i>' : SENT_CHECK; c.append(h('span', null, text)); c.hidden = false;
   const r = boardBox();
-  if (r) { const lud = !$('s-game').hidden; c.style.top = Math.round(lud ? Math.min(Math.max(lowestInGame() + 8, innerHeight - 86), innerHeight - 56) : r.bottom - 56) + 'px'; c.style.bottom = 'auto'; }
+  if (r) { const lud = !$('s-game').hidden; c.style.top = Math.round(lud ? (document.querySelector('#s-game .topbar').getBoundingClientRect().bottom + 20) : r.bottom - 56) + 'px'; c.style.bottom = 'auto'; }
   c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
   if (!rec) EMO.sentT = setTimeout(() => { c.hidden = true; }, 1700);
 }
