@@ -121,6 +121,8 @@ const RPC = {
   match_players: ["p_match_id"],
   resign_match: ["p_match_id"],
   claim_forfeit: ["p_match_id"],
+  send_emote: ["p_match_id", "p_emoji"],
+  get_emotes: ["p_match_id", "p_after"],
   set_my_email: ["p_email"],
   list_my_matches: [],
 };

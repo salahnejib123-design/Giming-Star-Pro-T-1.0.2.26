@@ -1114,6 +1114,16 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .netcount{font-size:2.6rem;font-weight:800;color:#ffc21a;text-shadow:0 0 18px rgba(255,194,26,.5)}
 .netcount.low{color:#ff4d5e}
 
+.emobtn{font-size:1.1rem;padding:4px 9px;line-height:1}
+.emobtn[hidden]{display:none}
+.emopanel{position:fixed;top:56px;inset-inline-end:10px;z-index:9400;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;border-radius:18px;background:linear-gradient(180deg,rgba(40,46,84,.97),rgba(20,24,52,.97));border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.emopanel[hidden],.emobub[hidden]{display:none}
+.emopanel button{font-size:1.7rem;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.08);cursor:pointer;transition:transform .12s}
+.emopanel button:active{transform:scale(.88)}
+.emobub{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:9450;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(20,24,52,.92);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:emopop .35s cubic-bezier(.2,1.4,.4,1)}
+.emobub b{font-size:2rem;line-height:1}
+@keyframes emopop{from{transform:translateX(-50%) scale(.4);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+
 </style>
 <style>
 .olPlayCard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(127,188,255,.2),rgba(255,194,26,.16));color:inherit;font:inherit;cursor:pointer}
@@ -1523,6 +1533,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   <div class="topbar">
     <button class="btn small" id="btnPause" aria-label="قائمة المباراة"><i class="ic" data-ic="menu"></i></button>
     <div class="turn-chip" id="turnChip"><i></i><span id="turnName">—</span><em id="turnTimer" hidden></em></div>
+    <button class="btn small emobtn" type="button" hidden aria-label="رموز تعبيرية">😊</button>
     <span class="netw" data-q="good" hidden aria-label="جودة الاتصال" role="img"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="a3" d="M2.5 9a14 14 0 0 1 19 0"/><path class="a2" d="M5.8 12.5a9.4 9.4 0 0 1 12.4 0"/><path class="a1" d="M9 16a4.8 4.8 0 0 1 6 0"/><circle class="a0" cx="12" cy="19.3" r="1.6"/><path class="sl" d="M4 4l16 16"/></svg></span>
     <span class="coinpill" id="coinGame"><svg viewBox="-1 -1 2 2" width="22" height="22" aria-hidden="true"><circle r=".92" fill="#ffc21a" stroke="#b36b00" stroke-width=".12"/><circle r=".62" fill="none" stroke="#fff3b0" stroke-width=".1"/><path d="M0 -.38 L.1 -.12 L.38 -.1 L.16 .08 L.24 .36 L0 .2 L-.24 .36 L-.16 .08 L-.38 -.1 L-.1 -.12Z" fill="#fff3b0"/></svg><b class="coinval">0</b></span>
     <button class="btn small hintbtn" id="btnHint" aria-label="تلميح" hidden><span class="ic" data-ic="bulb"></span><i class="badge" id="hintN">0</i></button>
@@ -1543,6 +1554,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   <div class="topbar">
     <button class="btn small" id="chMenu" aria-label="قائمة الشطرنج"><i class="ic" data-ic="menu"></i></button>
     <div class="turn-chip" id="chTurn"><i></i><span id="chTurnName">—</span></div>
+    <button class="btn small emobtn" type="button" hidden aria-label="رموز تعبيرية">😊</button>
     <span class="netw" data-q="good" hidden aria-label="جودة الاتصال" role="img"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="a3" d="M2.5 9a14 14 0 0 1 19 0"/><path class="a2" d="M5.8 12.5a9.4 9.4 0 0 1 12.4 0"/><path class="a1" d="M9 16a4.8 4.8 0 0 1 6 0"/><circle class="a0" cx="12" cy="19.3" r="1.6"/><path class="sl" d="M4 4l16 16"/></svg></span>
     <span class="coinpill" id="coinChess"><svg viewBox="-1 -1 2 2" width="22" height="22" aria-hidden="true"><circle r=".92" fill="#ffc21a" stroke="#b36b00" stroke-width=".12"/><circle r=".62" fill="none" stroke="#fff3b0" stroke-width=".1"/><path d="M0 -.38 L.1 -.12 L.38 -.1 L.16 .08 L.24 .36 L0 .2 L-.24 .36 L-.16 .08 L-.38 -.1 L-.1 -.12Z" fill="#fff3b0"/></svg><b class="coinval">0</b></span>
     <button class="btn small" id="chMoves" aria-label="سجل النقلات">≡</button>
@@ -1560,6 +1572,8 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 </section>
 
 <!-- ===== Modals ===== -->
+<div id="emoPanel" class="emopanel" hidden><button type="button" data-e="👍">👍</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😮">😮</button><button type="button" data-e="😡">😡</button><button type="button" data-e="👏">👏</button><button type="button" data-e="⏱️">⏱️</button><button type="button" data-e="🎉">🎉</button><button type="button" data-e="🤝">🤝</button></div>
+<div id="emoBub" class="emobub" hidden></div>
 <div id="netOv" class="netov" hidden role="alertdialog" aria-live="assertive"><div class="netcard"><span class="netw big" data-q="off"><svg viewBox="0 0 24 24" width="54" height="54" aria-hidden="true"><path class="a3" d="M2.5 9a14 14 0 0 1 19 0"/><path class="a2" d="M5.8 12.5a9.4 9.4 0 0 1 12.4 0"/><path class="a1" d="M9 16a4.8 4.8 0 0 1 6 0"/><circle class="a0" cx="12" cy="19.3" r="1.6"/><path class="sl" d="M4 4l16 16"/></svg></span><h3 id="netT">انقطع الاتصال بالإنترنت</h3><p id="netP">عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.</p><div class="netcount" id="netN">60</div></div></div>
 
 <!-- ===== Arcade hub ===== -->
@@ -8075,6 +8089,7 @@ function netInMatch() { return !!((typeof LD !== 'undefined' && LD.id && LD.acti
 function netTick() {
   const inM = netInMatch(), q = netQuality(), now = Date.now();
   document.querySelectorAll('.netw:not(.big)').forEach((n) => { n.hidden = !inM; n.dataset.q = q; n.setAttribute('aria-label', T('جودة الاتصال')); });
+  emoTick(inM);
   const ov = $('netOv');
   if (!inM) { ov.hidden = true; NET.offAt = 0; NET.wasOff = false; return; }
   if (q === 'off') {
@@ -8099,6 +8114,33 @@ function netTick() {
     if (id) olCall('rpc/claim_forfeit', { p_match_id: id }).then((rows) => { if (rows && rows[0]) { if (LD.id) ldSync(true); else coFetch(true); toast(T('غاب خصمك أكثر من دقيقة، فزت بالمباراة'), 3200); } }).catch(() => {});
   }
 }
+
+// emoji messages: a fixed set, one every 3 seconds, shown to the other player for about 2.5 seconds
+const EMO = { after: 0, id: null, last: 0, hide: null, poll: 0 };
+function emoShow(e, who) {
+  const b = $('emoBub'); b.replaceChildren(h('b', null, e), h('span', null, who || '')); b.hidden = false;
+  b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+  clearTimeout(EMO.hide); EMO.hide = setTimeout(() => { b.hidden = true; }, 2600);
+}
+function emoTick(inM) {
+  document.querySelectorAll('.emobtn').forEach((b) => { b.hidden = !inM; });
+  if (!inM) { $('emoPanel').hidden = true; EMO.id = null; return; }
+  const id = LD.id || CO.id, now = Date.now();
+  if (id !== EMO.id) { EMO.id = id; EMO.after = 0; }
+  if (now - EMO.poll < 1500) return;
+  EMO.poll = now;
+  olCall('rpc/get_emotes', { p_match_id: id, p_after: EMO.after }).then((rows) => {
+    (rows || []).forEach((r) => { EMO.after = Math.max(EMO.after, Number(r.id)); emoShow(r.emoji, LD.id ? LD.oppName : CO.oppName); Sound.sfx('click'); });
+  }).catch(() => {});
+}
+document.querySelectorAll('.emobtn').forEach((b) => b.addEventListener('click', () => { Sound.sfx('click'); $('emoPanel').hidden = !$('emoPanel').hidden; }));
+$('emoPanel').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-e]'); if (!b) return;
+  const id = LD.id || CO.id; if (!id) return;
+  if (Date.now() - EMO.last < 3000) { toast(T('انتظر ثلاث ثوانٍ بين كل رمزين'), 1500); return; }
+  EMO.last = Date.now(); $('emoPanel').hidden = true;
+  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; emoShow(b.dataset.e, T('أنت')); }).catch(() => {});
+});
 setInterval(netTick, 1000);
 window.addEventListener('online', () => { NET.lastOk = Date.now(); });
 async function olCall(path, body, method) {
@@ -10254,8 +10296,10 @@ Object.assign(I18N.en, {"كلمة مرور الحساب الجديد يجب أل
 Object.assign(I18N.fr, {"كلمة مرور الحساب الجديد يجب ألا تزيد على 20 حرفاً أو رقماً.": "Le mot de passe ne doit pas dépasser 20 lettres ou chiffres.", "كلمة المرور يجب ألا تزيد على 20 حرفاً أو رقماً.": "Le mot de passe ne doit pas dépasser 20 lettres ou chiffres.", "اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.": "Le nom du nouveau compte ne doit pas dépasser 10 caractères.", "كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.": "Le mot de passe du nouveau compte ne doit pas dépasser 10 caractères.", "لقب الأونلاين يجب ألا يزيد على 10 أحرف.": "Le pseudo en ligne ne doit pas dépasser 10 caractères.", "كلمة المرور يجب ألا تزيد على 10 أحرف.": "Le mot de passe ne doit pas dépasser 10 caractères."});
 Object.assign(I18N.en, {"التعريف الكامل باللعبة": "Full game guide"});
 Object.assign(I18N.en,{"جودة الاتصال": "Connection quality", "انقطع الاتصال بالإنترنت": "Internet connection lost", "انتهت المهلة": "Time is up", "عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.": "Get back online to continue your match, or your opponent wins.", "سنعرض نتيجة المباراة فور عودة الاتصال.": "The result will show as soon as you are back online.", "عاد الاتصال": "Back online", "غاب خصمك أكثر من دقيقة، فزت بالمباراة": "Your opponent was away for over a minute. You won the match."});
+Object.assign(I18N.en,{"رموز تعبيرية": "Emoji", "انتظر ثلاث ثوانٍ بين كل رمزين": "Wait three seconds between emojis"});
 Object.assign(I18N.fr, {"التعريف الكامل باللعبة": "Guide complet du jeu"});
 Object.assign(I18N.fr,{"جودة الاتصال": "Qualité de la connexion", "انقطع الاتصال بالإنترنت": "Connexion Internet perdue", "انتهت المهلة": "Temps écoulé", "عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.": "Reconnectez-vous pour continuer, sinon votre adversaire gagne.", "سنعرض نتيجة المباراة فور عودة الاتصال.": "Le résultat s'affichera dès le retour de la connexion.", "عاد الاتصال": "Connexion rétablie", "غاب خصمك أكثر من دقيقة، فزت بالمباراة": "Votre adversaire est absent depuis plus d'une minute. Vous avez gagné."});
+Object.assign(I18N.fr,{"رموز تعبيرية": "Émojis", "انتظر ثلاث ثوانٍ بين كل رمزين": "Attendez trois secondes entre deux émojis"});
 if (LANG !== 'ar') relang();
 </script>
 <div id="verFloat" dir="ltr">v1.0.4.10</div>
