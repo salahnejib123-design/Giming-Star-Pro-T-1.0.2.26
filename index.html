@@ -7964,8 +7964,15 @@ async function olProvision(name, secret, legacyPass, nick) {
       try {
         const body = { username: uname, password: pw };
         if (renameTo && uname === map[key] && pw === secret) body.new_username = renameTo;
-        const r = await olCall('login', body);
-        if (r.rename_error) toast(T(r.rename_error === 'username_taken' ? 'هذا اللقب محجوز، بقي لقبك الأونلاين الحالي' : 'تعذّر تغيير اللقب الآن، بقي لقبك الحالي'), 3600);
+        let r = await olCall('login', body), alt = '';
+        if (r.rename_error === 'username_taken' && body.new_username) {          // the nickname is already used: keep it, add a short tail so it is not identical
+          for (const i of [0, 3, 6]) {
+            alt = renameTo.slice(0, 36) + '_' + secret.slice(i, i + 3);
+            try { const r2 = await olCall('login', Object.assign({}, body, { new_username: alt })); if (!r2.rename_error) { r = r2; toast(T('هذا اللقب مستخدم، فأصبح لقبك: ') + alt, 4200); break; } } catch (e2) { /* next tail */ }
+            alt = '';
+          }
+        }
+        if (r.rename_error && !alt) toast(T(r.rename_error === 'username_taken' ? 'هذا اللقب محجوز، بقي لقبك الأونلاين الحالي' : 'تعذّر تغيير اللقب الآن، بقي لقبك الحالي'), 3600);
         return olSaved(key, name, r.username || uname, pw, r.token, map);
       }
       catch (e) { if (olCode(e) !== 'invalid_credentials') return { ok: false, err: olCode(e) }; }
@@ -10486,6 +10493,7 @@ Object.assign(I18N.en,{"اكتب رسالة قصيرة": "Write a short message"
 Object.assign(I18N.en,{"الدردشة داخل المباراة:": "In-match chat:", "في المباريات الأونلاين تتبادل مع صديقك رموزاً تعبيرية ورسائل كتابية قصيرة ورسائل صوتية تصله فوراً، مع كتم وإبلاغ، ومؤشر واي فاي يبيّن جودة الاتصال.": "In online matches you exchange emojis, short written messages and voice messages with your friend instantly, with mute and report, and a Wi-Fi indicator showing connection quality."});
 Object.assign(I18N.en,{"تم الإرسال": "Sent", "جارٍ التسجيل... اترك الزر للإرسال": "Recording... release to send", "اضغط للسماع": "Tap to listen"});
 Object.assign(I18N.en,{"اسم المستخدم ولقب الأونلاين لا يزيد كل منهما على 10 أحرف، وكلمة المرور تصل إلى 20 حرفاً أو رقماً، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.": "Username and online nickname are up to 10 characters each; the password can be up to 20 letters or digits. Existing accounts keep signing in as before."});
+Object.assign(I18N.en,{"هذا اللقب مستخدم، فأصبح لقبك: ": "This nickname is already used, so yours became: "});
 Object.assign(I18N.fr, {"التعريف الكامل باللعبة": "Guide complet du jeu"});
 Object.assign(I18N.fr,{"جودة الاتصال": "Qualité de la connexion", "انقطع الاتصال بالإنترنت": "Connexion Internet perdue", "انتهت المهلة": "Temps écoulé", "عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.": "Reconnectez-vous pour continuer, sinon votre adversaire gagne.", "سنعرض نتيجة المباراة فور عودة الاتصال.": "Le résultat s'affichera dès le retour de la connexion.", "عاد الاتصال": "Connexion rétablie", "غاب خصمك أكثر من دقيقة، فزت بالمباراة": "Votre adversaire est absent depuis plus d'une minute. Vous avez gagné."});
 Object.assign(I18N.fr,{"رموز تعبيرية": "Émojis", "انتظر ثلاث ثوانٍ بين كل رمزين": "Attendez trois secondes entre deux émojis"});
@@ -10493,6 +10501,7 @@ Object.assign(I18N.fr,{"اكتب رسالة قصيرة": "Écrivez un court mess
 Object.assign(I18N.fr,{"الدردشة داخل المباراة:": "Discussion pendant la partie :", "في المباريات الأونلاين تتبادل مع صديقك رموزاً تعبيرية ورسائل كتابية قصيرة ورسائل صوتية تصله فوراً، مع كتم وإبلاغ، ومؤشر واي فاي يبيّن جودة الاتصال.": "Dans les parties en ligne, échangez avec votre ami émojis, courts messages écrits et messages vocaux instantanés, avec sourdine, signalement et un indicateur Wi-Fi de la qualité de connexion."});
 Object.assign(I18N.fr,{"تم الإرسال": "Envoyé", "جارٍ التسجيل... اترك الزر للإرسال": "Enregistrement... relâchez pour envoyer", "اضغط للسماع": "Touchez pour écouter"});
 Object.assign(I18N.fr,{"اسم المستخدم ولقب الأونلاين لا يزيد كل منهما على 10 أحرف، وكلمة المرور تصل إلى 20 حرفاً أو رقماً، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.": "Le nom d'utilisateur et le pseudo en ligne comptent jusqu'à 10 caractères ; le mot de passe peut aller jusqu'à 20 lettres ou chiffres. Les anciens comptes se connectent comme avant."});
+Object.assign(I18N.fr,{"هذا اللقب مستخدم، فأصبح لقبك: ": "Ce pseudo est déjà utilisé, le vôtre est devenu : "});
 if (LANG !== 'ar') relang();
 </script>
 <div id="verFloat" dir="ltr">v1.0.4.10</div>
