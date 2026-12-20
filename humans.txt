@@ -1,0 +1,10 @@
+/* TEAM */
+Publisher: Master Ludo
+Manager: Salah.Nejib.650
+Updates team: Master Ludo WS (managed by Taqi.nejib.660)
+Channels: https://www.youtube.com/@Master-Ludo-0 , https://www.tiktok.com/@master_ludo_w_seven
+
+/* SITE */
+Official site: https://master-ludo-w-seven.vercel.app/
+Languages: Arabic, English, French
+Pages: /about.html /privacy.html /terms.html

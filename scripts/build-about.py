@@ -57,6 +57,7 @@ img.poster{display:block;max-width:300px;width:70%;margin:14px auto;border-radiu
 <a class="play" href="https://master-ludo-w-seven.vercel.app/">العب الآن</a>
 <img class="poster" src="og-image.jpg" width="756" height="1344" alt="Master Ludo: لودو وشطرنج وصالة ألعاب، العب أونلاين مع أصدقائك" loading="lazy">
 ''' + body + '''
+<nav style="margin-top:2em;padding-top:1em;border-top:1px solid rgba(255,255,255,.15)"><a href="privacy.html" style="margin-inline-end:14px;word-break:normal">سياسة الخصوصية</a><a href="terms.html" style="word-break:normal">شروط الاستخدام</a></nav>
 </main>
 </body>
 </html>
