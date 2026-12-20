@@ -1123,7 +1123,7 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .emogrid button:active{transform:scale(.88)}
 .emobub{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:9450;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(20,24,52,.92);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:emopop .35s cubic-bezier(.2,1.4,.4,1)}
 .emobub b{font-size:2rem;line-height:1}
-.emobub.txt{max-width:88vw;border-radius:18px}.emobub.txt span{font-size:1rem;line-height:1.5;word-break:break-word}
+.emobub.txt{max-width:min(80vw,360px);border-radius:16px;padding:6px 14px}.emobub.txt span{font-size:.92rem;line-height:1.4;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chatrow{display:flex;gap:6px;align-items:center}
 .chatrow[hidden],.chathint[hidden]{display:none}
 .chatrow input{flex:1 1 auto;min-width:0;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;padding:0 10px;font:inherit}
@@ -1612,7 +1612,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 </section>
 
 <!-- ===== Modals ===== -->
-<div id="emoPanel" class="emopanel" hidden><div class="emogrid"><button type="button" data-e="👍">👍</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😮">😮</button><button type="button" data-e="😡">😡</button><button type="button" data-e="👏">👏</button><button type="button" data-e="⏱️">⏱️</button><button type="button" data-e="🎉">🎉</button><button type="button" data-e="🤝">🤝</button></div><div class="chatrow" id="chatRow" hidden><input id="chatIn" type="text" maxlength="60" autocomplete="off" placeholder="اكتب رسالة قصيرة" aria-label="اكتب رسالة قصيرة"><button id="chatSend" class="btn small" type="button" aria-label="إرسال"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3z"/><path d="M11.3 13.7 21 3"/></svg></button><button id="chatMic" class="btn small" type="button" aria-label="اضغط مطولاً لتسجيل رسالة صوتية"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button id="chatMute" class="btn small" type="button" aria-pressed="false" aria-label="كتم الخصم"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z" fill="currentColor"/><path class="mx" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/><path class="mw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button id="chatRep" class="btn small" type="button" aria-label="إبلاغ عن الخصم"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4.5h12l-2.2 4 2.2 4H5"/></svg></button></div><small id="chatHint" class="chathint" hidden>اضغط مطولاً على الميكروفون لتسجيل رسالة صوتية قصيرة، وتصل الخصم فوراً.</small></div>
+<div id="emoPanel" class="emopanel" hidden><div class="emogrid"><button type="button" data-e="👍">👍</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😮">😮</button><button type="button" data-e="😡">😡</button><button type="button" data-e="👏">👏</button><button type="button" data-e="⏱️">⏱️</button><button type="button" data-e="🎉">🎉</button><button type="button" data-e="🤝">🤝</button></div><div class="chatrow" id="chatRow" hidden><input id="chatIn" type="text" maxlength="40" autocomplete="off" placeholder="اكتب رسالة قصيرة" aria-label="اكتب رسالة قصيرة"><button id="chatSend" class="btn small" type="button" aria-label="إرسال"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3z"/><path d="M11.3 13.7 21 3"/></svg></button><button id="chatMic" class="btn small" type="button" aria-label="اضغط مطولاً لتسجيل رسالة صوتية"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button id="chatMute" class="btn small" type="button" aria-pressed="false" aria-label="كتم الخصم"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z" fill="currentColor"/><path class="mx" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/><path class="mw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button id="chatRep" class="btn small" type="button" aria-label="إبلاغ عن الخصم"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4.5h12l-2.2 4 2.2 4H5"/></svg></button></div><small id="chatHint" class="chathint" hidden>اضغط مطولاً على الميكروفون لتسجيل رسالة صوتية قصيرة، وتصل الخصم فوراً.</small></div>
 <div id="emoBub" class="emobub" hidden></div>
 <div id="emoSide" class="emoside" hidden></div>
 <div id="sentCard" class="sentcard" hidden role="status"></div>
@@ -8176,20 +8176,32 @@ function netTick() {
 }
 
 
+function boardBox() {   // the visible square of the board (the Ludo svg also holds the player cards, so its frame is measured)
+  const lud = !$('s-game').hidden;
+  if (lud) { const f = $('board') && $('board').querySelector('[fill="url(#frame)"]'); if (f) return f.getBoundingClientRect(); }
+  const b = lud ? $('board') : $('chBoard'); return b ? b.getBoundingClientRect() : { left: 0, top: 120, right: innerWidth, bottom: 420, width: innerWidth, height: 300 };
+}
 const SENT_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>';
 function sentCard(text, rec) {
   const c = $('sentCard'); clearTimeout(EMO.sentT);
   c.className = 'sentcard' + (rec ? ' rec' : ''); c.innerHTML = rec ? '<i></i>' : SENT_CHECK; c.append(h('span', null, text)); c.hidden = false;
+  const r = boardBox();
+  if (r) { c.style.top = Math.round(r.top + Math.min(40, r.height * 0.09)) + 'px'; c.style.bottom = 'auto'; }
   c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
   if (!rec) EMO.sentT = setTimeout(() => { c.hidden = true; }, 1700);
 }
-function emoSide(e, who) {
-  const bd = $('board') && !$('s-game').hidden ? $('board') : $('chBoard'), el = $('emoSide');
-  const r = bd ? bd.getBoundingClientRect() : { right: innerWidth, top: 120, height: 300, left: 0 };
+function emoSide(e, who, mine) {
+  const lud = !$('s-game').hidden, el = $('emoSide'), r = boardBox();
+  const W = 86, H = 92, m = 6;
+  // the corner of the sender's own seat: red top-left, green top-right, yellow bottom-right, blue bottom-left (chess: the opponent sits at the top, you at the bottom)
+  const seat = lud ? (mine ? LD.color : LD.oppColor) : (mine ? 3 : 1);
+  const right = seat === 1 || seat === 2, bottom = seat === 2 || seat === 3;
   el.replaceChildren(h('b', null, e), h('small', null, who || '')); el.hidden = false;
-  el.style.top = Math.round(r.top + r.height * 0.42) + 'px'; el.style.right = 'auto'; el.style.left = Math.max(6, Math.round(r.right - 96)) + 'px';
+  el.style.right = 'auto'; el.style.bottom = 'auto';
+  el.style.left = Math.round(right ? r.right - W - m : r.left + m) + 'px';
+  el.style.top = Math.round(bottom ? r.bottom - H - m : r.top + m) + 'px';
   el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
-  clearTimeout(EMO.sideT); EMO.sideT = setTimeout(() => { el.hidden = true; }, 2800);
+  clearTimeout(EMO.sideT); EMO.sideT = setTimeout(() => { el.hidden = true; }, 3000);
 }
 // the first touch wakes the sound, so a voice message from the opponent plays the moment it arrives
 function audioUnlock() {
@@ -8245,7 +8257,7 @@ function emoTick(inM) {
     (rows || []).forEach((r) => {
       EMO.cafter = Math.max(EMO.cafter, Number(r.id));
       if (chatMuted()) return;
-      if (r.kind === 't') { chatShow(chatClean(String(r.body).slice(0, 60)), who); Sound.sfx('cmsg'); }
+      if (r.kind === 't') { chatShow(chatClean(String(r.body).slice(0, 40)), who); Sound.sfx('cmsg'); }
       else if (/^data:audio\//.test(r.body)) { Sound.sfx('cvoice'); const u = r.body; setTimeout(() => chatPlay(u, who), 800); }
     });
   }).catch(() => {});
@@ -8256,7 +8268,7 @@ $('emoPanel').addEventListener('click', (ev) => {
   const id = LD.id || CO.id; if (!id) return;
   if (Date.now() - EMO.last < 3000) { toast(T('انتظر ثلاث ثوانٍ بين كل رمزين'), 1500); return; }
   EMO.last = Date.now(); $('emoPanel').hidden = true;
-  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; sentCard(T('تم الإرسال')); Sound.sfx('cemoji'); }).catch(() => {});
+  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; sentCard(T('تم الإرسال')); emoSide(b.dataset.e, T('أنت'), true); Sound.sfx('cemoji'); }).catch(() => {});
 });
 
 async function chatSendText() {
