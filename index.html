@@ -1140,12 +1140,12 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .emoside[hidden]{display:none}
 .emoside b{font-size:2.6rem;line-height:1.1}.emoside small{font-size:.78rem;opacity:.9;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes emoside{0%{transform:scale(.3) translateY(14px);opacity:0}12%{transform:scale(1.1) translateY(0);opacity:1}20%{transform:scale(1)}82%{transform:scale(1) translateY(-6px);opacity:1}100%{transform:scale(.9) translateY(-18px);opacity:0}}
-.sentcard{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9460;display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(180deg,rgba(24,60,52,.97),rgba(14,40,38,.97));border:1px solid rgba(80,230,160,.5);color:#eafff4;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 18px rgba(56,208,122,.35);animation:sentin .32s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.sentcard{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:9460;display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(180deg,rgba(24,60,52,.97),rgba(14,40,38,.97));border:1px solid rgba(80,230,160,.5);color:#eafff4;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 18px rgba(56,208,122,.35);animation:sentin .32s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
 .sentcard[hidden]{display:none}
 .sentcard svg{width:20px;height:20px;stroke:#38d07a;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .sentcard.rec{background:linear-gradient(180deg,rgba(80,20,28,.97),rgba(50,12,20,.97));border-color:rgba(255,90,100,.6);color:#ffe9eb;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 18px rgba(238,58,77,.45)}
 .sentcard i{width:12px;height:12px;border-radius:50%;background:#ee3a4d;animation:recp .8s ease-in-out infinite}
-@keyframes sentin{from{transform:translateX(-50%) translateY(16px) scale(.8);opacity:0}to{transform:translateX(-50%) translateY(0) scale(1);opacity:1}}
+@keyframes sentin{from{transform:translateX(-50%) translateY(-12px) scale(.8);opacity:0}to{transform:translateX(-50%) translateY(0) scale(1);opacity:1}}
 .emobtn,.chatrow .btn,.emogrid button,.topbar .netw{transition:transform .12s cubic-bezier(.2,1.2,.4,1),filter .12s,box-shadow .12s}
 .emobtn:active,.chatrow .btn:active,.emogrid button:active{transform:scale(.88);filter:brightness(1.2)}
 #chatMic.rec{background:#ee3a4d;color:#fff;box-shadow:0 0 0 4px rgba(238,58,77,.35),0 0 16px rgba(238,58,77,.7)}
