@@ -1116,12 +1116,22 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 
 .emobtn{font-size:1.1rem;padding:4px 9px;line-height:1}
 .emobtn[hidden]{display:none}
-.emopanel{position:fixed;top:56px;inset-inline-end:10px;z-index:9400;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;border-radius:18px;background:linear-gradient(180deg,rgba(40,46,84,.97),rgba(20,24,52,.97));border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.emopanel{position:fixed;top:56px;inset-inline-end:10px;z-index:9400;display:flex;flex-direction:column;gap:8px;width:min(92vw,330px);padding:10px;border-radius:18px;background:linear-gradient(180deg,rgba(40,46,84,.97),rgba(20,24,52,.97));border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .emopanel[hidden],.emobub[hidden]{display:none}
-.emopanel button{font-size:1.7rem;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.08);cursor:pointer;transition:transform .12s}
-.emopanel button:active{transform:scale(.88)}
+.emogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.emogrid button{font-size:1.7rem;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.08);cursor:pointer;transition:transform .12s}
+.emogrid button:active{transform:scale(.88)}
 .emobub{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:9450;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(20,24,52,.92);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:emopop .35s cubic-bezier(.2,1.4,.4,1)}
 .emobub b{font-size:2rem;line-height:1}
+.emobub.txt{max-width:88vw;border-radius:18px}.emobub.txt span{font-size:1rem;line-height:1.5;word-break:break-word}
+.chatrow{display:flex;gap:6px;align-items:center}
+.chatrow[hidden],.chathint[hidden]{display:none}
+.chatrow input{flex:1 1 auto;min-width:0;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;padding:0 10px;font:inherit}
+.chatrow .btn{padding:6px 9px;font-size:1.05rem;line-height:1;touch-action:none;user-select:none}
+#chatMic.rec{background:#ee3a4d;animation:recp .8s ease-in-out infinite}
+#chatMute[aria-pressed=true]{background:#000;color:#fff}
+@keyframes recp{50%{transform:scale(1.15)}}
+.chathint{opacity:.75;font-size:.78rem;line-height:1.5;color:#fff}
 @keyframes emopop{from{transform:translateX(-50%) scale(.4);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
 
 </style>
@@ -1417,6 +1427,15 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <ul>
 <li>كلمة المرور في الحساب الجديد وعند تغييرها يمكن أن تصل إلى 20 حرفاً أو رقماً، بينما يبقى اسم الحساب ولقب الأونلاين حتى 10 أحرف.</li>
 </ul>
+<h2>23) الدردشة والتواصل داخل المباراة الأونلاين</h2>
+<ul>
+<li><b>رموز تعبيرية:</b> في كل مباراة أونلاين (لودو أو شطرنج) يرسل اللاعب رمزاً تعبيرياً جاهزاً يظهر لخصمه فوراً.</li>
+<li><b>رسائل كتابية قصيرة:</b> يتبادل الأصدقاء رسائل قصيرة أثناء اللعب، مع تنقية الكلمات غير اللائقة.</li>
+<li><b>رسائل صوتية فورية:</b> يضغط اللاعب مطولاً على الميكروفون فيسجّل رسالة قصيرة تصل صديقه وتُشغَّل عنده مباشرة.</li>
+<li><b>كتم وإبلاغ:</b> زر لكتم الخصم وزر للإبلاغ عنه، لتبقى المباراة ممتعة ومحترمة.</li>
+<li><b>مؤشر جودة الاتصال:</b> أيقونة واي فاي أنيقة تتحرك بسرعة الاتصال وتتلوّن بالأخضر للجيد والأصفر للعادي والأحمر للضعيف والأسود عند انقطاع الإنترنت.</li>
+<li><b>مهلة دقيقة كاملة:</b> إذا انقطع الإنترنت عن لاعب يملك دقيقة للعودة وإكمال مباراته من حيث توقف.</li>
+</ul>
 </main></noscript>
 <!--/ml-text-->
 <div class="rnd-ov" id="rndVs" hidden role="dialog" aria-modal="true" aria-labelledby="rndVsTitle">
@@ -1572,7 +1591,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 </section>
 
 <!-- ===== Modals ===== -->
-<div id="emoPanel" class="emopanel" hidden><button type="button" data-e="👍">👍</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😮">😮</button><button type="button" data-e="😡">😡</button><button type="button" data-e="👏">👏</button><button type="button" data-e="⏱️">⏱️</button><button type="button" data-e="🎉">🎉</button><button type="button" data-e="🤝">🤝</button></div>
+<div id="emoPanel" class="emopanel" hidden><div class="emogrid"><button type="button" data-e="👍">👍</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😮">😮</button><button type="button" data-e="😡">😡</button><button type="button" data-e="👏">👏</button><button type="button" data-e="⏱️">⏱️</button><button type="button" data-e="🎉">🎉</button><button type="button" data-e="🤝">🤝</button></div><div class="chatrow" id="chatRow" hidden><input id="chatIn" type="text" maxlength="60" autocomplete="off" placeholder="اكتب رسالة قصيرة" aria-label="اكتب رسالة قصيرة"><button id="chatSend" class="btn small" type="button" aria-label="إرسال">➤</button><button id="chatMic" class="btn small" type="button" aria-label="اضغط مطولاً لتسجيل رسالة صوتية">🎤</button><button id="chatMute" class="btn small" type="button" aria-pressed="false" aria-label="كتم الخصم">🔇</button><button id="chatRep" class="btn small" type="button" aria-label="إبلاغ عن الخصم">🚩</button></div><small id="chatHint" class="chathint" hidden>اضغط مطولاً على الميكروفون لتسجيل رسالة صوتية قصيرة، وتصل الخصم فوراً.</small></div>
 <div id="emoBub" class="emobub" hidden></div>
 <div id="netOv" class="netov" hidden role="alertdialog" aria-live="assertive"><div class="netcard"><span class="netw big" data-q="off"><svg viewBox="0 0 24 24" width="54" height="54" aria-hidden="true"><path class="a3" d="M2.5 9a14 14 0 0 1 19 0"/><path class="a2" d="M5.8 12.5a9.4 9.4 0 0 1 12.4 0"/><path class="a1" d="M9 16a4.8 4.8 0 0 1 6 0"/><circle class="a0" cx="12" cy="19.3" r="1.6"/><path class="sl" d="M4 4l16 16"/></svg></span><h3 id="netT">انقطع الاتصال بالإنترنت</h3><p id="netP">عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.</p><div class="netcount" id="netN">60</div></div></div>
 
@@ -4028,6 +4047,7 @@ board.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (!G || $('s-game').hidden) return;
+  if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
   if (document.querySelector('.modal:not([hidden])')) return;
   if (e.key === ' ' || e.key === 'Enter') {
     if (G.phase === 'roll' && isHuman(G.turn)) { e.preventDefault(); Sound.init(); doRoll(); }
@@ -8116,21 +8136,55 @@ function netTick() {
 }
 
 // emoji messages: a fixed set, one every 3 seconds, shown to the other player for about 2.5 seconds
-const EMO = { after: 0, id: null, last: 0, hide: null, poll: 0 };
+const EMO = { after: 0, cafter: 0, fr: false, audio: null, stream: null, rec: null, id: null, last: 0, hide: null, poll: 0 };
 function emoShow(e, who) {
-  const b = $('emoBub'); b.replaceChildren(h('b', null, e), h('span', null, who || '')); b.hidden = false;
+  const b = $('emoBub'); b.className = 'emobub'; b.replaceChildren(h('b', null, e), h('span', null, who || '')); b.hidden = false;
   b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
   clearTimeout(EMO.hide); EMO.hide = setTimeout(() => { b.hidden = true; }, 2600);
 }
+function chatShow(text, who, ms) {
+  const b = $('emoBub'); b.className = 'emobub txt'; b.replaceChildren(h('span', null, who + ': ' + text)); b.hidden = false;
+  b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+  clearTimeout(EMO.hide); EMO.hide = setTimeout(() => { b.hidden = true; b.className = 'emobub'; }, ms || 4500);
+}
+const BAD_RE = /(fuck|shit|bitch|porn|putain|merde|connard|نيك|منيك|شرموط|قحب|عرص|كس ?(ام|أم|اخت|أخت))/gi;
+function chatClean(t) { return t.replace(BAD_RE, '***'); }
+function chatOpp() { return LD.id ? LD.oppId : CO.oppId; }
+function chatIsFriend() { return !!OL_FRIENDS.find((x) => x.user_id === chatOpp()); }
+function chatMuted() { return !!store.get('gs_mute_' + chatOpp(), false); }
+function chatPaint() {
+  const fr = chatIsFriend();
+  $('chatRow').hidden = !fr; $('chatHint').hidden = !fr;
+  $('chatMute').setAttribute('aria-pressed', String(fr && chatMuted()));
+}
+function chatPlay(url, who) {
+  try {
+    if (EMO.audio) EMO.audio.pause();
+    EMO.audio = new Audio(url); EMO.audio.volume = 1;
+    const pr = EMO.audio.play(); if (pr && pr.catch) pr.catch(() => {});
+    chatShow('🎤', who, 5000);
+  } catch (e) { /* the sound is optional */ }
+}
 function emoTick(inM) {
   document.querySelectorAll('.emobtn').forEach((b) => { b.hidden = !inM; });
-  if (!inM) { $('emoPanel').hidden = true; EMO.id = null; return; }
+  if (!inM) { $('emoPanel').hidden = true; EMO.id = null; if (EMO.stream) { EMO.stream.getTracks().forEach((t) => t.stop()); EMO.stream = null; } return; }
   const id = LD.id || CO.id, now = Date.now();
-  if (id !== EMO.id) { EMO.id = id; EMO.after = 0; }
+  if (id !== EMO.id) { EMO.id = id; EMO.after = 0; EMO.cafter = 0; EMO.fr = false; }
+  if (!OL_FRIENDS.length && !EMO.fr) { EMO.fr = true; olCall('rpc/list_friends', {}).then((f) => { OL_FRIENDS = f; f.forEach((x) => { OL_NAMES[x.user_id] = x.username; }); chatPaint(); }).catch(() => {}); }
+  if (!$('emoPanel').hidden) chatPaint();
   if (now - EMO.poll < 1500) return;
   EMO.poll = now;
+  const who = LD.id ? LD.oppName : CO.oppName;
   olCall('rpc/get_emotes', { p_match_id: id, p_after: EMO.after }).then((rows) => {
-    (rows || []).forEach((r) => { EMO.after = Math.max(EMO.after, Number(r.id)); emoShow(r.emoji, LD.id ? LD.oppName : CO.oppName); Sound.sfx('click'); });
+    (rows || []).forEach((r) => { EMO.after = Math.max(EMO.after, Number(r.id)); emoShow(r.emoji, who); Sound.sfx('click'); });
+  }).catch(() => {});
+  if (chatIsFriend()) olCall('rpc/get_chat', { p_match_id: id, p_after: EMO.cafter }).then((rows) => {
+    (rows || []).forEach((r) => {
+      EMO.cafter = Math.max(EMO.cafter, Number(r.id));
+      if (chatMuted()) return;
+      if (r.kind === 't') { chatShow(chatClean(String(r.body).slice(0, 60)), who); Sound.sfx('click'); }
+      else if (/^data:audio\//.test(r.body)) chatPlay(r.body, who);
+    });
   }).catch(() => {});
 }
 document.querySelectorAll('.emobtn').forEach((b) => b.addEventListener('click', () => { Sound.sfx('click'); $('emoPanel').hidden = !$('emoPanel').hidden; }));
@@ -8141,6 +8195,56 @@ $('emoPanel').addEventListener('click', (ev) => {
   EMO.last = Date.now(); $('emoPanel').hidden = true;
   olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; emoShow(b.dataset.e, T('أنت')); }).catch(() => {});
 });
+
+async function chatSendText() {
+  const id = LD.id || CO.id, inp = $('chatIn'), t = chatClean(inp.value.trim());
+  if (!id || !t) return;
+  if (Date.now() - (EMO.lastT || 0) < 2000) { toast(T('انتظر ثانيتين بين كل رسالتين'), 1400); return; }
+  EMO.lastT = Date.now(); inp.value = '';
+  try {
+    const r = await olCall('rpc/send_chat', { p_match_id: id, p_kind: 't', p_body: t });
+    const ok = Array.isArray(r) ? Object.values(r[0] || {})[0] : r;
+    if (ok === false) { toast(T('لم تُرسل الرسالة. لا تضع روابط أو أرقاماً طويلة.'), 2400); return; }
+    chatShow(t, T('أنت'), 2500);
+  } catch (e) { toast(olErrText(e), 2000); }
+}
+$('chatSend').addEventListener('click', () => { Sound.sfx('click'); chatSendText(); });
+$('chatIn').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); chatSendText(); } });
+$('chatMute').addEventListener('click', () => { Sound.sfx('click'); const o = chatOpp(); if (!o) return; const v = !chatMuted(); store.set('gs_mute_' + o, v); chatPaint(); toast(v ? T('تم كتم الخصم') : T('أُلغي كتم الخصم'), 1600); });
+$('chatRep').addEventListener('click', () => {
+  const id = LD.id || CO.id; if (!id) return; Sound.sfx('click');
+  olCall('rpc/report_chat', { p_match_id: id }).then(() => { store.set('gs_mute_' + chatOpp(), true); chatPaint(); toast(T('وصلنا بلاغك وتم كتم الخصم'), 2400); }).catch((e) => toast(olErrText(e), 2000));
+});
+function micType() { const l = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm']; return window.MediaRecorder ? (l.find((t) => MediaRecorder.isTypeSupported(t)) || '') : null; }
+async function micStart() {
+  const id = LD.id || CO.id; if (!id || EMO.rec) return;
+  if (Date.now() - (EMO.lastV || 0) < 8000) { toast(T('انتظر قليلاً قبل رسالة صوتية أخرى'), 1500); return; }
+  const mt = micType(); if (mt === null) { toast(T('جهازك لا يدعم التسجيل الصوتي'), 2200); return; }
+  try { if (!EMO.stream) EMO.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch (e) { toast(T('اسمح باستخدام الميكروفون لتسجيل رسالة صوتية'), 2600); return; }
+  const chunks = [], rec = new MediaRecorder(EMO.stream, mt ? { mimeType: mt, audioBitsPerSecond: 16000 } : { audioBitsPerSecond: 16000 });
+  EMO.rec = rec; EMO.recT0 = Date.now(); $('chatMic').classList.add('rec');
+  rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+  rec.onstop = () => {
+    $('chatMic').classList.remove('rec'); EMO.rec = null; clearTimeout(EMO.recStop);
+    if (Date.now() - EMO.recT0 < 600 || !chunks.length) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      EMO.lastV = Date.now();
+      olCall('rpc/send_chat', { p_match_id: id, p_kind: 'v', p_body: String(fr.result) }).then((r) => {
+        const ok = Array.isArray(r) ? Object.values(r[0] || {})[0] : r;
+        toast(ok === false ? T('لم تُرسل الرسالة الصوتية') : T('أُرسلت رسالتك الصوتية'), 1600);
+      }).catch((e) => toast(olErrText(e), 2000));
+    };
+    fr.readAsDataURL(new Blob(chunks, { type: rec.mimeType || mt || 'audio/webm' }));
+  };
+  rec.start(); EMO.recStop = setTimeout(micStop, 8000);
+}
+function micStop() { if (EMO.rec && EMO.rec.state === 'recording') EMO.rec.stop(); }
+const mic = $('chatMic');
+mic.addEventListener('pointerdown', (ev) => { ev.preventDefault(); try { mic.setPointerCapture(ev.pointerId); } catch (e) { /* optional */ } micStart(); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => mic.addEventListener(n, micStop));
+mic.addEventListener('contextmenu', (ev) => ev.preventDefault());
 setInterval(netTick, 1000);
 window.addEventListener('online', () => { NET.lastOk = Date.now(); });
 async function olCall(path, body, method) {
@@ -10297,9 +10401,13 @@ Object.assign(I18N.fr, {"كلمة مرور الحساب الجديد يجب أل
 Object.assign(I18N.en, {"التعريف الكامل باللعبة": "Full game guide"});
 Object.assign(I18N.en,{"جودة الاتصال": "Connection quality", "انقطع الاتصال بالإنترنت": "Internet connection lost", "انتهت المهلة": "Time is up", "عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.": "Get back online to continue your match, or your opponent wins.", "سنعرض نتيجة المباراة فور عودة الاتصال.": "The result will show as soon as you are back online.", "عاد الاتصال": "Back online", "غاب خصمك أكثر من دقيقة، فزت بالمباراة": "Your opponent was away for over a minute. You won the match."});
 Object.assign(I18N.en,{"رموز تعبيرية": "Emoji", "انتظر ثلاث ثوانٍ بين كل رمزين": "Wait three seconds between emojis"});
+Object.assign(I18N.en,{"اكتب رسالة قصيرة": "Write a short message", "إرسال": "Send", "اضغط مطولاً لتسجيل رسالة صوتية": "Hold to record a voice message", "كتم الخصم": "Mute opponent", "إبلاغ عن الخصم": "Report opponent", "اضغط مطولاً على الميكروفون لتسجيل رسالة صوتية قصيرة، وتصل الخصم فوراً.": "Hold the microphone to record a short voice message. Your opponent hears it right away.", "انتظر ثانيتين بين كل رسالتين": "Wait two seconds between messages", "لم تُرسل الرسالة. لا تضع روابط أو أرقاماً طويلة.": "Message not sent. Do not add links or long numbers.", "تم كتم الخصم": "Opponent muted", "أُلغي كتم الخصم": "Opponent unmuted", "وصلنا بلاغك وتم كتم الخصم": "Report received and opponent muted", "انتظر قليلاً قبل رسالة صوتية أخرى": "Wait a moment before another voice message", "جهازك لا يدعم التسجيل الصوتي": "Your device does not support voice recording", "اسمح باستخدام الميكروفون لتسجيل رسالة صوتية": "Allow the microphone to record a voice message", "لم تُرسل الرسالة الصوتية": "Voice message not sent", "أُرسلت رسالتك الصوتية": "Voice message sent"});
+Object.assign(I18N.en,{"الدردشة داخل المباراة:": "In-match chat:", "في المباريات الأونلاين تتبادل مع صديقك رموزاً تعبيرية ورسائل كتابية قصيرة ورسائل صوتية تصله فوراً، مع كتم وإبلاغ، ومؤشر واي فاي يبيّن جودة الاتصال.": "In online matches you exchange emojis, short written messages and voice messages with your friend instantly, with mute and report, and a Wi-Fi indicator showing connection quality."});
 Object.assign(I18N.fr, {"التعريف الكامل باللعبة": "Guide complet du jeu"});
 Object.assign(I18N.fr,{"جودة الاتصال": "Qualité de la connexion", "انقطع الاتصال بالإنترنت": "Connexion Internet perdue", "انتهت المهلة": "Temps écoulé", "عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.": "Reconnectez-vous pour continuer, sinon votre adversaire gagne.", "سنعرض نتيجة المباراة فور عودة الاتصال.": "Le résultat s'affichera dès le retour de la connexion.", "عاد الاتصال": "Connexion rétablie", "غاب خصمك أكثر من دقيقة، فزت بالمباراة": "Votre adversaire est absent depuis plus d'une minute. Vous avez gagné."});
 Object.assign(I18N.fr,{"رموز تعبيرية": "Émojis", "انتظر ثلاث ثوانٍ بين كل رمزين": "Attendez trois secondes entre deux émojis"});
+Object.assign(I18N.fr,{"اكتب رسالة قصيرة": "Écrivez un court message", "إرسال": "Envoyer", "اضغط مطولاً لتسجيل رسالة صوتية": "Maintenez pour enregistrer un message vocal", "كتم الخصم": "Couper l'adversaire", "إبلاغ عن الخصم": "Signaler l'adversaire", "اضغط مطولاً على الميكروفون لتسجيل رسالة صوتية قصيرة، وتصل الخصم فوراً.": "Maintenez le micro pour enregistrer un court message vocal. Votre adversaire l'entend aussitôt.", "انتظر ثانيتين بين كل رسالتين": "Attendez deux secondes entre deux messages", "لم تُرسل الرسالة. لا تضع روابط أو أرقاماً طويلة.": "Message non envoyé. N'ajoutez ni liens ni longs numéros.", "تم كتم الخصم": "Adversaire coupé", "أُلغي كتم الخصم": "Adversaire rétabli", "وصلنا بلاغك وتم كتم الخصم": "Signalement reçu, adversaire coupé", "انتظر قليلاً قبل رسالة صوتية أخرى": "Patientez avant un autre message vocal", "جهازك لا يدعم التسجيل الصوتي": "Votre appareil ne prend pas en charge l'enregistrement vocal", "اسمح باستخدام الميكروفون لتسجيل رسالة صوتية": "Autorisez le micro pour enregistrer un message vocal", "لم تُرسل الرسالة الصوتية": "Message vocal non envoyé", "أُرسلت رسالتك الصوتية": "Message vocal envoyé"});
+Object.assign(I18N.fr,{"الدردشة داخل المباراة:": "Discussion pendant la partie :", "في المباريات الأونلاين تتبادل مع صديقك رموزاً تعبيرية ورسائل كتابية قصيرة ورسائل صوتية تصله فوراً، مع كتم وإبلاغ، ومؤشر واي فاي يبيّن جودة الاتصال.": "Dans les parties en ligne, échangez avec votre ami émojis, courts messages écrits et messages vocaux instantanés, avec sourdine, signalement et un indicateur Wi-Fi de la qualité de connexion."});
 if (LANG !== 'ar') relang();
 </script>
 <div id="verFloat" dir="ltr">v1.0.4.10</div>
