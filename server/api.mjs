@@ -120,6 +120,7 @@ const RPC = {
   get_match: ["p_match_id"],
   match_players: ["p_match_id"],
   resign_match: ["p_match_id"],
+  claim_forfeit: ["p_match_id"],
   set_my_email: ["p_email"],
   list_my_matches: [],
 };
