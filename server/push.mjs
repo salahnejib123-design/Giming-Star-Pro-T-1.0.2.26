@@ -3,7 +3,7 @@
 // so the game itself never depends on it. A failure here never changes the answer the player gets.
 const APP_ID = process.env.ONESIGNAL_APP_ID || "5028cc5a-ef4e-43c1-9d48-5411082e4bc3";
 const SITE = "https://master-ludo-w-seven.vercel.app";
-const ICON = SITE + "/icon-512.png";       // the game logo, shown big in the notification
+const ICON = SITE + "/icon-notify-512.png";       // the game logo, shown big in the notification
 const BADGE = SITE + "/badge-96.png";      // white logo on transparent: the small icon in the phone's status bar
 
 const GAME = { friends: { ar: "لودو", en: "Ludo", fr: "Ludo" }, chess: { ar: "الشطرنج", en: "chess", fr: "aux échecs" } };

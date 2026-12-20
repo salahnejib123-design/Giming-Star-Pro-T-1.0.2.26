@@ -14,7 +14,7 @@ const body = {
     fr: "Des nouveautés vous attendent. Ouvrez le jeu pour les essayer !",
   },
   url: SITE + "/",
-  chrome_web_icon: SITE + "/icon-512.png",
+  chrome_web_icon: SITE + "/icon-notify-512.png",
   chrome_web_badge: SITE + "/badge-96.png",
   web_push_topic: "update",
   ttl: 86400,

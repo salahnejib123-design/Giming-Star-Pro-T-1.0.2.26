@@ -42,7 +42,7 @@ const base = {
   headings: { en: m.h.en, ...m.h },
   contents: { en: m.b.en, ...m.b },
   url: SITE + "/",
-  chrome_web_icon: SITE + "/icon-512.png",      // the game logo
+  chrome_web_icon: SITE + "/icon-notify-512.png",      // the game logo
   chrome_web_badge: SITE + "/badge-96.png",     // the white logo in the phone's status bar
   web_push_topic: "daily",                      // the new one replaces the old one in the tray
   ttl: 10800,
