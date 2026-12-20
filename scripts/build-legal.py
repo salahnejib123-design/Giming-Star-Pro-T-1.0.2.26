@@ -12,7 +12,7 @@ a{color:#ffd23a;word-break:break-all}b{color:#fff}
 .play{display:inline-block;margin:10px 0 4px;padding:12px 26px;border-radius:14px;background:linear-gradient(#ffd23a,#f29a00);color:#2a1700;font-weight:800;text-decoration:none}
 nav{margin-top:2em;padding-top:1em;border-top:1px solid rgba(255,255,255,.15)}nav a{margin-inline-end:14px;word-break:normal}'''
 NAV = '<nav><a href="/">اللعبة</a><a href="about.html">التعريف باللعبة</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>'
-CONTACT = '<h2>التواصل</h2><p>للأسئلة أو الملاحظات أو طلب حذف الحساب، راسلنا عبر قناة اللعبة على يوتيوب <a href="%s" rel="noopener">%s</a> أو حسابها على تيك توك <a href="%s" rel="noopener">%s</a>، وسنرد عليك.</p>' % (YT, YT, TT, TT)
+CONTACT = '<h2>التواصل</h2><p>البريد الإلكتروني الرسمي: <a href="mailto:%s">%s</a></p><p>للأسئلة أو الملاحظات أو طلب حذف الحساب، راسلنا على البريد أو عبر قناة اللعبة على يوتيوب <a href="%s" rel="noopener">%s</a> أو حسابها على تيك توك <a href="%s" rel="noopener">%s</a>، وسنرد عليك.</p>' % ('Salahnejib123@gmail.com', 'Salahnejib123@gmail.com', YT, YT, TT, TT)
 WHO = '<p><b>Master Ludo ws</b> (ماستر لودو) لعبة عربية مجانية تعمل من المتصفح بلا تحميل. الشركة الصانعة والناشرة: <b>Master Ludo</b>، ويديرها <b>Salah.Nejib.650</b>. الموقع الرسمي الوحيد للعبة: <a href="%s/">%s/</a></p>' % (BASE, BASE)
 PRIVACY = '''<h1>سياسة الخصوصية</h1>
 <p>آخر تحديث: 20 ديسمبر 2026</p>
