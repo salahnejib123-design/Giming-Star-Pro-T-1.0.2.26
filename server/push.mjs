@@ -79,3 +79,22 @@ export async function pushTo(uid, text, { topic, ttl = 86400, kind = "event" } =
     return false;
   }
 }
+
+// Account deleted: remove the phone record linked to this player in OneSignal (best effort, never blocks the deletion)
+export async function pushForget(uid) {
+  const key = (process.env.ONESIGNAL_REST_KEY || process.env.ONESIGNAL_REST_API_KEY || "").trim();
+  if (!key || !uid) return false;
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 2500);
+    const res = await fetch("https://api.onesignal.com/apps/" + APP_ID + "/users/by/external_id/" + encodeURIComponent(String(uid)), {
+      method: "DELETE",
+      headers: { Authorization: "Key " + key },
+      signal: ctl.signal,
+    });
+    clearTimeout(timer);
+    return res.ok;
+  } catch (e) {
+    return false;
+  }
+}

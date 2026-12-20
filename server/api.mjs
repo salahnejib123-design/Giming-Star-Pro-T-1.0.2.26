@@ -7,7 +7,7 @@
 import pg from "pg";
 import { Chess } from "chess.js";
 import crypto from "node:crypto";
-import { pushTo, TEXTS } from "./push.mjs";
+import { pushTo, pushForget, TEXTS } from "./push.mjs";
 
 // Supabase Postgres. DATABASE_URL is set in the Vercel project's environment variables (never in code).
 const pool = new pg.Pool({
@@ -345,6 +345,7 @@ export default async (req) => {
     // 1.0.3.50: the signed-in player deletes the account permanently (the database removes everything linked to it)
     if (path === "delete-account" && req.method === "POST") {
       await pool.query("SELECT delete_account($1)", [uid]);
+      await pushForget(uid);
       return json(200, { ok: true });
     }
 

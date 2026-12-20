@@ -1087,6 +1087,10 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 #agBody button:active{transform:scale(.96)}
 .xomark.still path,.xomark.still circle{animation:none;stroke-dashoffset:0}
 #whoami{flex:1 1 55%;min-width:0}.lvbadge{flex:0 0 auto;max-width:42%}
+.profile .pinfo>.row:nth-child(2){flex-wrap:wrap;gap:6px 8px;justify-content:flex-start}
+#lvXp{order:3;flex:1 0 100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile .coinpill{padding:2px 10px 2px 5px}
+#whoami{font-size:1rem;flex:1 1 auto}.lvbadge{max-width:38%}
 </style>
 <style>
 .olPlayCard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(127,188,255,.2),rgba(255,194,26,.16));color:inherit;font:inherit;cursor:pointer}
@@ -7986,10 +7990,19 @@ $('cpSave').addEventListener('click', async () => {
 });
 $('btnLogout').addEventListener('click', () => { Sound.sfx('click'); chAsk(T('تسجيل الخروج'), T('هل تريد تسجيل الخروج من اللعبة؟'), T('تسجيل الخروج'), () => { osUnlink(); store.del('gs_session'); store.del('gs_online_token'); store.del('gs_online_cred'); closeModal('m-settings'); show('s-login'); }); });
 // 1.0.3.50: permanent account deletion; local data is cleared only after the server confirms
+function wipeLocalAccount(name) {
+  const n = String(name || ''), low = n.toLowerCase();
+  try { const u = store.get('gs_users', {}) || {}; delete u[low]; delete u[n]; store.set('gs_users', u); } catch (e) { /* ignore */ }
+  ['gs_session', 'gs_online_token', 'gs_online_cred', 'gs_save', 'gs_avatar', 'gs_online_game', 'gs_online_color', 'gs_online_names', 'gs_nick_pending', 'gs_notif_hide', 'gs_inbox_keys', 'gs_out_pend', 'gs_push_ask_at'].forEach((k) => store.del(k));
+  try { Object.keys(localStorage).forEach((k) => { if (/^gs_/.test(k) && n && (k.endsWith('_' + n) || k.endsWith('_' + low))) localStorage.removeItem(k); }); } catch (e) { /* ignore */ }
+}
 $('btnDelAcc').addEventListener('click', () => { Sound.sfx('click'); chAsk(T('حذف الحساب'), T('هل تريد حذف هذا الحساب؟'), T('نعم'), async () => {
-  try { await olCall('delete-account', {}); }
-  catch (e) { toast(T('تعذّر حذف الحساب الآن. حاول لاحقاً.'), 3000); return; }
-  osUnlink(); store.del('gs_session'); store.del('gs_online_token'); store.del('gs_online_cred'); closeModal('m-settings'); show('s-login'); toast(T('تم حذف الحساب نهائياً.'), 3000);
+  const s0 = session(), nm = s0 && s0.name;
+  if (store.get('gs_online_token', null)) {
+    try { await olCall('delete-account', {}); }
+    catch (e) { toast(T('تعذّر حذف الحساب الآن. حاول لاحقاً.'), 3000); return; }
+  }
+  osUnlink(); wipeLocalAccount(nm); closeModal('m-settings'); show('s-login'); toast(T('تم حذف الحساب نهائياً.'), 3000);
 }); });
 
 /* ---------- online: accounts, friends and challenges (needs internet) ---------- */
