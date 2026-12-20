@@ -1381,6 +1381,9 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <li><b>ملف الأمان:</b> معلومات التواصل الأمني في <a href="https://master-ludo-w-seven.vercel.app/.well-known/security.txt" rel="noopener">https://master-ludo-w-seven.vercel.app/.well-known/security.txt</a> ، وفريق اللعبة في <a href="https://master-ludo-w-seven.vercel.app/humans.txt" rel="noopener">https://master-ludo-w-seven.vercel.app/humans.txt</a> .</li>
 <li><b>البريد الإلكتروني الرسمي للتواصل:</b> Salahnejib123@gmail.com ، لأي سؤال أو ملاحظة أو طلب تعديل أو حذف حساب.</li>
 </ul>
+<ul>
+<li>كلمة المرور في الحساب الجديد وعند تغييرها يمكن أن تصل إلى 20 حرفاً أو رقماً، بينما يبقى اسم الحساب ولقب الأونلاين حتى 10 أحرف.</li>
+</ul>
 </main></noscript>
 <!--/ml-text-->
 <div class="rnd-ov" id="rndVs" hidden role="dialog" aria-modal="true" aria-labelledby="rndVsTitle">
@@ -1580,7 +1583,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <div class="modal" id="m-chpass" hidden>
   <div class="card glass" role="dialog" aria-modal="true" aria-labelledby="t-chpass">
     <h2 id="t-chpass">تغيير كلمة السر</h2>
-    <label class="f" for="cpNew">كلمة السر الجديدة<input id="cpNew" type="password" maxlength="64" autocomplete="new-password" placeholder="6 أحرف على الأقل"></label>
+    <label class="f" for="cpNew">كلمة السر الجديدة<input id="cpNew" type="password" maxlength="64" autocomplete="new-password" placeholder="6 إلى 20 حرفاً أو رقماً"></label>
     <label class="f" for="cpNew2">تأكيد كلمة السر الجديدة<input id="cpNew2" type="password" maxlength="64" autocomplete="new-password"></label>
     <p id="cpMsg" class="muted" style="text-align:center;min-height:1.3em;margin:4px 0" role="alert"></p>
     <div class="row"><button class="btn primary grow" id="cpSave" type="button">حفظ</button><button class="btn grow" type="button" data-close="m-chpass">إلغاء</button></div>
@@ -4129,6 +4132,7 @@ function syncExtra() {
   document.querySelectorAll('#m-settings [data-tg]').forEach((b) => b.setAttribute('aria-pressed', String(!!settings[b.dataset.tg])));
   document.querySelectorAll('#m-settings [data-key]').forEach((b) => b.setAttribute('aria-pressed', String(settings[b.dataset.key] === b.dataset.val)));
   const who = $('setWho'); if (who) who.textContent = typeof displayName === 'function' && currentUser() ? displayName() : '—';
+  const gst = !!(session() && session().guest); ['btnChPass', 'btnDelAcc'].forEach((id) => { const b = $(id); if (b) b.style.display = gst ? 'none' : ''; });
   const fs = $('btnFsToggle'); if (fs) fs.textContent = document.fullscreenElement ? T('الخروج من ملء الشاشة') : T('ملء الشاشة');
 }
 document.querySelectorAll('#m-settings [data-tab]').forEach((b) => b.addEventListener('click', () => { setTab = b.dataset.tab; Sound.sfx('click'); syncExtra(); }));
@@ -7931,8 +7935,9 @@ async function doLogin(e) {
     store.set('gs_session', { name: users[key].n, guest: false });
   } else {
     if (name.length > 10) { err.textContent = T('اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.'); Sound.sfx('err'); return; }
-    if (pass.length > 10) { err.textContent = T('كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.'); Sound.sfx('err'); return; }
+    if (pass.length > 20) { err.textContent = T('كلمة مرور الحساب الجديد يجب ألا تزيد على 20 حرفاً أو رقماً.'); Sound.sfx('err'); return; }
     if (nick.length > 10) { err.textContent = T('لقب الأونلاين يجب ألا يزيد على 10 أحرف.'); $('loginNick').focus(); Sound.sfx('err'); return; }
+    try { const lo = name.toLowerCase(); Object.keys(localStorage).forEach((k) => { if (/^gs_(wallet|stats|arcade)_/.test(k) && (k.endsWith('_' + name) || k.endsWith('_' + lo))) localStorage.removeItem(k); }); } catch (_) {}
     const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
     users[key] = { n: name, s: salt, h: await hashPass(pass, salt) };
     store.set('gs_users', users); store.set('gs_session', { name, guest: false });
@@ -7978,12 +7983,13 @@ $('btnChPass').addEventListener('click', () => {
 $('cpSave').addEventListener('click', async () => {
   const a = $('cpNew').value, b = $('cpNew2').value;
   if (a.length < 6) { $('cpMsg').textContent = T('كلمة السر 6 أحرف على الأقل'); return; }
-  if (a.length > 10) { $('cpMsg').textContent = T('كلمة المرور يجب ألا تزيد على 10 أحرف.'); return; }
+  if (a.length > 20) { $('cpMsg').textContent = T('كلمة المرور يجب ألا تزيد على 20 حرفاً أو رقماً.'); return; }
   if (a !== b) { $('cpMsg').textContent = T('كلمتا السر غير متطابقتين'); return; }
   $('cpSave').disabled = true; $('cpMsg').textContent = '';
   try {
     await olCall('change-password', { new_password: a });
     const c = store.get('gs_online_cred', null);
+    try { const us = store.get('gs_users', {}), k = String((session() || {}).name || '').toLowerCase(); if (us[k]) { const sl = Math.random().toString(36).slice(2) + Date.now().toString(36); us[k] = { n: us[k].n, s: sl, h: await hashPass(a, sl) }; store.set('gs_users', us); } } catch (_) {}
     if (c) store.set('gs_online_cred', Object.assign({}, c, { p: a }));   // the saved sign-in uses the new password from now on
     closeModal('m-chpass'); Sound.sfx('coin'); toast(T('تم تغيير كلمة السر'), 2400);
   } catch (e) { $('cpMsg').textContent = olErrText(e); }
@@ -10175,8 +10181,8 @@ Object.assign(I18N.en,{"الإصدار 1.0.4.10: الاسم Master Ludo ws مر�
 Object.assign(I18N.fr,{"الإصدار 1.0.4.10: الاسم Master Ludo ws مربوط بالموقع في بيانات محركات البحث، وخريطة الموقع باسم Master Ludo ws": "Version 1.0.4.10 : le nom Master Ludo ws est lié au site dans les données des moteurs de recherche, et le plan du site porte le nom Master Ludo ws"});
 Object.assign(I18N.en, {"الضيف ليس له كلمة سر. أنشئ حساباً أولاً.": "A guest has no password. Create an account first.", "هل تريد حذف بيانات الضيف (العملات والإحصاءات)؟": "Delete the guest data (coins and stats)?"}); Object.assign(I18N.fr, {"الضيف ليس له كلمة سر. أنشئ حساباً أولاً.": "Un invité n'a pas de mot de passe. Créez d'abord un compte.", "هل تريد حذف بيانات الضيف (العملات والإحصاءات)؟": "Supprimer les données de l'invité (pièces et statistiques) ?"});
 Object.assign(I18N.en, {"سياسة الخصوصية": "Privacy policy", "شروط الاستخدام": "Terms of use"}); Object.assign(I18N.fr, {"سياسة الخصوصية": "Politique de confidentialité", "شروط الاستخدام": "Conditions d'utilisation"});
-Object.assign(I18N.en, {"اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.": "The new account name must not be longer than 10 characters.", "كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.": "The new account password must not be longer than 10 characters.", "لقب الأونلاين يجب ألا يزيد على 10 أحرف.": "The online nickname must not be longer than 10 characters.", "كلمة المرور يجب ألا تزيد على 10 أحرف.": "The password must not be longer than 10 characters."});
-Object.assign(I18N.fr, {"اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.": "Le nom du nouveau compte ne doit pas dépasser 10 caractères.", "كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.": "Le mot de passe du nouveau compte ne doit pas dépasser 10 caractères.", "لقب الأونلاين يجب ألا يزيد على 10 أحرف.": "Le pseudo en ligne ne doit pas dépasser 10 caractères.", "كلمة المرور يجب ألا تزيد على 10 أحرف.": "Le mot de passe ne doit pas dépasser 10 caractères."});
+Object.assign(I18N.en, {"كلمة مرور الحساب الجديد يجب ألا تزيد على 20 حرفاً أو رقماً.": "The new account password must not be longer than 20 letters or digits.", "كلمة المرور يجب ألا تزيد على 20 حرفاً أو رقماً.": "The password must not be longer than 20 letters or digits.", "اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.": "The new account name must not be longer than 10 characters.", "كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.": "The new account password must not be longer than 10 characters.", "لقب الأونلاين يجب ألا يزيد على 10 أحرف.": "The online nickname must not be longer than 10 characters.", "كلمة المرور يجب ألا تزيد على 10 أحرف.": "The password must not be longer than 10 characters."});
+Object.assign(I18N.fr, {"كلمة مرور الحساب الجديد يجب ألا تزيد على 20 حرفاً أو رقماً.": "Le mot de passe ne doit pas dépasser 20 lettres ou chiffres.", "كلمة المرور يجب ألا تزيد على 20 حرفاً أو رقماً.": "Le mot de passe ne doit pas dépasser 20 lettres ou chiffres.", "اسم الحساب الجديد يجب ألا يزيد على 10 أحرف.": "Le nom du nouveau compte ne doit pas dépasser 10 caractères.", "كلمة مرور الحساب الجديد يجب ألا تزيد على 10 أحرف.": "Le mot de passe du nouveau compte ne doit pas dépasser 10 caractères.", "لقب الأونلاين يجب ألا يزيد على 10 أحرف.": "Le pseudo en ligne ne doit pas dépasser 10 caractères.", "كلمة المرور يجب ألا تزيد على 10 أحرف.": "Le mot de passe ne doit pas dépasser 10 caractères."});
 Object.assign(I18N.en, {"التعريف الكامل باللعبة": "Full game guide"});
 Object.assign(I18N.fr, {"التعريف الكامل باللعبة": "Guide complet du jeu"});
 if (LANG !== 'ar') relang();

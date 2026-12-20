@@ -260,3 +260,5 @@ Master Ludo، ماستر لودو، Master Ludo ws، لودو، ليدو، لو�
 - **التواصل:** عبر قناة اللعبة على يوتيوب https://www.youtube.com/@Master-Ludo-0 وحسابها على تيك توك https://www.tiktok.com/@master_ludo_w_seven ، ونرد على الأسئلة وطلبات الحذف والملاحظات.
 - **ملف الأمان:** معلومات التواصل الأمني في https://master-ludo-w-seven.vercel.app/.well-known/security.txt ، وفريق اللعبة في https://master-ludo-w-seven.vercel.app/humans.txt .
 - **البريد الإلكتروني الرسمي للتواصل:** Salahnejib123@gmail.com ، لأي سؤال أو ملاحظة أو طلب تعديل أو حذف حساب.
+
+- كلمة المرور في الحساب الجديد وعند تغييرها يمكن أن تصل إلى 20 حرفاً أو رقماً، بينما يبقى اسم الحساب ولقب الأونلاين حتى 10 أحرف.
