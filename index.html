@@ -9804,16 +9804,40 @@ function osUnlink() { if (!OS_LINKED) return; OS_LINKED = ''; osRun((OS) => OS.l
 // once, after the first online sign-in: offer the phone notifications (the browser then asks for its own permission)
 function osAskOnce() {
   try {
-    if (!ONESIGNAL_APP_ID || !('Notification' in window)) return;
-    const p = Notification.permission;
-    // already allowed (maybe before this phone was signed up): make sure the phone is really subscribed
-    if (p === 'granted') { osRun((OS) => { if (OS.User && OS.User.PushSubscription && !OS.User.PushSubscription.optedIn) return OS.User.PushSubscription.optIn(); }); return; }
-    if (p !== 'default' || !$('splash').hidden) return;
-    const last = +store.get('gs_push_ask_at', 0) || 0;                    // offered again every 12 hours until the player answers, on any entry, signed in or not
+    if (!$('splash').hidden) return;
+    const hasN = !!ONESIGNAL_APP_ID && ('Notification' in window);
+    if (hasN && Notification.permission === 'granted') osRun((OS) => { if (OS.User && OS.User.PushSubscription && !OS.User.PushSubscription.optedIn) return OS.User.PushSubscription.optIn(); });   // already allowed: make sure the phone is subscribed
+    const needN = hasN && Notification.permission === 'default';
+    if (!needN && store.get('gs_mic_asked', false)) return;
+    const last = +store.get('gs_push_ask_at', 0) || 0;                    // offered again every 12 hours until the player answers
     if (Date.now() - last < 43200000) return;
     store.set('gs_push_ask_at', Date.now());
-    chAsk(T('إشعارات الهاتف'), T('هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟'), T('نعم، فعّلها'), () => notifAsk());
+    permArm(needN);
   } catch (e) { /* ignored */ }
+}
+// the phone's own permission windows, one after the other: first notifications, then the microphone (never both at once)
+let PERM_ARMED = false;
+function permArm(needN) {
+  if (PERM_ARMED) return; PERM_ARMED = true;
+  const go = () => { document.removeEventListener('pointerdown', go, true); PERM_ARMED = false; permRun(needN); };
+  document.addEventListener('pointerdown', go, true);   // the system windows open on the player's first touch
+}
+async function permRun(needN) {
+  try {
+    if (needN && Notification.permission === 'default') {
+      await Notification.requestPermission();
+      renderNotifPerm(); osLink();
+      if (Notification.permission === 'granted') osRun((OS) => { try { return OS.User.PushSubscription.optIn(); } catch (e) { /* ignored */ } });
+      await new Promise((r) => setTimeout(r, 700));
+    }
+    if (store.get('gs_mic_asked', false) || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
+    let st = 'prompt';
+    try { if (navigator.permissions && navigator.permissions.query) st = (await navigator.permissions.query({ name: 'microphone' })).state; } catch (e) { /* unknown: ask once */ }
+    if (st !== 'prompt') { store.set('gs_mic_asked', true); return; }
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach((t) => t.stop());
+    store.set('gs_mic_asked', true);
+  } catch (e) { if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) store.set('gs_mic_asked', true); }
 }
 Object.assign(I18N.en, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is not available now: you have {d} diamonds. It opens again when your balance drops to {m} diamonds or less.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "This time: {n} coins and {d} diamonds", "غير متاح الآن": "Not available now", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is available now. After each top-up you cannot top up again until your balance drops to {m} diamonds or less."}); Object.assign(I18N.en, { 'حذف الكل': 'Delete all' }); Object.assign(I18N.en, { 'تم قبول طلب الصداقة': 'Friend request accepted', '{n} قبل صداقتك.': '{n} accepted your friendship.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': '{n} is not in the game right now, we sent an invitation notification', '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': '{n} has no internet right now, we sent an invitation notification', 'للعبة تحديث جديد، أعد فتحها لتجربته': 'The game has an update, reopen it to try it', 'تثبيت': 'Install', 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on', 'إغلاق': 'Close' });
 Object.assign(I18N.fr, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge n'est pas disponible : vous avez {d} diamants. Elle rouvre quand votre solde tombe à {m} diamants ou moins.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "Cette fois : {n} pièces et {d} diamants", "غير متاح الآن": "Indisponible pour le moment", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge est disponible. Après chaque recharge, vous ne pouvez pas recharger avant que votre solde tombe à {m} diamants ou moins."}); Object.assign(I18N.fr, { 'حذف الكل': 'Tout supprimer' }); Object.assign(I18N.fr, { 'تم قبول طلب الصداقة': "Demande d'ami acceptée", '{n} قبل صداقتك.': '{n} a accepté votre amitié.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': "{n} n'est pas dans le jeu pour le moment, nous lui avons envoyé une notification", '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': "{n} n'a pas d'internet pour le moment, nous lui avons envoyé une notification", 'للعبة تحديث جديد، أعد فتحها لتجربته': 'Le jeu a une mise à jour, rouvrez-le pour l\'essayer', 'تثبيت': 'Installer', 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
