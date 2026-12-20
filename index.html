@@ -8186,7 +8186,7 @@ function sentCard(text, rec) {
   const c = $('sentCard'); clearTimeout(EMO.sentT);
   c.className = 'sentcard' + (rec ? ' rec' : ''); c.innerHTML = rec ? '<i></i>' : SENT_CHECK; c.append(h('span', null, text)); c.hidden = false;
   const r = boardBox();
-  if (r) { c.style.top = Math.round(r.top + Math.min(40, r.height * 0.09)) + 'px'; c.style.bottom = 'auto'; }
+  if (r) { c.style.top = Math.round(r.top + 8) + 'px'; c.style.bottom = 'auto'; }
   c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
   if (!rec) EMO.sentT = setTimeout(() => { c.hidden = true; }, 1700);
 }
@@ -8258,7 +8258,7 @@ function emoTick(inM) {
       EMO.cafter = Math.max(EMO.cafter, Number(r.id));
       if (chatMuted()) return;
       if (r.kind === 't') { chatShow(chatClean(String(r.body).slice(0, 40)), who); Sound.sfx('cmsg'); }
-      else if (/^data:audio\//.test(r.body)) { Sound.sfx('cvoice'); const u = r.body; setTimeout(() => chatPlay(u, who), 800); }
+      else if (/^data:audio\//.test(r.body)) { Sound.sfx('cvoice'); const u = r.body; setTimeout(() => chatPlay(u, who), 500); }
     });
   }).catch(() => {});
 }
