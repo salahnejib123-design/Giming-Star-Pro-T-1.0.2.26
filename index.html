@@ -2593,6 +2593,10 @@ const Sound = {
     if (this._dice) return; this._dice = [];
     [1, 2, 3].forEach(n => fetch('assets/sfx/dice' + n + '.mp3').then(r => r.arrayBuffer()).then(ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no))).then(b => this._dice.push(b)).catch(() => {}));
   },
+  _loadChat(ctx) {   // three notification tones for the chat: written message, voice message, emoji (played for the sender and for the opponent)
+    if (this._chat) return; this._chat = {};
+    ['msg', 'voice', 'emoji'].forEach((n) => fetch('assets/sfx/chat-' + n + '.mp3').then((r) => r.arrayBuffer()).then((ab) => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no))).then((b) => { this._chat[n] = b; }).catch(() => {}));
+  },
   _build(ctx) {
     this.ctx = ctx;
     const comp = ctx.createDynamicsCompressor();
@@ -2603,7 +2607,7 @@ const Sound = {
     lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08;
     this.master.connect(comp); comp.connect(lim); lim.connect(ctx.destination);
     this.mg = ctx.createGain(); this.mg.connect(this.master);
-    this._loadDice(ctx);
+    this._loadDice(ctx); this._loadChat(ctx);
     this.sg = ctx.createGain(); this.sg.gain.value = 1.7;   // 1.0.3.26: effects a little louder, same sound
     const sfl = ctx.createBiquadFilter(); sfl.type = 'lowpass'; sfl.frequency.value = 5600; sfl.Q.value = 0.45;     // 1.0.2.92: the effects bus is rounded off above ~5.6 kHz (soft, never piercing)
     this.sg.connect(sfl); sfl.connect(this.master);
@@ -2691,6 +2695,12 @@ const Sound = {
     const k = settings.speed === 'fast' ? 0.55 : 1;
     switch (name) {
       case 'click': T(920, 0.1, 'sine', 0.34, 0, 660, 0.12, 0.01); T(1840, 0.05, 'sine', 0.045, 0, null, 0.08, 0.01); break;      // soft round bubble tap
+      case 'cmsg': case 'cvoice': case 'cemoji': {
+        const b = this._chat && this._chat[name.slice(1) === 'msg' ? 'msg' : name.slice(1)];
+        if (b) { const src = this.ctx.createBufferSource(), g = this.ctx.createGain(); src.buffer = b; g.gain.value = 1.3; src.connect(g); g.connect(this.sg); src.start(); }
+        else this.bell(N(22), 0, 0.12);
+        break;
+      }
       case 'turn': this.bell(N(17), 0, 0.1); this.bell(N(22), 0.13, 0.085); break;
       case 'dice': {            // the dice clips (assets/sfx/dice1-3.mp3, ~0.5 s); if they are not loaded yet, the soft synthesized roll below
         if (this._dice && this._dice.length) {
@@ -8222,14 +8232,14 @@ function emoTick(inM) {
   EMO.poll = now;
   const who = LD.id ? LD.oppName : CO.oppName;
   olCall('rpc/get_emotes', { p_match_id: id, p_after: EMO.after }).then((rows) => {
-    (rows || []).forEach((r) => { EMO.after = Math.max(EMO.after, Number(r.id)); emoSide(r.emoji, who); Sound.sfx('click'); });
+    (rows || []).forEach((r) => { EMO.after = Math.max(EMO.after, Number(r.id)); emoSide(r.emoji, who); Sound.sfx('cemoji'); });
   }).catch(() => {});
   if (chatIsFriend()) olCall('rpc/get_chat', { p_match_id: id, p_after: EMO.cafter }).then((rows) => {
     (rows || []).forEach((r) => {
       EMO.cafter = Math.max(EMO.cafter, Number(r.id));
       if (chatMuted()) return;
-      if (r.kind === 't') { chatShow(chatClean(String(r.body).slice(0, 60)), who); Sound.sfx('click'); }
-      else if (/^data:audio\//.test(r.body)) chatPlay(r.body, who);
+      if (r.kind === 't') { chatShow(chatClean(String(r.body).slice(0, 60)), who); Sound.sfx('cmsg'); }
+      else if (/^data:audio\//.test(r.body)) { Sound.sfx('cvoice'); const u = r.body; setTimeout(() => chatPlay(u, who), 800); }
     });
   }).catch(() => {});
 }
@@ -8239,7 +8249,7 @@ $('emoPanel').addEventListener('click', (ev) => {
   const id = LD.id || CO.id; if (!id) return;
   if (Date.now() - EMO.last < 3000) { toast(T('انتظر ثلاث ثوانٍ بين كل رمزين'), 1500); return; }
   EMO.last = Date.now(); $('emoPanel').hidden = true;
-  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; sentCard(T('تم الإرسال')); }).catch(() => {});
+  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; sentCard(T('تم الإرسال')); Sound.sfx('cemoji'); }).catch(() => {});
 });
 
 async function chatSendText() {
@@ -8251,7 +8261,7 @@ async function chatSendText() {
     const r = await olCall('rpc/send_chat', { p_match_id: id, p_kind: 't', p_body: t });
     const ok = Array.isArray(r) ? Object.values(r[0] || {})[0] : r;
     if (ok === false) { toast(T('لم تُرسل الرسالة. لا تضع روابط أو أرقاماً طويلة.'), 2400); return; }
-    sentCard(T('تم الإرسال'));
+    sentCard(T('تم الإرسال')); Sound.sfx('cmsg');
   } catch (e) { toast(olErrText(e), 2000); }
 }
 $('chatSend').addEventListener('click', () => { Sound.sfx('click'); chatSendText(); });
@@ -8279,7 +8289,7 @@ async function micStart() {
       EMO.lastV = Date.now();
       olCall('rpc/send_chat', { p_match_id: id, p_kind: 'v', p_body: String(fr.result) }).then((r) => {
         const ok = Array.isArray(r) ? Object.values(r[0] || {})[0] : r;
-        if (ok === false) toast(T('لم تُرسل الرسالة الصوتية'), 1800); else sentCard(T('تم الإرسال'));
+        if (ok === false) toast(T('لم تُرسل الرسالة الصوتية'), 1800); else { sentCard(T('تم الإرسال')); Sound.sfx('cvoice'); }
       }).catch((e) => toast(olErrText(e), 2000));
     };
     fr.readAsDataURL(new Blob(chunks, { type: rec.mimeType || mt || 'audio/webm' }));
