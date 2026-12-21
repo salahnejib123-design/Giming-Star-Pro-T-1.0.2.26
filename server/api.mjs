@@ -122,6 +122,7 @@ const RPC = {
   resign_match: ["p_match_id"],
   claim_forfeit: ["p_match_id"],
   opp_seen: ["p_match_id"],
+  match_ping: ["p_match_id"],
   send_chat: ["p_match_id", "p_kind", "p_body"],
   get_chat: ["p_match_id", "p_after"],
   report_chat: ["p_match_id"],

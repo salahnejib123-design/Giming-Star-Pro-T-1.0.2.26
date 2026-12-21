@@ -1114,6 +1114,12 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .netcount{font-size:2.6rem;font-weight:800;color:#ffc21a;text-shadow:0 0 18px rgba(255,194,26,.5)}
 .netcount.low{color:#ff4d5e}
 .netcount[hidden]{display:none}
+.hlive{display:grid;gap:8px;margin-bottom:6px}
+.hlive-t{font-weight:800;color:#7dffb0;letter-spacing:.02em}
+.hrow.live{width:100%;text-align:inherit;font:inherit;color:inherit;cursor:pointer;border:1px solid rgba(56,208,122,.55);background:linear-gradient(180deg,rgba(40,70,60,.55),rgba(20,40,40,.55));box-shadow:0 0 18px rgba(56,208,122,.25);transition:transform .12s,box-shadow .2s}
+.hrow.live:active{transform:scale(.97);box-shadow:0 0 8px rgba(56,208,122,.2)}
+.hdot{width:12px;height:12px;border-radius:50%;background:#38d07a;box-shadow:0 0 0 0 rgba(56,208,122,.7);animation:hdotp 1.4s infinite;flex:0 0 auto}
+@keyframes hdotp{70%{box-shadow:0 0 0 10px rgba(56,208,122,0)}100%{box-shadow:0 0 0 0 rgba(56,208,122,0)}}
 
 .emobtn{font-size:1.1rem;padding:4px 9px;line-height:1}
 .emobtn[hidden]{display:none}
@@ -1463,6 +1469,13 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <li><b>إشعار بحالة الخصم:</b> إذا انقطع اتصال الخصم تظهر لك نافذة هادئة في الوسط فوق لعبة ضبابية قليلاً تخبرك أنه غير متصل ولديه 60 ثانية للعودة، فإن لم يعد تفوز بالمباراة.</li>
 <li><b>نافذة انقطاعك أنت:</b> إن انقطع إنترنتك تظهر لك نافذة مماثلة بعدّاد دقيقة كاملة للعودة وإكمال مباراتك.</li>
 <li><b>تأكيد الإرسال:</b> عند إرسال رسالة أو رمز تعبيري أو رسالة صوتية تظهر بطاقة «تم الإرسال» أنيقة لحظة ثم تختفي، في اللودو والشطرنج.</li>
+</ul>
+<h2>25) اللغة والظهور في البحث والعودة إلى المباراة</h2>
+<ul>
+<li><b>لغة الواجهة:</b> تتوفر اللعبة بواجهة إنجليزية، وتتوفر أيضاً بالعربية والفرنسية، ويبدّل اللاعب اللغة من الإعدادات.</li>
+<li><b>الظهور في Google:</b> اللعبة مفهرسة في Google، ويمكن للاعبين العثور عليها بالبحث عن «Master Ludo ws».</li>
+<li><b>العودة إلى مباراة جارية:</b> إذا خرج اللاعب من مباراة أونلاين دون قصد فإن مباراته تبقى محفوظة، ويجدها في «سجل المباريات» ببطاقة أنيقة تبيّن نوع اللعبة واسم صديقه، ويدخلها فوراً بضغطة واحدة.</li>
+<li><b>علم الخصم:</b> يرى الخصم نافذة هادئة تخبره أن لاعبه غير متصل ولديه دقيقة للعودة.</li>
 </ul>
 </main></noscript>
 <!--/ml-text-->
@@ -4371,8 +4384,31 @@ function renderDaily() {
   const w = getWallet();
   $('dailyStreak').textContent = T('أيام الدخول المتتالية: {n} — تتجدد المهام كل يوم عند منتصف الليل.', { n: w.streak });
 }
+async function histLive(box) {   // matches still running: a card to step straight back into each one
+  if (!olTok()) return;
+  try {
+    const [rows, fr] = await Promise.all([olCall('rpc/list_my_matches', {}), olCall('rpc/list_friends', {})]);
+    fr.forEach((x) => { OL_NAMES[x.user_id] = x.username; });
+    const me = olMe ? olMe.id : null, live = rows.filter((r) => r.status === 'active' && !(r.left_by && r.left_by === me));
+    if (!live.length || $('m-hist').hidden) return;
+    const wrap = h('div', 'hlive');
+    wrap.append(h('small', 'hlive-t', T('مباراة جارية')));
+    live.forEach((r) => {
+      const opp = r.player_white === me ? r.player_black : r.player_white, chess = r.game_type === 'chess';
+      const card = h('button', 'hrow live'); card.type = 'button';
+      card.append(icoEl(chess ? 'knight' : 'dice', 'hic'));
+      const mid = h('div', 'hmid');
+      mid.append(h('b', null, (chess ? T('شطرنج') : T('لودو')) + ' · ' + T('أصدقاء')), h('small', null, T('مع {n}', { n: OL_NAMES[opp] || T('لاعب') }) + ' · ' + T('اضغط للدخول')));
+      card.append(mid, h('i', 'hdot'));
+      card.addEventListener('click', () => { Sound.sfx('click'); closeModal('m-hist'); olEnterMatch(r); });
+      wrap.append(card);
+    });
+    box.prepend(wrap);
+  } catch (e) { /* offline: the history below still shows */ }
+}
 function renderHist() {
   const m = getMeta(), box = $('histBody'); box.innerHTML = '';
+  histLive(box);
   if (!m.hist.length) { box.appendChild(h('p', 'muted', T('لا توجد مباريات بعد. ابدأ أول مباراة!'))); return; }
   const DN = { easy: 'سهل', normal: 'متوسط', hard: 'صعب' };
   const wn = (e) => (e.wb != null ? T('روبوت {n}', { n: T(BOTN[e.wb]) }) : e.wd != null ? T('لاعب {n}', { n: e.wd }) : e.winner);
@@ -8152,7 +8188,7 @@ function netQuality() {
   if (NET.ema > 550) return 'mid';
   return 'good';
 }
-function netInMatch() { return !!((typeof LD !== 'undefined' && LD.id && LD.active && G && G.online) || (typeof CO !== 'undefined' && CO.id && CO.active && CG && CG.online)); }
+function netInMatch() { return !!((typeof LD !== 'undefined' && LD.id && LD.active && G && G.online && !$('s-game').hidden) || (typeof CO !== 'undefined' && CO.id && CO.active && CG && CG.online && !$('s-chess').hidden)); }
 function netTick() {
   const inM = netInMatch(), q = netQuality(), now = Date.now();
   document.querySelectorAll('.netw:not(.big)').forEach((n) => { n.hidden = !inM; n.dataset.q = q; n.setAttribute('aria-label', T('جودة الاتصال')); });
@@ -8170,7 +8206,7 @@ function netTick() {
   }
   if (NET.wasOff) {                                   // the connection is back: tell the server at once and read the match again
     NET.wasOff = false; NET.offAt = 0; ov.hidden = true; NET.lastHb = now;
-    olCall('rpc/heartbeat', {}).catch(() => {});
+    olCall('rpc/heartbeat', {}).catch(() => {}); olCall('rpc/match_ping', { p_match_id: LD.id || CO.id }).catch(() => {});
     if (LD.id) ldSync(true); else if (CO.id) coFetch(true);
     toast(T('عاد الاتصال'), 1800);
   }
@@ -8186,7 +8222,7 @@ function netTick() {
     return;
   }
   ov.hidden = true;
-  if (now - NET.lastHb > 10000) { NET.lastHb = now; olCall('rpc/heartbeat', {}).catch(() => {}); }   // a sign of life every 10 seconds during a match
+  if (now - NET.lastHb > 8000) { NET.lastHb = now; olCall('rpc/heartbeat', {}).catch(() => {}); olCall('rpc/match_ping', { p_match_id: LD.id || CO.id }).catch(() => {}); }   // a sign of life every 10 seconds during a match
   if (now - NET.lastClaim > 10000) {                  // if the other player has been gone for a minute, the match is ours
     NET.lastClaim = now;
     const id = LD.id || CO.id;
@@ -8291,7 +8327,7 @@ $('emoPanel').addEventListener('click', (ev) => {
   const id = LD.id || CO.id; if (!id) return;
   if (Date.now() - EMO.last < 3000) { toast(T('انتظر ثلاث ثوانٍ بين كل رمزين'), 1500); return; }
   EMO.last = Date.now(); $('emoPanel').hidden = true;
-  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; sentCard(T('تم الإرسال')); emoSide(b.dataset.e, T('أنت'), true); Sound.sfx('cemoji'); }).catch(() => {});
+  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; sentCard(T('تم الإرسال')); Sound.sfx('cemoji'); }).catch(() => {});
 });
 
 async function chatSendText() {
@@ -10531,6 +10567,7 @@ Object.assign(I18N.en,{"اسم المستخدم ولقب الأونلاين لا
 Object.assign(I18N.en,{"هذا اللقب مستخدم، فأصبح لقبك: ": "This nickname is already used, so yours became: "});
 Object.assign(I18N.en,{"جارٍ الاتصال بالخصم...": "Connecting to your opponent...", "انقطع اتصال خصمك، وننتظر عودته. إن لم يعد خلال دقيقة تفوز بالمباراة.": "Your opponent lost the connection and we are waiting. If they do not return within a minute you win."});
 Object.assign(I18N.en,{"الخصم غير متصل بالإنترنت": "The opponent is offline", "جارٍ الاتصال بالخصم... لديه 60 ثانية للعودة، وإلا تفوز بالمباراة.": "Connecting to the opponent... he has 60 seconds to come back, or you win the match."});
+Object.assign(I18N.en,{"مباراة جارية": "Live match", "لودو": "Ludo", "مع {n}": "With {n}", "اضغط للدخول": "Tap to enter"});
 Object.assign(I18N.fr, {"التعريف الكامل باللعبة": "Guide complet du jeu"});
 Object.assign(I18N.fr,{"جودة الاتصال": "Qualité de la connexion", "انقطع الاتصال بالإنترنت": "Connexion Internet perdue", "انتهت المهلة": "Temps écoulé", "عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.": "Reconnectez-vous pour continuer, sinon votre adversaire gagne.", "سنعرض نتيجة المباراة فور عودة الاتصال.": "Le résultat s'affichera dès le retour de la connexion.", "عاد الاتصال": "Connexion rétablie", "غاب خصمك أكثر من دقيقة، فزت بالمباراة": "Votre adversaire est absent depuis plus d'une minute. Vous avez gagné."});
 Object.assign(I18N.fr,{"رموز تعبيرية": "Émojis", "انتظر ثلاث ثوانٍ بين كل رمزين": "Attendez trois secondes entre deux émojis"});
@@ -10541,6 +10578,7 @@ Object.assign(I18N.fr,{"اسم المستخدم ولقب الأونلاين لا
 Object.assign(I18N.fr,{"هذا اللقب مستخدم، فأصبح لقبك: ": "Ce pseudo est déjà utilisé, le vôtre est devenu : "});
 Object.assign(I18N.fr,{"جارٍ الاتصال بالخصم...": "Connexion à l'adversaire...", "انقطع اتصال خصمك، وننتظر عودته. إن لم يعد خلال دقيقة تفوز بالمباراة.": "Votre adversaire a perdu la connexion. S'il ne revient pas dans la minute, vous gagnez."});
 Object.assign(I18N.fr,{"الخصم غير متصل بالإنترنت": "L'adversaire est hors ligne", "جارٍ الاتصال بالخصم... لديه 60 ثانية للعودة، وإلا تفوز بالمباراة.": "Connexion à l'adversaire... il a 60 secondes pour revenir, sinon vous gagnez la partie."});
+Object.assign(I18N.fr,{"مباراة جارية": "Partie en cours", "لودو": "Ludo", "مع {n}": "Avec {n}", "اضغط للدخول": "Touchez pour entrer"});
 if (LANG !== 'ar') relang();
 </script>
 <div id="verFloat" dir="ltr">v1.0.4.10</div>
