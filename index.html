@@ -8249,7 +8249,7 @@ function sentCard(text, rec) {
   const c = $('sentCard'); clearTimeout(EMO.sentT);
   c.className = 'sentcard' + (rec ? ' rec' : ''); c.innerHTML = rec ? '<i></i>' : SENT_CHECK; c.append(h('span', null, text)); c.hidden = false;
   const r = boardBox();
-  if (r) { const lud = !$('s-game').hidden; c.style.top = Math.round(document.querySelector(lud ? '#s-game .topbar' : '#s-chess .topbar').getBoundingClientRect().bottom + 20) + 'px'; c.style.bottom = 'auto'; }
+  if (r) { const lud = !$('s-game').hidden; c.style.top = Math.round((lud ? document.querySelector('#s-game .topbar').getBoundingClientRect().bottom + 20 : $('chTop').getBoundingClientRect().bottom + 12)) + 'px'; c.style.bottom = 'auto'; }
   c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
   if (!rec) EMO.sentT = setTimeout(() => { c.hidden = true; }, 1700);
 }
@@ -8331,7 +8331,7 @@ $('emoPanel').addEventListener('click', (ev) => {
   const id = LD.id || CO.id; if (!id) return;
   if (Date.now() - EMO.last < 3000) { toast(T('انتظر ثلاث ثوانٍ بين كل رمزين'), 1500); return; }
   EMO.last = Date.now(); $('emoPanel').hidden = true;
-  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; sentCard(T('تم الإرسال')); Sound.sfx('cemoji'); }).catch(() => {});
+  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; emoSide(b.dataset.e, '', true); sentCard(T('تم الإرسال')); Sound.sfx('cemoji'); }).catch(() => {});
 });
 
 async function chatSendText() {
