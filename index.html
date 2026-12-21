@@ -1483,6 +1483,12 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <li>في اللعب ضد الروبوت على الهاتف (لودو وشطرنج) يمكنك إرسال رمز تعبيري أو رسالة كتابية فيرد عليك الروبوت برمز تعبيري مناسب.</li>
 <li>عند عودة اللاعب أو الخصم إلى المباراة تظهر نافذة اتصال سريعة بأيقونة واي فاي خضراء ثم تكمل المباراة فوراً.</li>
 </ul>
+<h2>27) تصحيح الحدود</h2>
+<ul>
+<li>عند إنشاء حساب جديد: اسم الحساب ولقب الأونلاين وكلمة المرور، كل واحد منها حتى 20 حرفاً أو رقماً أو رمزاً.</li>
+<li>عند اللعب أونلاين مع الروبوتات، تردّ الروبوتات أيضاً على رمزك التعبيري أو رسالتك الكتابية.</li>
+<li>للإبلاغ عن أي مشكلة أمنية: Salahnejib123@gmail.com (ملف security.txt في المسار الرسمي).</li>
+</ul>
 </main></noscript>
 <!--/ml-text-->
 <div class="rnd-ov" id="rndVs" hidden role="dialog" aria-modal="true" aria-labelledby="rndVsTitle">
@@ -1542,7 +1548,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   <form id="loginForm" class="glass pad" autocomplete="off" style="display:flex;flex-direction:column;gap:14px" novalidate>
     <label class="f" for="inUser">اسم المستخدم<input id="inUser" type="text" maxlength="20" autocomplete="username" placeholder="مثال: نجم_الليل"></label>
     <label class="f" for="inPass">كلمة المرور<input id="inPass" type="password" maxlength="20" autocomplete="current-password" placeholder="4 أحرف على الأقل"></label>
-    <label class="f" for="loginNick">لقبك أونلاين (اختياري)<input id="loginNick" type="text" maxlength="18" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"></label>
+    <label class="f" for="loginNick">لقبك أونلاين (اختياري)<input id="loginNick" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"></label>
     <small id="loginNickInfo" class="muted" style="margin-top:-6px"></small>
     <div id="loginErr" class="err" role="alert"></div>
     <button class="btn primary" type="submit" id="btnLogin">دخول / إنشاء حساب</button>
@@ -8091,7 +8097,7 @@ async function doLogin(e) {
   } else {
     if (name.length > 20) { err.textContent = T('اسم الحساب الجديد يجب ألا يزيد على 20 حرفاً.'); Sound.sfx('err'); return; }
     if (pass.length > 20) { err.textContent = T('كلمة مرور الحساب الجديد يجب ألا تزيد على 20 حرفاً أو رقماً أو رمزاً.'); Sound.sfx('err'); return; }
-    if (nick.length > 18) { err.textContent = T('لقب الأونلاين يجب ألا يزيد على 18 حرفاً.'); $('loginNick').focus(); Sound.sfx('err'); return; }
+    if (nick.length > 20) { err.textContent = T('لقب الأونلاين يجب ألا يزيد على 20 حرفاً.'); $('loginNick').focus(); Sound.sfx('err'); return; }
     try { const lo = name.toLowerCase(); Object.keys(localStorage).forEach((k) => { if (/^gs_(wallet|stats|arcade)_/.test(k) && (k.endsWith('_' + name) || k.endsWith('_' + lo))) localStorage.removeItem(k); }); } catch (_) {}
     const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
     users[key] = { n: name, s: salt, h: await hashPass(pass, salt) };
@@ -8314,6 +8320,10 @@ function chatPaint() {
   $('chatMute').setAttribute('aria-pressed', String(!loc && chatMuted()));
 }
 // a game against a robot on this phone (Ludo or chess): where I sit and where the robots sit
+function onlineBots() {   // online Ludo with robots: the robot seats answer my emoji or message too
+  try { if (G && G.online && Array.isArray(G.seats) && LD.id) { const bots = []; G.seats.forEach((x, i) => { if (x && x.type === 'bot') bots.push(i); }); if (bots.length) return { me: LD.color, bots, ludo: true }; } } catch (e) { /* no robots */ }
+  return null;
+}
 function emoLocal() {
   try {
     if (netInMatch()) return null;
@@ -8329,8 +8339,8 @@ function emoLocal() {
   return null;
 }
 const BOT_REPLY = { '👍': ['👍', '🤝'], '😂': ['😂'], '😮': ['😮', '😂'], '😡': ['😮', '🤝'], '👏': ['🎉', '👍'], '⏱️': ['👍', '😮'], '🎉': ['👏', '🎉'], '🤝': ['🤝', '👍'] };
-function botReply(trigger) {
-  const l = EMO.loc; if (!l) return;
+function botReply(trigger, lOv) {
+  const l = lOv || EMO.loc; if (!l) return;
   let pool = BOT_REPLY[trigger];
   if (!pool) {
     const t = String(trigger).toLowerCase();
@@ -8338,7 +8348,7 @@ function botReply(trigger) {
   }
   const e = pool[Math.floor(Math.random() * pool.length)], seat = l.bots[Math.floor(Math.random() * l.bots.length)];
   setTimeout(() => {
-    if (EMO.loc !== l && !emoLocal()) return;
+    if (!lOv && EMO.loc !== l && !emoLocal()) return;
     let who = ''; try { who = l.ludo ? pname(seat) : chName(seat); } catch (_) { /* the name is optional */ }
     emoSide(e, who, false, seat); Sound.sfx('cemoji');
   }, 900 + Math.random() * 700);
@@ -8385,7 +8395,7 @@ $('emoPanel').addEventListener('click', (ev) => {
   if (Date.now() - EMO.last < 3000) { toast(T('انتظر ثلاث ثوانٍ بين كل رمزين'), 1500); return; }
   EMO.last = Date.now(); $('emoPanel').hidden = true;
   if (!id) { emoSide(b.dataset.e, '', true, EMO.loc.me); Sound.sfx('cemoji'); botReply(b.dataset.e); return; }
-  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; emoSide(b.dataset.e, '', true); sentCard(T('تم الإرسال')); Sound.sfx('cemoji'); }).catch(() => {});
+  olCall('rpc/send_emote', { p_match_id: id, p_emoji: b.dataset.e }).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; emoSide(b.dataset.e, '', true); sentCard(T('تم الإرسال')); Sound.sfx('cemoji'); const ob = onlineBots(); if (ob) botReply(b.dataset.e, ob); }).catch(() => {});
 });
 
 async function chatSendText() {
@@ -8398,7 +8408,7 @@ async function chatSendText() {
     const r = await olCall('rpc/send_chat', { p_match_id: id, p_kind: 't', p_body: t });
     const ok = Array.isArray(r) ? Object.values(r[0] || {})[0] : r;
     if (ok === false) { toast(T('لم تُرسل الرسالة. لا تضع روابط أو أرقاماً طويلة.'), 2400); return; }
-    sentCard(T('تم الإرسال')); Sound.sfx('cmsg');
+    sentCard(T('تم الإرسال')); Sound.sfx('cmsg'); const ob = onlineBots(); if (ob) botReply(t, ob);
   } catch (e) { toast(olErrText(e), 2000); }
 }
 $('chatSend').addEventListener('click', () => { Sound.sfx('click'); chatSendText(); });
@@ -10630,7 +10640,7 @@ Object.assign(I18N.en,{"الخصم غير متصل بالإنترنت": "The opp
 Object.assign(I18N.en,{"مباراة جارية": "Live match", "لودو": "Ludo", "مع {n}": "With {n}", "اضغط للدخول": "Tap to enter"});
 Object.assign(I18N.en,{'تمت عودة الخصم':'Your opponent is back','جارٍ الاتصال بالخصم...':'Connecting to your opponent...','جرى الاتصال بالخصم':'Connected to your opponent','ندخل المباراة الآن...':'Entering the match now...'});
 Object.assign(I18N.en,{'تم الاتصال بالإنترنت':'Back online'});
-Object.assign(I18N.en,{"اسم الحساب حتى 20 حرفاً، ولقب الأونلاين حتى 18 حرفاً، وكلمة المرور حتى 20 حرفاً أو رقماً أو رمزاً عند إنشاء حساب جديد، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.": "Account name up to 20 characters, online nickname up to 18, and password up to 20 letters, digits or symbols when creating a new account. Owners of older accounts can still sign in as before.", "كلمة المرور في الحساب الجديد وعند تغييرها تصل إلى 20 حرفاً أو رقماً أو رمزاً، واسم الحساب حتى 20 حرفاً، ولقب الأونلاين حتى 18 حرفاً.": "A new account's password, and a changed one, can be up to 20 letters, digits or symbols; the account name up to 20 characters and the online nickname up to 18.", "اسم الحساب الجديد يجب ألا يزيد على 20 حرفاً.": "The new account name must not be longer than 20 characters.", "لقب الأونلاين يجب ألا يزيد على 18 حرفاً.": "The online nickname must not be longer than 18 characters.", "اسم المستخدم يجب أن يكون من 3 إلى 20 حرفاً دون رموز خاصة.": "The username must be 3 to 20 characters with no special symbols.", "6 إلى 20 حرفاً أو رقماً أو رمزاً": "6 to 20 letters, digits or symbols", "كلمة مرور الحساب الجديد يجب ألا تزيد على 20 حرفاً أو رقماً أو رمزاً.": "The new account password must not be longer than 20 letters, digits or symbols.", "كلمة المرور يجب ألا تزيد على 20 حرفاً أو رقماً أو رمزاً.": "The password must not be longer than 20 letters, digits or symbols."});
+Object.assign(I18N.en,{"اسم الحساب حتى 20 حرفاً، ولقب الأونلاين حتى 20 حرفاً، وكلمة المرور حتى 20 حرفاً أو رقماً أو رمزاً عند إنشاء حساب جديد، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.": "Account name up to 20 characters, online nickname up to 20, and password up to 20 letters, digits or symbols when creating a new account. Owners of older accounts can still sign in as before.", "كلمة المرور في الحساب الجديد وعند تغييرها تصل إلى 20 حرفاً أو رقماً أو رمزاً، واسم الحساب حتى 20 حرفاً، ولقب الأونلاين حتى 20 حرفاً.": "A new account's password, and a changed one, can be up to 20 letters, digits or symbols; the account name up to 20 characters and the online nickname up to 20.", "اسم الحساب الجديد يجب ألا يزيد على 20 حرفاً.": "The new account name must not be longer than 20 characters.", "لقب الأونلاين يجب ألا يزيد على 20 حرفاً.": "The online nickname must not be longer than 20 characters.", "اسم المستخدم يجب أن يكون من 3 إلى 20 حرفاً دون رموز خاصة.": "The username must be 3 to 20 characters with no special symbols.", "6 إلى 20 حرفاً أو رقماً أو رمزاً": "6 to 20 letters, digits or symbols", "كلمة مرور الحساب الجديد يجب ألا تزيد على 20 حرفاً أو رقماً أو رمزاً.": "The new account password must not be longer than 20 letters, digits or symbols.", "كلمة المرور يجب ألا تزيد على 20 حرفاً أو رقماً أو رمزاً.": "The password must not be longer than 20 letters, digits or symbols."});
 Object.assign(I18N.en,{'منافس عشوائي':'Random opponent'});
 Object.assign(I18N.fr, {"التعريف الكامل باللعبة": "Guide complet du jeu"});
 Object.assign(I18N.fr,{"جودة الاتصال": "Qualité de la connexion", "انقطع الاتصال بالإنترنت": "Connexion Internet perdue", "انتهت المهلة": "Temps écoulé", "عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.": "Reconnectez-vous pour continuer, sinon votre adversaire gagne.", "سنعرض نتيجة المباراة فور عودة الاتصال.": "Le résultat s'affichera dès le retour de la connexion.", "عاد الاتصال": "Connexion rétablie", "غاب خصمك أكثر من دقيقة، فزت بالمباراة": "Votre adversaire est absent depuis plus d'une minute. Vous avez gagné."});
@@ -10645,7 +10655,7 @@ Object.assign(I18N.fr,{"الخصم غير متصل بالإنترنت": "L'adver
 Object.assign(I18N.fr,{"مباراة جارية": "Partie en cours", "لودو": "Ludo", "مع {n}": "Avec {n}", "اضغط للدخول": "Touchez pour entrer"});
 Object.assign(I18N.fr,{'تمت عودة الخصم':'Votre adversaire est de retour','جارٍ الاتصال بالخصم...':'Connexion à votre adversaire...','جرى الاتصال بالخصم':'Connecté à votre adversaire','ندخل المباراة الآن...':'Entrée dans la partie...'});
 Object.assign(I18N.fr,{'تم الاتصال بالإنترنت':'De nouveau en ligne'});
-Object.assign(I18N.fr,{"اسم الحساب حتى 20 حرفاً، ولقب الأونلاين حتى 18 حرفاً، وكلمة المرور حتى 20 حرفاً أو رقماً أو رمزاً عند إنشاء حساب جديد، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.": "Nom de compte jusqu'à 20 caractères, pseudo en ligne jusqu'à 18, mot de passe jusqu'à 20 lettres, chiffres ou symboles pour un nouveau compte. Les anciens comptes se connectent comme avant.", "كلمة المرور في الحساب الجديد وعند تغييرها تصل إلى 20 حرفاً أو رقماً أو رمزاً، واسم الحساب حتى 20 حرفاً، ولقب الأونلاين حتى 18 حرفاً.": "Le mot de passe d'un nouveau compte, ou modifié, peut aller jusqu'à 20 lettres, chiffres ou symboles ; le nom de compte jusqu'à 20 caractères et le pseudo en ligne jusqu'à 18.", "اسم الحساب الجديد يجب ألا يزيد على 20 حرفاً.": "Le nom du nouveau compte ne doit pas dépasser 20 caractères.", "لقب الأونلاين يجب ألا يزيد على 18 حرفاً.": "Le pseudo en ligne ne doit pas dépasser 18 caractères.", "اسم المستخدم يجب أن يكون من 3 إلى 20 حرفاً دون رموز خاصة.": "Le nom d'utilisateur doit comporter de 3 à 20 caractères, sans symboles spéciaux.", "6 إلى 20 حرفاً أو رقماً أو رمزاً": "6 à 20 lettres, chiffres ou symboles", "كلمة مرور الحساب الجديد يجب ألا تزيد على 20 حرفاً أو رقماً أو رمزاً.": "Le mot de passe du nouveau compte ne doit pas dépasser 20 lettres, chiffres ou symboles.", "كلمة المرور يجب ألا تزيد على 20 حرفاً أو رقماً أو رمزاً.": "Le mot de passe ne doit pas dépasser 20 lettres, chiffres ou symboles."});
+Object.assign(I18N.fr,{"اسم الحساب حتى 20 حرفاً، ولقب الأونلاين حتى 20 حرفاً، وكلمة المرور حتى 20 حرفاً أو رقماً أو رمزاً عند إنشاء حساب جديد، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.": "Nom de compte jusqu'à 20 caractères, pseudo en ligne jusqu'à 20, mot de passe jusqu'à 20 lettres, chiffres ou symboles pour un nouveau compte. Les anciens comptes se connectent comme avant.", "كلمة المرور في الحساب الجديد وعند تغييرها تصل إلى 20 حرفاً أو رقماً أو رمزاً، واسم الحساب حتى 20 حرفاً، ولقب الأونلاين حتى 20 حرفاً.": "Le mot de passe d'un nouveau compte, ou modifié, peut aller jusqu'à 20 lettres, chiffres ou symboles ; le nom de compte jusqu'à 20 caractères et le pseudo en ligne jusqu'à 20.", "اسم الحساب الجديد يجب ألا يزيد على 20 حرفاً.": "Le nom du nouveau compte ne doit pas dépasser 20 caractères.", "لقب الأونلاين يجب ألا يزيد على 20 حرفاً.": "Le pseudo en ligne ne doit pas dépasser 20 caractères.", "اسم المستخدم يجب أن يكون من 3 إلى 20 حرفاً دون رموز خاصة.": "Le nom d'utilisateur doit comporter de 3 à 20 caractères, sans symboles spéciaux.", "6 إلى 20 حرفاً أو رقماً أو رمزاً": "6 à 20 lettres, chiffres ou symboles", "كلمة مرور الحساب الجديد يجب ألا تزيد على 20 حرفاً أو رقماً أو رمزاً.": "Le mot de passe du nouveau compte ne doit pas dépasser 20 lettres, chiffres ou symboles.", "كلمة المرور يجب ألا تزيد على 20 حرفاً أو رقماً أو رمزاً.": "Le mot de passe ne doit pas dépasser 20 lettres, chiffres ou symboles."});
 Object.assign(I18N.fr,{'منافس عشوائي':'Adversaire aléatoire'});
 if (LANG !== 'ar') relang();
 </script>
