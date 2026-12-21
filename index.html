@@ -8223,7 +8223,7 @@ function netTick() {
     NET.wasOff = false; NET.offAt = 0; ov.hidden = true; NET.lastHb = now;
     olCall('rpc/heartbeat', {}).catch(() => {}); olCall('rpc/match_ping', { p_match_id: LD.id || CO.id }).catch(() => {});
     if (LD.id) ldSync(true); else if (CO.id) coFetch(true);
-    toast(T('عاد الاتصال'), 1800);
+    netShow(T('تم الاتصال بالإنترنت'), T('ندخل المباراة الآن...'), 1500);
   }
   if (now - (NET.oppAt || 0) > (NET.opGone ? 800 : 2000)) {                  // is the other player still there? (his last sign of life, in seconds)
     NET.oppAt = now; const mid = LD.id || CO.id;
@@ -10588,6 +10588,7 @@ Object.assign(I18N.en,{"جارٍ الاتصال بالخصم...": "Connecting to
 Object.assign(I18N.en,{"الخصم غير متصل بالإنترنت": "The opponent is offline", "جارٍ الاتصال بالخصم... لديه 60 ثانية للعودة، وإلا تفوز بالمباراة.": "Connecting to the opponent... he has 60 seconds to come back, or you win the match."});
 Object.assign(I18N.en,{"مباراة جارية": "Live match", "لودو": "Ludo", "مع {n}": "With {n}", "اضغط للدخول": "Tap to enter"});
 Object.assign(I18N.en,{'تمت عودة الخصم':'Your opponent is back','جارٍ الاتصال بالخصم...':'Connecting to your opponent...','جرى الاتصال بالخصم':'Connected to your opponent','ندخل المباراة الآن...':'Entering the match now...'});
+Object.assign(I18N.en,{'تم الاتصال بالإنترنت':'Back online'});
 Object.assign(I18N.fr, {"التعريف الكامل باللعبة": "Guide complet du jeu"});
 Object.assign(I18N.fr,{"جودة الاتصال": "Qualité de la connexion", "انقطع الاتصال بالإنترنت": "Connexion Internet perdue", "انتهت المهلة": "Temps écoulé", "عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.": "Reconnectez-vous pour continuer, sinon votre adversaire gagne.", "سنعرض نتيجة المباراة فور عودة الاتصال.": "Le résultat s'affichera dès le retour de la connexion.", "عاد الاتصال": "Connexion rétablie", "غاب خصمك أكثر من دقيقة، فزت بالمباراة": "Votre adversaire est absent depuis plus d'une minute. Vous avez gagné."});
 Object.assign(I18N.fr,{"رموز تعبيرية": "Émojis", "انتظر ثلاث ثوانٍ بين كل رمزين": "Attendez trois secondes entre deux émojis"});
@@ -10600,6 +10601,7 @@ Object.assign(I18N.fr,{"جارٍ الاتصال بالخصم...": "Connexion à 
 Object.assign(I18N.fr,{"الخصم غير متصل بالإنترنت": "L'adversaire est hors ligne", "جارٍ الاتصال بالخصم... لديه 60 ثانية للعودة، وإلا تفوز بالمباراة.": "Connexion à l'adversaire... il a 60 secondes pour revenir, sinon vous gagnez la partie."});
 Object.assign(I18N.fr,{"مباراة جارية": "Partie en cours", "لودو": "Ludo", "مع {n}": "Avec {n}", "اضغط للدخول": "Touchez pour entrer"});
 Object.assign(I18N.fr,{'تمت عودة الخصم':'Votre adversaire est de retour','جارٍ الاتصال بالخصم...':'Connexion à votre adversaire...','جرى الاتصال بالخصم':'Connecté à votre adversaire','ندخل المباراة الآن...':'Entrée dans la partie...'});
+Object.assign(I18N.fr,{'تم الاتصال بالإنترنت':'De nouveau en ligne'});
 if (LANG !== 'ar') relang();
 </script>
 <div id="verFloat" dir="ltr">v1.0.4.10</div>
