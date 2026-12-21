@@ -1106,13 +1106,14 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .netw[data-q=off] path,.netw[data-q=off] circle{animation:none;opacity:1}
 .netw[data-q=off] .sl{display:block}
 .netw.big{width:78px;height:70px;border-radius:24px}
-.netov{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:rgba(5,8,20,.72);backdrop-filter:blur(6px);padding:18px}
+.netov{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:rgba(5,8,20,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:18px}
 .netov[hidden]{display:none}
 .netcard{max-width:340px;width:100%;text-align:center;padding:22px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(40,46,84,.96),rgba(20,24,52,.96));border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.55);color:#fff}
 .netcard h3{margin:12px 0 6px;font-size:1.15rem}
 .netcard p{margin:0 0 10px;opacity:.85;font-size:.95rem;line-height:1.6}
 .netcount{font-size:2.6rem;font-weight:800;color:#ffc21a;text-shadow:0 0 18px rgba(255,194,26,.5)}
 .netcount.low{color:#ff4d5e}
+.netcount[hidden]{display:none}
 
 .emobtn{font-size:1.1rem;padding:4px 9px;line-height:1}
 .emobtn[hidden]{display:none}
@@ -1216,7 +1217,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <ul>
 <li><b>دخول / إنشاء حساب:</b> اكتب اسم المستخدم وكلمة المرور، وإن شئت لقباً يظهر لأصدقائك أونلاين (اختياري)، ثم اضغط «دخول / إنشاء حساب». إن كان الاسم جديداً يُنشأ لك حساب، وإن كان موجوداً تدخل إليه.</li>
 <li><b>الدخول كضيف (Guest Mode):</b> تلعب بلا حساب. اللعب المحلي بلا حساب لا يرسل أي معلومات إلى الخادم.</li>
-<li><b>حدود الأحرف للحساب الجديد:</b> اسم المستخدم ولقب الأونلاين لا يزيد كل منهما على 10 أحرف، وكلمة المرور تصل إلى 20 حرفاً أو رقماً، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.</li>
+<li><b>حدود الأحرف للحساب الجديد:</b> اسم المستخدم وكلمة المرور ولقب الأونلاين لا تزيد كل منها على 10 أحرف عند إنشاء حساب جديد، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.</li>
 <li><b>الحساب الأونلاين:</b> من سجّل دخوله في اللعبة يدخل الأونلاين مباشرة، ويُنشأ له حسابه الأونلاين تلقائياً.</li>
 <li><b>من الإعدادات ← الحساب:</b> تغيير كلمة السر، تسجيل الخروج، حذف الحساب، مسح الإحصائيات وسجل المباريات (لا يمس عملاتك ولا القطع التي اشتريتها)، واستعادة الإعدادات الافتراضية.</li>
 </ul>
@@ -1456,6 +1457,12 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <li><b>كتم وإبلاغ:</b> زر لكتم الخصم وزر للإبلاغ عنه، لتبقى المباراة ممتعة ومحترمة.</li>
 <li><b>مؤشر جودة الاتصال:</b> أيقونة واي فاي أنيقة تتحرك بسرعة الاتصال وتتلوّن بالأخضر للجيد والأصفر للعادي والأحمر للضعيف والأسود عند انقطاع الإنترنت.</li>
 <li><b>مهلة دقيقة كاملة:</b> إذا انقطع الإنترنت عن لاعب يملك دقيقة للعودة وإكمال مباراته من حيث توقف.</li>
+</ul>
+<h2>24) متابعة اتصال المباراة الأونلاين</h2>
+<ul>
+<li><b>إشعار بحالة الخصم:</b> إذا انقطع اتصال الخصم تظهر لك نافذة هادئة في الوسط فوق لعبة ضبابية قليلاً تخبرك أنه غير متصل ولديه 60 ثانية للعودة، فإن لم يعد تفوز بالمباراة.</li>
+<li><b>نافذة انقطاعك أنت:</b> إن انقطع إنترنتك تظهر لك نافذة مماثلة بعدّاد دقيقة كاملة للعودة وإكمال مباراتك.</li>
+<li><b>تأكيد الإرسال:</b> عند إرسال رسالة أو رمز تعبيري أو رسالة صوتية تظهر بطاقة «تم الإرسال» أنيقة لحظة ثم تختفي، في اللودو والشطرنج.</li>
 </ul>
 </main></noscript>
 <!--/ml-text-->
@@ -8155,7 +8162,7 @@ function netTick() {
   if (q === 'off') {
     if (!NET.offAt) NET.offAt = Math.max(NET.lastOk, now - 4500);
     const left = Math.max(0, Math.ceil((NET.MAX - (now - NET.offAt)) / 1000));
-    ov.hidden = false; NET.wasOff = true;
+    ov.hidden = false; NET.wasOff = true; ov.querySelector('.netw.big').dataset.q = 'off'; $('netN').hidden = false;
     $('netN').textContent = String(left); $('netN').classList.toggle('low', left <= 10);
     $('netT').textContent = left > 0 ? T('انقطع الاتصال بالإنترنت') : T('انتهت المهلة');
     $('netP').textContent = left > 0 ? T('عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.') : T('سنعرض نتيجة المباراة فور عودة الاتصال.');
@@ -8167,6 +8174,18 @@ function netTick() {
     if (LD.id) ldSync(true); else if (CO.id) coFetch(true);
     toast(T('عاد الاتصال'), 1800);
   }
+  if (now - (NET.oppAt || 0) > 4000) {                  // is the other player still there? (his last sign of life, in seconds)
+    NET.oppAt = now; const mid = LD.id || CO.id;
+    if (mid) olCall('rpc/opp_seen', { p_match_id: mid }).then((r) => { const a = r && r[0] ? Number(Object.values(r[0])[0]) : 0; NET.oppAgo = isNaN(a) ? 0 : a; NET.oppTs = Date.now(); }).catch(() => {});
+  }
+  const oppAgo = (NET.oppAgo || 0) + (now - (NET.oppTs || now)) / 1000;
+  if (oppAgo > 20) {                                    // the opponent lost the connection: a centred window over the blurred game
+    ov.hidden = false; ov.querySelector('.netw.big').dataset.q = 'mid'; $('netN').hidden = true;   // no counter here: he is told the other player has a minute
+    $('netT').textContent = T('الخصم غير متصل بالإنترنت');
+    $('netP').textContent = T('جارٍ الاتصال بالخصم... لديه 60 ثانية للعودة، وإلا تفوز بالمباراة.');
+    return;
+  }
+  ov.hidden = true;
   if (now - NET.lastHb > 10000) { NET.lastHb = now; olCall('rpc/heartbeat', {}).catch(() => {}); }   // a sign of life every 10 seconds during a match
   if (now - NET.lastClaim > 10000) {                  // if the other player has been gone for a minute, the match is ours
     NET.lastClaim = now;
@@ -8190,7 +8209,7 @@ function sentCard(text, rec) {
   const c = $('sentCard'); clearTimeout(EMO.sentT);
   c.className = 'sentcard' + (rec ? ' rec' : ''); c.innerHTML = rec ? '<i></i>' : SENT_CHECK; c.append(h('span', null, text)); c.hidden = false;
   const r = boardBox();
-  if (r) { const lud = !$('s-game').hidden; c.style.top = Math.round(lud ? (document.querySelector('#s-game .topbar').getBoundingClientRect().bottom + 20) : r.bottom + 14) + 'px'; c.style.bottom = 'auto'; }
+  if (r) { const lud = !$('s-game').hidden; c.style.top = Math.round(document.querySelector(lud ? '#s-game .topbar' : '#s-chess .topbar').getBoundingClientRect().bottom + 20) + 'px'; c.style.bottom = 'auto'; }
   c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
   if (!rec) EMO.sentT = setTimeout(() => { c.hidden = true; }, 1700);
 }
@@ -8317,7 +8336,7 @@ async function micStart() {
     };
     fr.readAsDataURL(new Blob(chunks, { type: rec.mimeType || mt || 'audio/webm' }));
   };
-  rec.start(); EMO.recStop = setTimeout(micStop, 8000); sentCard(T('جارٍ التسجيل... اترك الزر للإرسال'), true);
+  rec.start(); EMO.recStop = setTimeout(micStop, 8000);
 }
 function micStop() { if (EMO.rec && EMO.rec.state === 'recording') EMO.rec.stop(); }
 const mic = $('chatMic');
@@ -10510,6 +10529,8 @@ Object.assign(I18N.en,{"الدردشة داخل المباراة:": "In-match ch
 Object.assign(I18N.en,{"تم الإرسال": "Sent", "جارٍ التسجيل... اترك الزر للإرسال": "Recording... release to send", "اضغط للسماع": "Tap to listen"});
 Object.assign(I18N.en,{"اسم المستخدم ولقب الأونلاين لا يزيد كل منهما على 10 أحرف، وكلمة المرور تصل إلى 20 حرفاً أو رقماً، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.": "Username and online nickname are up to 10 characters each; the password can be up to 20 letters or digits. Existing accounts keep signing in as before."});
 Object.assign(I18N.en,{"هذا اللقب مستخدم، فأصبح لقبك: ": "This nickname is already used, so yours became: "});
+Object.assign(I18N.en,{"جارٍ الاتصال بالخصم...": "Connecting to your opponent...", "انقطع اتصال خصمك، وننتظر عودته. إن لم يعد خلال دقيقة تفوز بالمباراة.": "Your opponent lost the connection and we are waiting. If they do not return within a minute you win."});
+Object.assign(I18N.en,{"الخصم غير متصل بالإنترنت": "The opponent is offline", "جارٍ الاتصال بالخصم... لديه 60 ثانية للعودة، وإلا تفوز بالمباراة.": "Connecting to the opponent... he has 60 seconds to come back, or you win the match."});
 Object.assign(I18N.fr, {"التعريف الكامل باللعبة": "Guide complet du jeu"});
 Object.assign(I18N.fr,{"جودة الاتصال": "Qualité de la connexion", "انقطع الاتصال بالإنترنت": "Connexion Internet perdue", "انتهت المهلة": "Temps écoulé", "عد إلى الإنترنت لتكمل مباراتك، وإلا يفوز خصمك.": "Reconnectez-vous pour continuer, sinon votre adversaire gagne.", "سنعرض نتيجة المباراة فور عودة الاتصال.": "Le résultat s'affichera dès le retour de la connexion.", "عاد الاتصال": "Connexion rétablie", "غاب خصمك أكثر من دقيقة، فزت بالمباراة": "Votre adversaire est absent depuis plus d'une minute. Vous avez gagné."});
 Object.assign(I18N.fr,{"رموز تعبيرية": "Émojis", "انتظر ثلاث ثوانٍ بين كل رمزين": "Attendez trois secondes entre deux émojis"});
@@ -10518,6 +10539,8 @@ Object.assign(I18N.fr,{"الدردشة داخل المباراة:": "Discussion 
 Object.assign(I18N.fr,{"تم الإرسال": "Envoyé", "جارٍ التسجيل... اترك الزر للإرسال": "Enregistrement... relâchez pour envoyer", "اضغط للسماع": "Touchez pour écouter"});
 Object.assign(I18N.fr,{"اسم المستخدم ولقب الأونلاين لا يزيد كل منهما على 10 أحرف، وكلمة المرور تصل إلى 20 حرفاً أو رقماً، ويبقى أصحاب الحسابات القديمة قادرين على الدخول كما كانوا.": "Le nom d'utilisateur et le pseudo en ligne comptent jusqu'à 10 caractères ; le mot de passe peut aller jusqu'à 20 lettres ou chiffres. Les anciens comptes se connectent comme avant."});
 Object.assign(I18N.fr,{"هذا اللقب مستخدم، فأصبح لقبك: ": "Ce pseudo est déjà utilisé, le vôtre est devenu : "});
+Object.assign(I18N.fr,{"جارٍ الاتصال بالخصم...": "Connexion à l'adversaire...", "انقطع اتصال خصمك، وننتظر عودته. إن لم يعد خلال دقيقة تفوز بالمباراة.": "Votre adversaire a perdu la connexion. S'il ne revient pas dans la minute, vous gagnez."});
+Object.assign(I18N.fr,{"الخصم غير متصل بالإنترنت": "L'adversaire est hors ligne", "جارٍ الاتصال بالخصم... لديه 60 ثانية للعودة، وإلا تفوز بالمباراة.": "Connexion à l'adversaire... il a 60 secondes pour revenir, sinon vous gagnez la partie."});
 if (LANG !== 'ar') relang();
 </script>
 <div id="verFloat" dir="ltr">v1.0.4.10</div>
