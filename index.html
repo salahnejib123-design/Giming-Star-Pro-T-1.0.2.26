@@ -8416,9 +8416,9 @@ $('emoPanel').addEventListener('click', (ev) => {
   const id = EMO.loc ? null : (LD.id || CO.id); if (!id && !EMO.loc) return;
   if (Date.now() - EMO.last < 3000) { toast(T('انتظر ثلاث ثوانٍ بين كل رمزين'), 1500); return; }
   EMO.last = Date.now(); $('emoPanel').hidden = true;
-  if (!id) { emoSide(b.dataset.e, '', true, EMO.loc.me); Sound.sfx('cemoji'); botReply(b.dataset.e); return; }
+  if (!id) { emoSide(b.dataset.e, '', true, EMO.loc.me); botReply(b.dataset.e); return; }
   const sendEm = (em) => olCall('rpc/send_emote', { p_match_id: id, p_emoji: em }), isNo = (ok) => ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false);
-  sendEm(b.dataset.e).then((ok) => (isNo(ok) && /\uFE0F/.test(b.dataset.e)) ? sendEm(b.dataset.e.replace(/\uFE0F/g, '')) : ok).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; emoSide(b.dataset.e, '', true); sentCard(T('تم الإرسال')); Sound.sfx('cemoji'); const ob = onlineBots(); if (ob) botReply(b.dataset.e, ob); }).catch(() => {});
+  sendEm(b.dataset.e).then((ok) => (isNo(ok) && /\uFE0F/.test(b.dataset.e)) ? sendEm(b.dataset.e.replace(/\uFE0F/g, '')) : ok).then((ok) => { if (ok === false || (Array.isArray(ok) && ok[0] && Object.values(ok[0])[0] === false)) return; emoSide(b.dataset.e, '', true); sentCard(T('تم الإرسال')); const ob = onlineBots(); if (ob) botReply(b.dataset.e, ob); }).catch(() => {});
 });
 
 async function chatSendText() {
@@ -8426,12 +8426,12 @@ async function chatSendText() {
   if (!t || (!id && !EMO.loc)) return;
   if (Date.now() - (EMO.lastT || 0) < 2000) { toast(T('انتظر ثانيتين بين كل رسالتين'), 1400); return; }
   EMO.lastT = Date.now(); inp.value = '';
-  if (!id) { sentCard(T('تم الإرسال')); Sound.sfx('cmsg'); botReply(t); return; }
+  if (!id) { sentCard(T('تم الإرسال')); botReply(t); return; }
   try {
     const r = await olCall('rpc/send_chat', { p_match_id: id, p_kind: 't', p_body: t });
     const ok = Array.isArray(r) ? Object.values(r[0] || {})[0] : r;
     if (ok === false) { toast(T('لم تُرسل الرسالة. لا تضع روابط أو أرقاماً طويلة.'), 2400); return; }
-    sentCard(T('تم الإرسال')); Sound.sfx('cmsg'); const ob = onlineBots(); if (ob) botReply(t, ob);
+    sentCard(T('تم الإرسال')); const ob = onlineBots(); if (ob) botReply(t, ob);
   } catch (e) { toast(olErrText(e), 2000); }
 }
 $('chatSend').addEventListener('click', () => { Sound.sfx('click'); chatSendText(); });
@@ -8459,7 +8459,7 @@ async function micStart() {
       EMO.lastV = Date.now();
       olCall('rpc/send_chat', { p_match_id: id, p_kind: 'v', p_body: String(fr.result) }).then((r) => {
         const ok = Array.isArray(r) ? Object.values(r[0] || {})[0] : r;
-        if (ok === false) toast(T('لم تُرسل الرسالة الصوتية'), 1800); else { sentCard(T('تم الإرسال')); Sound.sfx('cvoice'); }
+        if (ok === false) toast(T('لم تُرسل الرسالة الصوتية'), 1800); else { sentCard(T('تم الإرسال')); }
       }).catch((e) => toast(olErrText(e), 2000));
     };
     fr.readAsDataURL(new Blob(chunks, { type: rec.mimeType || mt || 'audio/webm' }));
