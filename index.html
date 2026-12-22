@@ -84,6 +84,7 @@ html.force-land body{position:fixed;top:0;left:50%;transform:translateX(-50%);he
 .rnd-pl b{max-width:100%;overflow-wrap:anywhere}
 .rnd-av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:#fff;background:linear-gradient(135deg,#7c5cff,#2b7de9)}
 .rnd-x{align-self:center;font-size:1rem;opacity:.7}
+#btnFsToggle,.sw-row:has([data-tg="fsAuto"]){display:none!important}
 </style>
 <style>
 /* Layout: bright blue stage with slow sunburst rays, glossy candy buttons, deep-blue panels.
@@ -2509,7 +2510,8 @@ const store = {
 let TIMESCALE = 1;
 const VIBE = { dice: [14], six: [30, 30, 30], capture: [45, 30, 70], home: [35], win: [80, 40, 80, 40, 140], swap: [25, 25, 25] };
 function vib(name) { try { if (settings.vibrate && VIBE[name] && navigator.vibrate) navigator.vibrate(VIBE[name]); } catch (e) { /* unsupported */ } }
-const settings = Object.assign({ music: true, musicVol: 0.6, sfx: true, sfxVol: 1, confirm: false, speed: 'normal', table: true, theme: 'night', textSize: 'normal', vibrate: true, autoMove: true, showPath: true, effects: true, turnTimer: 'off', autoPause: true, keepAwake: true, lang: 'en', chessTheme: 'classic', chessHints: true, musicStyle: 'calm', fsAuto: false, bigButtons: false, reduceMotion: false }, store.get('gs_settings', {}));
+const settings = Object.assign({ music: true, musicVol: 0.6, sfx: true, sfxVol: 1, confirm: false, speed: 'normal', table: true, theme: 'night', textSize: 'normal', vibrate: true, autoMove: true, showPath: true, effects: true, turnTimer: 'off', autoPause: true, keepAwake: true, lang: 'en', chessTheme: 'classic', chessHints: true, musicStyle: 'calm', fsAuto: true, bigButtons: false, reduceMotion: false }, store.get('gs_settings', {}));
+settings.fsAuto = true;   // the game always runs full screen: the phone bars only appear over it when you swipe from the edge
 const saveSettings = () => store.set('gs_settings', settings);
 /* v1.9: one-tap play, no confirmation questions */
 if ((settings.ver || 0) < 3) { settings.confirm = false; settings.autoMove = true; settings.ver = 3; saveSettings(); }
@@ -4288,7 +4290,7 @@ armBtn('btnResetStats', 'stats', 'مسح إحصائياتي وسجل المبا�
   store.del(statsKey()); store.del(metaKey()); renderLevel(); updateBadges(); toast(T('تم مسح الإحصائيات وسجل المباريات'));
 });
 armBtn('btnResetSet', 'set', 'استعادة الإعدادات الافتراضية', 'اضغط مرة أخرى للتأكيد', () => {
-  Object.assign(settings, { music: true, musicVol: 0.6, sfx: true, sfxVol: 1, confirm: false, speed: 'normal', theme: 'night', textSize: 'normal', vibrate: true, autoMove: true, showPath: true, effects: true, turnTimer: 'off', autoPause: true, keepAwake: true, musicStyle: 'calm', fsAuto: false, bigButtons: false, reduceMotion: false });
+  Object.assign(settings, { music: true, musicVol: 0.6, sfx: true, sfxVol: 1, confirm: false, speed: 'normal', theme: 'night', textSize: 'normal', vibrate: true, autoMove: true, showPath: true, effects: true, turnTimer: 'off', autoPause: true, keepAwake: true, musicStyle: 'calm', fsAuto: true, bigButtons: false, reduceMotion: false });
   applySettings(); applyTheme(); if (G) refresh(); toast(T('تمت استعادة الإعدادات الافتراضية'));
 });
 
