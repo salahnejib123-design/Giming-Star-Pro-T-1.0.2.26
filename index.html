@@ -369,7 +369,10 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 @keyframes fresh{0%{transform:scale(.4)}100%{transform:scale(1)}}
 @keyframes turnp{50%{stroke-width:.2}}
 @keyframes cardp{50%{stroke-width:.24}}
-@keyframes tumble{0%{transform:rotate(0) scale(1)}35%{transform:rotate(330deg) scale(1.15)}100%{transform:rotate(720deg) scale(1)}}
+@keyframes tumble{0%{transform:translateY(0) rotate(0) scale(1,1)}20%{transform:translateY(-.55px) rotate(150deg) scale(1.12,.78)}40%{transform:translateY(-.3px) rotate(300deg) scale(.78,1.12)}60%{transform:translateY(-.5px) rotate(470deg) scale(1.12,.8)}80%{transform:translateY(-.12px) rotate(620deg) scale(.9,1.06)}100%{transform:translateY(0) rotate(720deg) scale(1,1)}}
+@keyframes dshadow{0%,100%{transform:scale(1,1);opacity:1}20%,60%{transform:scale(.6,.7);opacity:.55}40%,80%{transform:scale(.85,.9);opacity:.8}}
+.dice .dsh{transform-box:fill-box;transform-origin:center}
+.dice.rolling .dsh{animation:dshadow var(--dur,1.05s) ease-in-out both}
 @keyframes settle{0%{transform:scale(1.09)}60%{transform:scale(.97)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,-1px)}}
 @keyframes readyp{50%{stroke-width:.2;stroke-opacity:.5}}
@@ -3530,10 +3533,10 @@ function buildBoard() {
   const bdefs = el('defs', {}, board);
   const lg = (id, x2, y2, stops) => { const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs); stops.forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, g)); };
   lg('frame', 0, 1, [[0, '#3d92f2'], [1, '#0a3590']]);
-  lg('dg', 1, 1, [[0, '#ffffff'], [1, '#d3cbff']]);
+  lg('dg', 1, 1, [[0, '#ffffff'], [0.6, '#eceef3'], [1, '#b9bfcc']]);
   PCOL.forEach((c, k) => {
-    lg('bs' + k, 1, 1, [[0, PLIGHT[k]], [0.45, c], [1, PDARK[k]]]);                // yard / avatar
-    lg('cs' + k, 0, 1, [[0, PLIGHT[k]], [1, c]]);                                  // coloured cells
+    lg('bs' + k, 1, 1, [[0, c], [1, c]]);                // yard / avatar
+    lg('cs' + k, 0, 1, [[0, c], [1, c]]);                                  // coloured cells
     lg('pg' + k, 1, 0, [[0, PDARK[k]], [0.3, c], [0.5, PLIGHT[k]], [1, PDARK[k]]]); // pawn body (cylinder)
     const rg = el('radialGradient', { id: 'ph' + k, cx: 0.35, cy: 0.3, r: 0.8 }, defs);
     [[0, '#ffffff'], [0.3, PLIGHT[k]], [0.75, c], [1, PDARK[k]]].forEach(([o, col]) => el('stop', { offset: o, 'stop-color': col }, rg));
@@ -3544,22 +3547,20 @@ function buildBoard() {
   el('feDropShadow', { dx: 0, dy: 0.28, stdDeviation: 0.22, 'flood-color': '#02103a', 'flood-opacity': 0.6 }, sh);
 
   gRoot = el('g', {}, board);
-  el('rect', { x: -0.5, y: -0.5, width: 16, height: 16, rx: 0.9, fill: 'url(#frame)', stroke: '#ffffff', 'stroke-width': 0.1, filter: 'url(#bshadow)' }, gRoot);
-  el('rect', { x: -0.3, y: -0.3, width: 15.6, height: 15.6, rx: 0.7, fill: 'none', stroke: '#fff', 'stroke-opacity': 0.45, 'stroke-width': 0.05 }, gRoot);
-  el('rect', { x: 0, y: 0, width: 15, height: 15, fill: '#ffffff', stroke: INK, 'stroke-width': 0.08 }, gRoot);
+  el('rect', { x: -0.5, y: -0.5, width: 16, height: 16, rx: 0.9, fill: '#ffffff', stroke: '#14151f', 'stroke-width': 0.06, filter: 'url(#bshadow)' }, gRoot);
+  el('rect', { x: 0, y: 0, width: 15, height: 15, fill: '#ffffff', stroke: '#14151f', 'stroke-width': 0.08 }, gRoot);
   gBase = [];
   for (let c = 0; c < 4; c++) {
     const [r0, c0] = BASEORG[c], col = PCOL[c];
     const g = el('g', { class: 'base' }, gRoot); gBase.push(g);
-    el('rect', { class: 'outer', x: c0, y: r0, width: 6, height: 6, fill: 'url(#bs' + c + ')', stroke: INK, 'stroke-width': 0.09 }, g);
-    el('rect', { x: c0 + 1.05, y: r0 + 1.05, width: 3.9, height: 3.9, rx: 0.55, fill: '#ffffff', stroke: INK, 'stroke-width': 0.06 }, g);
+    el('rect', { class: 'outer', x: c0, y: r0, width: 6, height: 6, fill: 'url(#bs' + c + ')', stroke: '#14151f', 'stroke-width': 0.09 }, g);
+    el('rect', { x: c0 + 1.05, y: r0 + 1.05, width: 3.9, height: 3.9, rx: 0.4, fill: '#ffffff', stroke: '#14151f', 'stroke-width': 0.06 }, g);
     SLOT.forEach((s) => {
-      el('circle', { cx: c0 + s[0], cy: r0 + s[1], r: 0.7, fill: '#f4f1ff', stroke: INK, 'stroke-width': 0.06 }, g);
-      el('circle', { cx: c0 + s[0], cy: r0 + s[1], r: 0.5, fill: col, 'fill-opacity': 0.45 }, g);
+      el('circle', { cx: c0 + s[0], cy: r0 + s[1], r: 0.66, fill: col, stroke: '#14151f', 'stroke-width': 0.07 }, g);
     });
   }
   const cells = el('g', {}, gRoot);
-  const cellRect = (r, c, fill, sw) => el('rect', { x: c, y: r, width: 1, height: 1, fill, stroke: INK, 'stroke-width': sw || 0.05 }, cells);
+  const cellRect = (r, c, fill, sw) => el('rect', { x: c, y: r, width: 1, height: 1, fill, stroke: '#14151f', 'stroke-width': sw || 0.05 }, cells);
   TRACK.forEach(([r, c]) => cellRect(r, c, '#ffffff'));
   HOME.forEach((h, k) => h.forEach(([r, c]) => cellRect(r, c, 'url(#cs' + k + ')')));
   HOME.forEach((h, k) => {                     // chevrons on the home column pointing at the centre
@@ -3568,11 +3569,11 @@ function buildBoard() {
   });
   START.forEach((a, k) => {
     const [r, c] = TRACK[a]; cellRect(r, c, 'url(#cs' + k + ')');
-    el('path', { d: 'M0 -.3 L.09 -.09 L.3 -.07 L.14 .07 L.19 .29 L0 .17 L-.19 .29 L-.14 .07 L-.3 -.07 L-.09 -.09Z', transform: `translate(${c + 0.5} ${r + 0.5})`, fill: '#fff', stroke: INK, 'stroke-width': 0.035, 'stroke-linejoin': 'round' }, cells);
+    el('path', { d: 'M0 -.3 L.09 -.09 L.3 -.07 L.14 .07 L.19 .29 L0 .17 L-.19 .29 L-.14 .07 L-.3 -.07 L-.09 -.09Z', transform: `translate(${c + 0.5} ${r + 0.5})`, fill: '#fff', stroke: '#14151f', 'stroke-width': 0.035, 'stroke-linejoin': 'round' }, cells);
   });
   const tri = [[[6, 6], [6, 9]], [[6, 6], [9, 6]], [[9, 6], [9, 9]], [[6, 9], [9, 9]]];
-  tri.forEach((t, k) => el('polygon', { points: `${t[0][0]},${t[0][1]} ${t[1][0]},${t[1][1]} 7.5,7.5`, fill: 'url(#bs' + k + ')', stroke: INK, 'stroke-width': 0.07, 'stroke-linejoin': 'round' }, gRoot));
-  el('circle', { cx: 7.5, cy: 7.5, r: 0.5, fill: '#fff', stroke: INK, 'stroke-width': 0.06 }, gRoot);
+  tri.forEach((t, k) => el('polygon', { points: `${t[0][0]},${t[0][1]} ${t[1][0]},${t[1][1]} 7.5,7.5`, fill: 'url(#bs' + k + ')', stroke: '#14151f', 'stroke-width': 0.07, 'stroke-linejoin': 'round' }, gRoot));
+  el('circle', { cx: 7.5, cy: 7.5, r: 0.5, fill: '#fff', stroke: '#14151f', 'stroke-width': 0.06 }, gRoot);
   el('path', { d: 'M0 -.34 L.1 -.1 L.34 -.08 L.16 .08 L.21 .32 L0 .19 L-.21 .32 L-.16 .08 L-.34 -.08 L-.1 -.1Z', transform: 'translate(7.5 7.5)', fill: '#ffb400', stroke: '#b36b00', 'stroke-width': 0.03 }, gRoot);
   const sg = el('g', {}, gRoot);
   Object.keys(SYM).forEach((a) => {
@@ -3647,9 +3648,11 @@ function buildCards() {
     const sub = el('text', { x: nx, y: ny + (wide ? 0.42 : 0.5), 'text-anchor': anchor, 'font-size': 0.34, class: 'sub', 'pointer-events': 'none' }, g);
     const d = el('g', { class: 'dice', 'data-act': 'dice', 'data-c': c, transform: `translate(${dx} ${dy})` }, g);
     el('rect', { x: -1, y: -1, width: 2, height: 2, fill: 'transparent', 'data-act': 'dice', 'data-c': c }, d);
-    el('ellipse', { cx: 0, cy: 0.76, rx: 0.6, ry: 0.12, fill: '#000', 'fill-opacity': 0.25 }, d);
+    el('ellipse', { class: 'dsh', cx: 0, cy: 0.76, rx: 0.6, ry: 0.12, fill: '#000', 'fill-opacity': 0.25 }, d);
     const body = el('g', { class: 'body' }, d);
-    el('rect', { class: 'shell', x: -0.68, y: -0.68, width: 1.36, height: 1.36, rx: 0.28, fill: 'url(#dg)', stroke: PCOL[c], 'stroke-width': 0.1 }, body);
+    el('rect', { class: 'shell', x: -0.68, y: -0.68, width: 1.36, height: 1.36, rx: 0.3, fill: 'url(#dg)', stroke: PCOL[c], 'stroke-width': 0.1 }, body);
+    el('rect', { x: -0.57, y: -0.57, width: 1.14, height: 1.14, rx: 0.24, fill: 'none', stroke: '#fff', 'stroke-width': 0.06, 'stroke-opacity': 0.95, 'pointer-events': 'none' }, body);
+    el('path', { d: 'M-.5 .5 Q0 .62 .5 .5', fill: 'none', stroke: '#9aa1b2', 'stroke-width': 0.05, 'stroke-linecap': 'round', 'stroke-opacity': 0.6, 'pointer-events': 'none' }, body);
     el('g', { class: 'pips' }, body);
     DICE[c] = d; CARD[c] = { g, name, sub };
     setFace(c, G.faces[c]);
@@ -3666,7 +3669,7 @@ const PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]]
 function setFace(c, n) {
   const g = DICE[c] && DICE[c].querySelector('.pips'); if (!g) return;
   g.innerHTML = '';
-  (PIPS[n] || PIPS[1]).forEach(([x, y]) => el('circle', { cx: x * 0.36, cy: y * 0.36, r: 0.12, fill: '#1b1450' }, g));
+  (PIPS[n] || PIPS[1]).forEach(([x, y]) => el('circle', { cx: x * 0.36, cy: y * 0.36, r: 0.12, fill: '#0c0c12' }, g));
 }
 async function animateDice(c, final) {   // the real result is known first: the last frame of the tumble is that result, so nothing changes after it
   const g = DICE[c]; if (!g) return;
