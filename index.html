@@ -195,6 +195,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
   transition:transform .08s,box-shadow .08s,filter .2s;min-height:48px;text-align:center}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #153f93,0 3px 8px rgba(0,0,30,.35),inset 0 2px 0 rgba(255,255,255,.5)}
+.permBtn{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;letter-spacing:.2px;min-height:50px;border-radius:16px}.permBtn svg{flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}.permBtn[hidden]{display:none}
 .btn.primary{background:linear-gradient(#7af08a,#1fb23c);box-shadow:0 5px 0 #0f6a28,0 9px 14px rgba(0,0,30,.35),inset 0 2px 0 rgba(255,255,255,.65)}
 .btn.primary:active{box-shadow:0 1px 0 #0f6a28,0 3px 8px rgba(0,0,30,.35),inset 0 2px 0 rgba(255,255,255,.5)}
 .btn.orange{background:linear-gradient(#ffd065,#ff8c1a);box-shadow:0 5px 0 #a24f00,0 9px 14px rgba(0,0,30,.35),inset 0 2px 0 rgba(255,255,255,.7)}
@@ -1496,6 +1497,12 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <ul>
 <li>Master Ludo (ماستر لودو) تطبيق لودو وشطرنج مجاني، فيه صالة ألعاب من 12 لعبة، ويُثبَّت على الشاشة الرئيسية للهاتف كأي تطبيق.</li>
 <li>صفحات سياسة الخصوصية وشروط الاستخدام والتعريف بالتطبيق تظهر بلغة التطبيق التي يختارها اللاعب: العربية أو الإنجليزية أو الفرنسية.</li>
+</ul>
+<h2>29) طريقة اللعب وصفحات التعريف</h2>
+<ul>
+<li>صفحة «طريقة لعب ماستر لودو وكيفية استخدامه» متاحة بالعربية والإنجليزية والفرنسية: <a href="https://master-ludo-w-seven.vercel.app/how-to-play.html" rel="noopener">https://master-ludo-w-seven.vercel.app/how-to-play.html</a></li>
+<li>الصفحات الرسمية المفتوحة للجميع ولمحركات البحث: التعريف <a href="https://master-ludo-w-seven.vercel.app/about.html" rel="noopener">https://master-ludo-w-seven.vercel.app/about.html</a> ، الخصوصية <a href="https://master-ludo-w-seven.vercel.app/privacy.html" rel="noopener">https://master-ludo-w-seven.vercel.app/privacy.html</a> ، الشروط <a href="https://master-ludo-w-seven.vercel.app/terms.html" rel="noopener">https://master-ludo-w-seven.vercel.app/terms.html</a> ، خريطة الموقع <a href="https://master-ludo-w-seven.vercel.app/sitemap.xml" rel="noopener">https://master-ludo-w-seven.vercel.app/sitemap.xml</a></li>
+<li>من نافذة الإشعارات داخل التطبيق يفعّل اللاعب إشعارات الهاتف والميكروفون بنافذة الإذن الرسمية للهاتف، ويختفي الزر عند تفعيلهما.</li>
 </ul>
 </main></noscript>
 <!--/ml-text-->
@@ -10095,13 +10102,16 @@ async function permRun(needN) {
     if (st !== 'prompt') { store.set('gs_mic_asked', true); return; }
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     stream.getTracks().forEach((t) => t.stop());
-    store.set('gs_mic_asked', true);
+    store.set('gs_mic_asked', true); micRefresh();
   } catch (e) { if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) store.set('gs_mic_asked', true); }
 }
 Object.assign(I18N.en, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is not available now: you have {d} diamonds. It opens again when your balance drops to {m} diamonds or less.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "This time: {n} coins and {d} diamonds", "غير متاح الآن": "Not available now", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "Top-up is available now. After each top-up you cannot top up again until your balance drops to {m} diamonds or less."}); Object.assign(I18N.en, { 'حذف الكل': 'Delete all' }); Object.assign(I18N.en, { 'تم قبول طلب الصداقة': 'Friend request accepted', '{n} قبل صداقتك.': '{n} accepted your friendship.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': '{n} is not in the game right now, we sent an invitation notification', '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': '{n} has no internet right now, we sent an invitation notification', 'للعبة تحديث جديد، أعد فتحها لتجربته': 'The game has an update, reopen it to try it', 'تثبيت': 'Install', 'إشعارات الهاتف': 'Phone notifications', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': 'Do you want to get friend requests and challenges as notifications, even when you are outside the game?', 'نعم، فعّلها': 'Yes, turn them on', 'إغلاق': 'Close' });
 Object.assign(I18N.fr, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge n'est pas disponible : vous avez {d} diamants. Elle rouvre quand votre solde tombe à {m} diamants ou moins.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "Cette fois : {n} pièces et {d} diamants", "غير متاح الآن": "Indisponible pour le moment", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge est disponible. Après chaque recharge, vous ne pouvez pas recharger avant que votre solde tombe à {m} diamants ou moins."}); Object.assign(I18N.fr, { 'حذف الكل': 'Tout supprimer' }); Object.assign(I18N.fr, { 'تم قبول طلب الصداقة': "Demande d'ami acceptée", '{n} قبل صداقتك.': '{n} a accepté votre amitié.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': "{n} n'est pas dans le jeu pour le moment, nous lui avons envoyé une notification", '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': "{n} n'a pas d'internet pour le moment, nous lui avons envoyé une notification", 'للعبة تحديث جديد، أعد فتحها لتجربته': 'Le jeu a une mise à jour, rouvrez-le pour l\'essayer', 'تثبيت': 'Installer', 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
+Object.assign(I18N.en,{"تفعيل الإشعارات والميكروفون":"Enable notifications and microphone","تفعيل الميكروفون":"Enable microphone","منعتَ الإذن سابقاً: افتح إعدادات الموقع من شريط العنوان (أيقونة القفل) ثم اسمح به":"You blocked this before: open the site settings from the address bar (lock icon) and allow it"});
+Object.assign(I18N.fr,{"تفعيل الإشعارات والميكروفون":"Activer les notifications et le micro","تفعيل الميكروفون":"Activer le micro","منعتَ الإذن سابقاً: افتح إعدادات الموقع من شريط العنوان (أيقونة القفل) ثم اسمح به":"Vous l'avez bloqué : ouvrez les réglages du site (icône cadenas) et autorisez-le"});
 function init() {
   startOneSignal();
+  micRefresh(); try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'notifications' }).then((p) => p.addEventListener('change', () => { renderNotifPerm(); osLink(); })).catch(() => {}); } catch (e) { /* ignored */ }
   i18nCapture($('app'));
   i18nCapture($('rndOv')); i18nCapture($('rndVs'));   // the random-match popups sit outside #app
   const fav = document.createElement('link'); fav.rel = 'icon'; fav.href = LOGO_URI; document.head.appendChild(fav);
@@ -10448,11 +10458,52 @@ function notifAsk() {
     setTimeout(() => { try { if (Notification.permission === 'default') Notification.requestPermission().then(() => renderNotifPerm()).catch(() => {}); } catch (e) { /* ignored */ } }, 1500);
   } catch (e) { /* not supported */ }
 }
+let MIC_ST = 'unknown';
+function micRefresh() {
+  try {
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { MIC_ST = 'unsupported'; renderNotifPerm(); return; }
+    if (!(navigator.permissions && navigator.permissions.query)) { MIC_ST = store.get('gs_mic_asked', false) ? 'granted' : 'prompt'; renderNotifPerm(); return; }
+    navigator.permissions.query({ name: 'microphone' }).then((p) => {
+      MIC_ST = p.state; renderNotifPerm();
+      if (!p._w) { p._w = 1; p.addEventListener('change', () => { MIC_ST = p.state; renderNotifPerm(); }); }
+    }).catch(() => { MIC_ST = 'prompt'; renderNotifPerm(); });
+  } catch (e) { /* ignored */ }
+}
+const PERM_ICO_N = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7.5 2 7.5H4S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+const PERM_ICO_M = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
 function renderNotifPerm() {
   const b = $('btnNotifPerm'); if (!b) return;
-  const p = ('Notification' in window) ? Notification.permission : 'unsupported';
-  b.textContent = p === 'granted' ? T('إشعارات الهاتف مفعّلة ✓') : p === 'denied' ? T('الإشعارات مرفوضة من إعدادات الهاتف') : p === 'unsupported' ? T('هذا المتصفح لا يدعم إشعارات الهاتف') : T('تفعيل إشعارات الهاتف');
-  b.disabled = p !== 'default';
+  const p = ('Notification' in window && ONESIGNAL_APP_ID) ? Notification.permission : 'unsupported';
+  const m = MIC_ST;
+  const needN = p === 'default' || p === 'denied', needM = m === 'prompt' || m === 'denied';
+  b.hidden = !(needN || needM);                       // everything allowed: no button; it returns if the player turns one off later
+  if (b.hidden) return;
+  const denied = (needN && p === 'denied') || (needM && m === 'denied');
+  const label = needN && needM ? 'تفعيل الإشعارات والميكروفون' : needN ? 'تفعيل إشعارات الهاتف' : 'تفعيل الميكروفون';
+  b.className = 'btn primary permBtn';
+  b.innerHTML = (needN ? PERM_ICO_N : '') + (needM ? PERM_ICO_M : '') + '<span>' + T(label) + '</span>';
+  b.dataset.denied = denied ? '1' : '';
+}
+async function permManual() {
+  const p = ('Notification' in window && ONESIGNAL_APP_ID) ? Notification.permission : 'unsupported';
+  if ((p === 'denied') || MIC_ST === 'denied') {
+    toast(T('منعتَ الإذن سابقاً: افتح إعدادات الموقع من شريط العنوان (أيقونة القفل) ثم اسمح به'), 4200); return;
+  }
+  try {
+    if (p === 'default') {
+      await Notification.requestPermission();
+      osLink();
+      if (Notification.permission === 'granted') osRun((OS) => { try { return OS.User.PushSubscription.optIn(); } catch (e) { /* ignored */ } });
+      renderNotifPerm();
+      await new Promise((r) => setTimeout(r, 600));
+    }
+    if (MIC_ST === 'prompt' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((t) => t.stop());
+      store.set('gs_mic_asked', true);
+    }
+  } catch (e) { /* denied or closed */ }
+  micRefresh(); renderNotifPerm();
 }
 function sysNotify(title, body, tag) {
   try {
@@ -10529,7 +10580,7 @@ function renderNotifs(remote) {
 }
 async function openNotif() {
   Sound.init(); Sound.sfx('click');
-  const remote = await loadNotifs(); renderNotifs(remote); renderNotifPerm(); openModal('m-notif');
+  const remote = await loadNotifs(); renderNotifs(remote); micRefresh(); renderNotifPerm(); openModal('m-notif');
   const m = getMeta(); if ((m.notes || []).some((n) => n.unread)) { m.notes = m.notes.map((n) => Object.assign({}, n, { unread: false })); saveMeta(m); }
   refreshNotifBadge();
 }
@@ -10553,7 +10604,7 @@ $('btnNotifAll').addEventListener('click', async () => {      // at once, no que
   } catch (e) { /* ignore */ }
   refreshNotifBadge();
 });
-$('btnNotifPerm').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); notifAsk(); });
+$('btnNotifPerm').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); permManual(); });
 refreshNotifBadge();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkPayReturn(); });
 window.addEventListener('pageshow', checkPayReturn);

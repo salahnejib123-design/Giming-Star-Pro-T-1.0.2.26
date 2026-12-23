@@ -62,7 +62,7 @@ img.poster{display:block;max-width:300px;width:70%;margin:14px auto;border-radiu
 <h1>Master Ludo (ماستر لودو)</h1>
 <a class="play" href="https://master-ludo-w-seven.vercel.app/">العب الآن</a>
 <div data-l="ar">''' + app(body) + '''</div><div data-l="en" hidden>''' + EN_ABOUT + '''</div><div data-l="fr" hidden>''' + FR_ABOUT + '''</div>
-<nav style="margin-top:2em;padding-top:1em;border-top:1px solid rgba(255,255,255,.15)"><a href="privacy.html" style="margin-inline-end:14px;word-break:normal">سياسة الخصوصية</a><a href="terms.html" style="word-break:normal">شروط الاستخدام</a></nav>
+<nav style="margin-top:2em;padding-top:1em;border-top:1px solid rgba(255,255,255,.15)"><a href="how-to-play.html" style="margin-inline-end:14px;word-break:normal">طريقة اللعب</a><a href="privacy.html" style="margin-inline-end:14px;word-break:normal">سياسة الخصوصية</a><a href="terms.html" style="word-break:normal">شروط الاستخدام</a></nav>
 </main>
 </body>
 </html>
