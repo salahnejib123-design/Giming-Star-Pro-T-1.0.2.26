@@ -42,7 +42,7 @@ function verifyPassword(password, stored) {
 
 // Google sign-in: the page gets a Google access token in Google's own window; this server checks it with Google
 // (it must belong to this game's client id) and then signs the player in like the normal login does.
-const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || "";   // also set in index.html (GOOGLE_CLIENT_ID); a client id is public, not a secret
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || "515261479582-hp49tvptkidi927b1v2n0fc3mv9cqhjg.apps.googleusercontent.com";   // also set in index.html (GOOGLE_CLIENT_ID); a client id is public, not a secret
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const makeFriendCode = () => { const b = crypto.randomBytes(8); let c = ""; for (let i = 0; i < 8; i++) c += CODE_CHARS[b[i] % CODE_CHARS.length]; return c.slice(0, 4) + "-" + c.slice(4); };
 async function googleProfile(accessToken) {
