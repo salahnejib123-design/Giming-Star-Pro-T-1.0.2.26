@@ -196,6 +196,18 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #153f93,0 3px 8px rgba(0,0,30,.35),inset 0 2px 0 rgba(255,255,255,.5)}
 .permBtn{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;letter-spacing:.2px;min-height:50px;border-radius:16px}.permBtn svg{flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}.permBtn[hidden]{display:none}
+/* login welcome card */
+.wcard{display:flex;flex-direction:column;gap:14px;align-items:stretch;text-align:center}
+.wicons{display:flex;justify-content:center;gap:12px}
+.wic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;color:#ffd23a;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 16px rgba(2,6,40,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.wic:nth-child(2){color:#8fd0ff}.wic:nth-child(3){color:#7af08a}.wic:nth-child(4){color:#ffb86b}
+.wtitle{font-size:1.35rem;margin:4px 0 0;color:#fff}
+.wsub{font-size:.9rem;opacity:.85;margin:0 0 4px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;border-radius:16px;font-weight:800;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0;box-shadow:0 6px 16px rgba(2,6,40,.35),inset 0 -2px 0 rgba(0,0,0,.06)}
+.gbtn[hidden]{display:none}.gbtn.busy{opacity:.7;pointer-events:none}
+.gbtn .gg{flex:none}
+.wlogin{min-height:52px;border-radius:16px;font-weight:800}
+#loginForm[hidden],#loginWelcome[hidden]{display:none}
 .btn.primary{background:linear-gradient(#7af08a,#1fb23c);box-shadow:0 5px 0 #0f6a28,0 9px 14px rgba(0,0,30,.35),inset 0 2px 0 rgba(255,255,255,.65)}
 .btn.primary:active{box-shadow:0 1px 0 #0f6a28,0 3px 8px rgba(0,0,30,.35),inset 0 2px 0 rgba(255,255,255,.5)}
 .btn.orange{background:linear-gradient(#ffd065,#ff8c1a);box-shadow:0 5px 0 #a24f00,0 9px 14px rgba(0,0,30,.35),inset 0 2px 0 rgba(255,255,255,.7)}
@@ -1565,7 +1577,15 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
     <h1 class="title name-en" lang="en">Master Ludo</h1>
     <small dir="ltr">Ludo · Chess · Arcade</small>
   </div>
-  <form id="loginForm" class="glass pad" autocomplete="off" style="display:flex;flex-direction:column;gap:14px" novalidate>
+  <div id="loginWelcome" class="glass pad wcard">
+    <div class="wicons" aria-hidden="true"><span class="wic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg></span><span class="wic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h9M9 20c0-3 2-4 2-6-2 0-4-1.5-4-4.5C7 6 9.5 4 12.5 4c3 0 4.5 2 4.5 4.5 0 1.2-.5 2-1.3 2.8C14.7 12.200 14 13.5 14 14c0 3 2 3 2 6"/></svg></span><span class="wic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.500 12.500h4"/><circle cx="15.500" cy="11.500" r=".9" fill="currentColor"/><circle cx="18" cy="13.800" r=".9" fill="currentColor"/></svg></span><span class="wic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.500 20h7"/></svg></span></div>
+    <h2 class="wtitle">أهلاً بك في Master Ludo</h2>
+    <p class="wsub">لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت</p>
+    <button class="btn gbtn" type="button" id="btnGoogle" hidden><svg class="gg" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>المتابعة باستخدام Google</span></button>
+    <button class="btn wlogin" type="button" id="btnShowLogin">تسجيل الدخول</button>
+  </div>
+  <form id="loginForm" hidden class="glass pad" autocomplete="off" style="display:flex;flex-direction:column;gap:14px" novalidate>
+    <button class="btn small" type="button" id="btnLoginBack" style="align-self:flex-start">رجوع</button>
     <label class="f" for="inUser">اسم المستخدم<input id="inUser" type="text" maxlength="20" autocomplete="username" placeholder="مثال: نجم_الليل"></label>
     <label class="f" for="inPass">كلمة المرور<input id="inPass" type="password" maxlength="20" autocomplete="current-password" placeholder="4 أحرف على الأقل"></label>
     <label class="f" for="loginNick">لقبك أونلاين (اختياري)<input id="loginNick" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"></label>
@@ -7942,7 +7962,7 @@ const LOGO_URI = 'data:image/svg+xml,' + encodeURIComponent(LOGO_SVG);
 let modalReturn = null;
 const session = () => store.get('gs_session', null);
 const currentUser = () => { const s = session(); return s ? (s.guest ? 'guest' : s.name) : null; };
-const displayName = () => { const s = session(); return s ? (s.guest ? T('ضيف') : s.name) : T('لاعب'); };
+const displayName = () => { const s = session(); return s ? (s.guest ? T('ضيف') : (s.google ? s.name.replace(/_[0-9a-f]{4}$/, '') : s.name)) : T('لاعب'); };
 
 const DUCK_BY_SCREEN = { 's-game': 0.16, 's-chess': 0.16 };   // 1.0.3.33: the song is at its natural volume everywhere, muted only in Ludo and chess
 function show(id) {
@@ -7951,6 +7971,7 @@ function show(id) {
   Sound.duck = DUCK_BY_SCREEN[id] != null ? DUCK_BY_SCREEN[id] : 1; Sound.applyVolumes(); Sound.syncSong();
   window.scrollTo(0, 0);
   if (id === 's-menu') setTimeout(ensureUpdate, 500);
+  if (id === 's-login' && typeof loginPanel === 'function') { try { loginPanel(false); } catch (e) { /* not ready yet */ } }
 }
 function openModal(id) {
   $(id).hidden = false;
@@ -8152,12 +8173,96 @@ function goMenu() {
   Sound.init(); Sound.startMusic();
   setTimeout(ensureUpdate, 900);   // the update window appears on the main menu, after the daily gift toast
 }
+
+// ===== Google sign-in + cloud save =====
+const GOOGLE_CLIENT_ID = '';   // the game's Google client id (public, not a secret); the Google button appears once it is set
+const CLOUD_RE = (n) => new RegExp('^gs_(wallet|meta|stats|arcade)_(' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')$');
+let GSI_P = null, G_BUSY = false;
+function gsiLoad() {
+  if (GSI_P) return GSI_P;
+  GSI_P = new Promise((res, rej) => {
+    if (window.google && google.accounts && google.accounts.oauth2) return res();
+    const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = () => res(); sc.onerror = () => { GSI_P = null; rej(new Error('offline')); };
+    document.head.appendChild(sc);
+  });
+  return GSI_P;
+}
+function loginPanel(showForm) {
+  $('loginWelcome').hidden = showForm; $('loginForm').hidden = !showForm;
+  $('btnGoogle').hidden = !GOOGLE_CLIENT_ID;
+  if (showForm) setTimeout(() => { try { $('inUser').focus(); } catch (e) { /* ignored */ } }, 50);
+}
+function googleBusy(on) { G_BUSY = on; $('btnGoogle').classList.toggle('busy', on); }
+function googleLogin() {
+  if (G_BUSY || !GOOGLE_CLIENT_ID) return;
+  Sound.init(); Sound.sfx('click');
+  const go = () => {
+    googleBusy(true);
+    try {
+      const tc = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID, scope: 'openid email profile', prompt: 'select_account',
+        callback: (resp) => { if (resp && resp.access_token) googleFinish(resp.access_token); else googleBusy(false); },
+        error_callback: () => googleBusy(false)
+      });
+      tc.requestAccessToken();
+    } catch (e) { googleBusy(false); toast(T('تعذّر فتح نافذة Google. حاول مرة أخرى.'), 3000); }
+  };
+  if (window.google && google.accounts && google.accounts.oauth2) go();
+  else gsiLoad().then(() => toast(T('اضغط الزر مرة أخرى للمتابعة'), 2200)).catch(() => toast(T('لا يوجد اتصال بالإنترنت'), 2600));
+}
+async function googleFinish(tok) {
+  try {
+    const r = await olCall('google', { access_token: tok });
+    const name = r.local_name, key = name.toLowerCase();
+    const users = store.get('gs_users', {}) || {}; users[key] = { n: name, s: 'g', h: 'google' }; store.set('gs_users', users);
+    store.set('gs_session', { name, guest: false, google: true });
+    store.set('gs_online_token', r.token);
+    store.set('gs_online_cred', { for: key, name, u: r.username, p: 'gdev:' + r.device, g: 1 });
+    const map = store.get('gs_online_names', {}) || {}; map[key] = r.username; store.set('gs_online_names', map);
+    olMe = null; olStartBackground();
+    await Promise.race([cloudPull(name), new Promise((x) => setTimeout(x, 6000))]);
+    googleBusy(false); toast(T('مرحباً {n}', { n: String(r.name || name).split(' ')[0] }), 2200);
+    afterLogin();
+  } catch (e) { googleBusy(false); toast(T(olCode(e) === 'offline' ? 'لا يوجد اتصال بالإنترنت' : 'تعذّر الدخول بحساب Google. حاول لاحقاً.'), 3200); }
+}
+// the account's saved progress: the same local keys (coins, diamonds, level, statistics, arcade) are kept on the server
+let CLOUD_LAST = '';
+function cloudBlob(name) {
+  const re = CLOUD_RE(name), keys = {};
+  try { Object.keys(localStorage).forEach((k) => { const m = re.exec(k); if (m) keys[m[1]] = localStorage.getItem(k); }); } catch (e) { /* ignored */ }
+  return keys;
+}
+async function cloudPull(name) {
+  const r = await olCall('cloud', { op: 'get' });
+  if (r && r.data && r.data.keys) {
+    const localTs = +store.get('gs_cloud_ts_' + name, 0) || 0, remoteTs = Date.parse(r.updated_at) || 0;
+    const hasLocal = Object.keys(cloudBlob(name)).length > 0;
+    if (!hasLocal || remoteTs > localTs) Object.keys(r.data.keys).forEach((k) => { try { localStorage.setItem('gs_' + k + '_' + name, r.data.keys[k]); } catch (e) { /* ignored */ } });
+    store.set('gs_cloud_ts_' + name, remoteTs || Date.now());
+    CLOUD_LAST = JSON.stringify({ keys: cloudBlob(name) });
+  }
+}
+async function cloudPush(force) {
+  const s = session(); if (!s || s.guest || !s.google || !olTok()) return;
+  const data = { keys: cloudBlob(s.name) }, txt = JSON.stringify(data);
+  if (!force && txt === CLOUD_LAST) return;
+  try { await olCall('cloud', { op: 'put', data }); CLOUD_LAST = txt; store.set('gs_cloud_ts_' + s.name, Date.now()); } catch (e) { /* tried again at the next tick */ }
+}
+setInterval(() => { cloudPush(false); }, 20000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') cloudPush(false); });
+$('btnGoogle').addEventListener('click', googleLogin);
+$('btnShowLogin').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); loginPanel(true); });
+$('btnLoginBack').addEventListener('click', () => { Sound.sfx('click'); loginPanel(false); });
+loginPanel(false);
+if (GOOGLE_CLIENT_ID) setTimeout(() => { gsiLoad().catch(() => {}); }, 2500);
 $('loginForm').addEventListener('submit', doLogin);
 $('btnGuest').addEventListener('click', () => { Sound.init(); store.set('gs_session', { name: 'ضيف', guest: true }); afterLogin(); });
 $('btnAccept').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); store.set('gs_terms', true); closeModal('m-terms'); goMenu(); });
 $('btnChPass').addEventListener('click', () => {
   Sound.sfx('click');
   if (session() && session().guest) { toast(T('الضيف ليس له كلمة سر. أنشئ حساباً أولاً.'), 3200); return; }
+  if (session() && session().google) { toast(T('حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور'), 3200); return; }
   if (!olTok() || !store.get('gs_online_cred', null)) { toast(T('سجّل الدخول أونلاين أولاً'), 2600); return; }
   chAsk(T('تغيير كلمة السر'), T('هل تريد تغيير كلمة السر لحسابك؟'), T('متابعة'), () => {
     $('cpNew').value = ''; $('cpNew2').value = ''; $('cpMsg').textContent = ''; openModal('m-chpass'); $('cpNew').focus();
@@ -8178,7 +8283,7 @@ $('cpSave').addEventListener('click', async () => {
   } catch (e) { $('cpMsg').textContent = olErrText(e); }
   finally { $('cpSave').disabled = false; }
 });
-$('btnLogout').addEventListener('click', () => { Sound.sfx('click'); chAsk(T('تسجيل الخروج'), T('هل تريد تسجيل الخروج من اللعبة؟'), T('تسجيل الخروج'), () => { osUnlink(); store.del('gs_session'); store.del('gs_online_token'); store.del('gs_online_cred'); closeModal('m-settings'); show('s-login'); }); });
+$('btnLogout').addEventListener('click', () => { Sound.sfx('click'); chAsk(T('تسجيل الخروج'), T('هل تريد تسجيل الخروج من اللعبة؟'), T('تسجيل الخروج'), async () => { try { await Promise.race([cloudPush(true), new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* ignored */ } osUnlink(); store.del('gs_session'); store.del('gs_online_token'); store.del('gs_online_cred'); closeModal('m-settings'); show('s-login'); }); });
 // 1.0.3.50: permanent account deletion; local data is cleared only after the server confirms
 function wipeLocalAccount(name) {
   const n = String(name || ''), low = n.toLowerCase();
@@ -10114,6 +10219,8 @@ Object.assign(I18N.en, {"الشحن غير متاح الآن: رصيدك {d} م�
 Object.assign(I18N.fr, {"الشحن غير متاح الآن: رصيدك {d} ماسة. يُفتح الشحن حين ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge n'est pas disponible : vous avez {d} diamants. Elle rouvre quand votre solde tombe à {m} diamants ou moins.", "مكافأة هذه المرة: {n} عملة و{d} ماسة": "Cette fois : {n} pièces et {d} diamants", "غير متاح الآن": "Indisponible pour le moment", "الشحن متاح الآن. بعد كل شحن لا يمكنك الشحن مرة أخرى حتى ينزل رصيدك إلى {m} ماسة أو أقل.": "La recharge est disponible. Après chaque recharge, vous ne pouvez pas recharger avant que votre solde tombe à {m} diamants ou moins."}); Object.assign(I18N.fr, { 'حذف الكل': 'Tout supprimer' }); Object.assign(I18N.fr, { 'تم قبول طلب الصداقة': "Demande d'ami acceptée", '{n} قبل صداقتك.': '{n} a accepté votre amitié.', '{n} غير داخل اللعبة الآن، أرسلنا له إشعاراً يدعوه': "{n} n'est pas dans le jeu pour le moment, nous lui avons envoyé une notification", '{n} غير متصل بالإنترنت الآن، أرسلنا له إشعاراً يدعوه': "{n} n'a pas d'internet pour le moment, nous lui avons envoyé une notification", 'للعبة تحديث جديد، أعد فتحها لتجربته': 'Le jeu a une mise à jour, rouvrez-le pour l\'essayer', 'تثبيت': 'Installer', 'إشعارات الهاتف': 'Notifications du téléphone', 'هل تريد أن تصلك إشعارات طلبات الصداقة والتحديات حتى وأنت خارج اللعبة؟': "Voulez-vous recevoir les demandes d'ami et les défis en notification, même en dehors du jeu ?", 'نعم، فعّلها': 'Oui, les activer', 'إغلاق': 'Fermer' });
 Object.assign(I18N.en,{"تفعيل الإشعارات والميكروفون":"Enable notifications and microphone","تفعيل الميكروفون":"Enable microphone","منعتَ الإذن سابقاً: افتح إعدادات الموقع من شريط العنوان (أيقونة القفل) ثم اسمح به":"You blocked this before: open the site settings from the address bar (lock icon) and allow it"});
 Object.assign(I18N.fr,{"تفعيل الإشعارات والميكروفون":"Activer les notifications et le micro","تفعيل الميكروفون":"Activer le micro","منعتَ الإذن سابقاً: افتح إعدادات الموقع من شريط العنوان (أيقونة القفل) ثم اسمح به":"Vous l'avez bloqué : ouvrez les réglages du site (icône cadenas) et autorisez-le"});
+Object.assign(I18N.en,{"أهلاً بك في Master Ludo": "Welcome to Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, chess and an arcade. Play with your friends anytime", "المتابعة باستخدام Google": "Continue with Google", "تسجيل الدخول": "Sign in", "رجوع": "Back", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Could not open the Google window. Try again.", "اضغط الزر مرة أخرى للمتابعة": "Tap the button again to continue", "لا يوجد اتصال بالإنترنت": "No internet connection", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Could not sign in with Google. Try again later.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Your account is linked to Google and needs no password"});
+Object.assign(I18N.fr,{"أهلاً بك في Master Ludo": "Bienvenue sur Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, échecs et salle de jeux. Jouez avec vos amis quand vous voulez", "المتابعة باستخدام Google": "Continuer avec Google", "تسجيل الدخول": "Se connecter", "رجوع": "Retour", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Impossible d'ouvrir la fenêtre Google. Réessayez.", "اضغط الزر مرة أخرى للمتابعة": "Appuyez de nouveau sur le bouton pour continuer", "لا يوجد اتصال بالإنترنت": "Pas de connexion internet", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Connexion Google impossible. Réessayez plus tard.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Votre compte est lié à Google et n'a pas besoin de mot de passe"});
 function init() {
   startOneSignal();
   micRefresh(); try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'notifications' }).then((p) => p.addEventListener('change', () => { renderNotifPerm(); osLink(); })).catch(() => {}); } catch (e) { /* ignored */ }

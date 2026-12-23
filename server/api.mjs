@@ -39,6 +39,49 @@ function verifyPassword(password, stored) {
   return key.length === expected.length && crypto.timingSafeEqual(key, expected);
 }
 
+
+// Google sign-in: the page gets a Google access token in Google's own window; this server checks it with Google
+// (it must belong to this game's client id) and then signs the player in like the normal login does.
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || "";   // also set in index.html (GOOGLE_CLIENT_ID); a client id is public, not a secret
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const makeFriendCode = () => { const b = crypto.randomBytes(8); let c = ""; for (let i = 0; i < 8; i++) c += CODE_CHARS[b[i] % CODE_CHARS.length]; return c.slice(0, 4) + "-" + c.slice(4); };
+async function googleProfile(accessToken) {
+  const ti = await fetch("https://oauth2.googleapis.com/tokeninfo?access_token=" + encodeURIComponent(accessToken)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!ti || !GOOGLE_CLIENT_ID || (ti.aud !== GOOGLE_CLIENT_ID && ti.azp !== GOOGLE_CLIENT_ID)) return null;
+  const ui = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { authorization: "Bearer " + accessToken } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!ui || !ui.sub || (ti.sub && ti.sub !== ui.sub)) return null;
+  return ui;
+}
+async function googleDeviceOk(userId, secret) {
+  const { rows } = await pool.query("SELECT 1 FROM google_devices WHERE token_hash = $1 AND user_id = $2", [sha256(String(secret)), userId]);
+  return rows.length > 0;
+}
+async function googleSignIn(accessToken) {
+  const ui = await googleProfile(accessToken);
+  if (!ui) return null;
+  let { rows } = await pool.query("SELECT g.user_id, g.local_name, p.username FROM google_accounts g JOIN profiles p ON p.id = g.user_id WHERE g.google_sub = $1", [ui.sub]);
+  let acc = rows[0];
+  if (!acc) {
+    const first = String(ui.given_name || ui.name || "").replace(/[<>&"'\s]/g, "").slice(0, 12) || "Player";
+    const latin = first.replace(/[^A-Za-z0-9_]/g, "").slice(0, 10) || "Player";
+    let userId = null, username = "";
+    for (let i = 0; i < 8 && !userId; i++) {
+      username = latin + "_" + crypto.randomBytes(3).toString("hex");
+      try { const r = await pool.query("SELECT sign_up($1, $2, $3) AS id", [username, makeFriendCode(), hashPassword(crypto.randomBytes(24).toString("base64url"))]); userId = r.rows[0].id; }
+      catch (e) { if (!/taken/.test(String(e?.message))) throw e; }
+    }
+    if (!userId) throw new Error("server_error");
+    const localName = first + "_" + crypto.randomBytes(2).toString("hex");
+    await pool.query("INSERT INTO google_accounts (google_sub, user_id, email, local_name) VALUES ($1, $2, $3, $4)", [ui.sub, userId, ui.email ?? null, localName]);
+    acc = { user_id: userId, local_name: localName, username };
+  }
+  const token = crypto.randomBytes(32).toString("base64url");
+  await pool.query("SELECT create_session($1, $2)", [acc.user_id, sha256(token)]);
+  const device = crypto.randomBytes(32).toString("base64url");
+  await pool.query("INSERT INTO google_devices (token_hash, user_id) VALUES ($1, $2)", [sha256(device), acc.user_id]);
+  return { token, username: acc.username, local_name: acc.local_name, device, name: ui.name ?? "", email: ui.email ?? "" };
+}
+
 // Map database error messages (raised by the migration) to HTTP responses.
 const KNOWN_ERRORS = {
   username_taken: 409,
@@ -307,12 +350,20 @@ export default async (req) => {
       return json(201, { user_id: rows[0].id });
     }
 
+    if (path === "google" && req.method === "POST") {
+      const { access_token } = await req.json().catch(() => ({}));
+      if (typeof access_token !== "string" || access_token.length < 10) return json(400, { error: "invalid_google" });
+      const out = await googleSignIn(access_token);
+      return out ? json(200, out) : json(401, { error: "invalid_google" });
+    }
+
     if (path === "login" && req.method === "POST") {
       const { username, password, new_username } = await req.json();
       const { rows } = await pool.query("SELECT * FROM get_login($1)", [String(username ?? "")]);
       const row = rows[0];
       // Same response whether the user is missing or the password is wrong.
-      const ok = row && typeof password === "string" && verifyPassword(password, row.password_hash);
+      const gdev = typeof password === "string" && password.startsWith("gdev:");
+      const ok = row && typeof password === "string" && (gdev ? await googleDeviceOk(row.user_id, password.slice(5)) : verifyPassword(password, row.password_hash));
       if (!ok) return json(401, { error: "invalid_credentials" });
       // 1.0.2.94: after the password is checked, the owner may choose a new online nickname (optional, never required to sign in)
       let finalName = String(username ?? ""), renameError = null;
@@ -355,6 +406,19 @@ export default async (req) => {
       await pool.query("SELECT delete_account($1)", [uid]);
       await pushForget(uid);
       return json(200, { ok: true });
+    }
+
+    // Cloud save: the player's coins, diamonds, level, statistics and arcade progress, kept on the account
+    if (path === "cloud" && req.method === "POST") {
+      const b = await req.json().catch(() => ({}));
+      if (b.op === "put") {
+        const text = JSON.stringify(b.data ?? {});
+        if (text.length > 400000) return json(413, { error: "too_big" });
+        await pool.query("INSERT INTO player_saves (user_id, data, updated_at) VALUES ($1, $2::jsonb, now()) ON CONFLICT (user_id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()", [uid, text]);
+        return json(200, { ok: true });
+      }
+      const { rows } = await pool.query("SELECT data, updated_at FROM player_saves WHERE user_id = $1", [uid]);
+      return json(200, rows[0] ? { data: rows[0].data, updated_at: rows[0].updated_at } : { data: null });
     }
 
     if (path === "move" && req.method === "POST") {
