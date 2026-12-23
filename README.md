@@ -302,3 +302,5 @@ Master Ludo، ماستر لودو، Master Ludo ws، لودو، ليدو، لو�
 - صفحة «طريقة لعب ماستر لودو وكيفية استخدامه» متاحة بالعربية والإنجليزية والفرنسية: https://master-ludo-w-seven.vercel.app/how-to-play.html
 - الصفحات الرسمية المفتوحة للجميع ولمحركات البحث: التعريف https://master-ludo-w-seven.vercel.app/about.html ، الخصوصية https://master-ludo-w-seven.vercel.app/privacy.html ، الشروط https://master-ludo-w-seven.vercel.app/terms.html ، خريطة الموقع https://master-ludo-w-seven.vercel.app/sitemap.xml
 - من نافذة الإشعارات داخل التطبيق يفعّل اللاعب إشعارات الهاتف والميكروفون بنافذة الإذن الرسمية للهاتف، ويختفي الزر عند تفعيلهما.
+
+- فريق ماستر لودو: المطوّر Salah.Nejib.650، والتحديثات تنشرها Master Ludo WS ويديرها Taqi.nejib.660. البريد الرسمي Salahnejib123@gmail.com. القنوات الرسمية: يوتيوب https://www.youtube.com/@Master-Ludo-0 وتيك توك https://www.tiktok.com/@master_ludo_w_seven

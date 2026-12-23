@@ -69,6 +69,9 @@ img.poster{display:block;max-width:300px;width:70%;margin:14px auto;border-radiu
 '''
 page = app(page)
 page = page.replace('</body>', '<script src="page-lang.js"></script>\n</body>')
+MLEXTRA = '<meta name="keywords" content="ماستر لودو, Master Ludo, Master Ludo ws, سياسة خصوصية ماستر لودو, طريقة لعب ماستر لودو, Master Ludo privacy policy, how to play Master Ludo, politique de confidentialité Master Ludo, comment jouer Master Ludo, Salah.Nejib.650, Taqi.nejib.660, Salahnejib123@gmail.com">\n<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Master Ludo ws", "alternateName": ["Master Ludo", "ماستر لودو", "Master Ludo WS"], "url": "https://master-ludo-w-seven.vercel.app/", "logo": "https://master-ludo-w-seven.vercel.app/icon-512.png", "email": "Salahnejib123@gmail.com", "founder": {"@type": "Person", "name": "Salah.Nejib.650"}, "member": [{"@type": "Person", "name": "Taqi.nejib.660"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "Salahnejib123@gmail.com", "availableLanguage": ["ar", "en", "fr"]}, "sameAs": ["https://www.youtube.com/@Master-Ludo-0", "https://www.tiktok.com/@master_ludo_w_seven"]}</script>\n'
+import re as _re
+page = _re.sub(r'<meta name="keywords"[^>]*>\n', '', page).replace('</head>', MLEXTRA + '</head>', 1)
 open('about.html', 'w', encoding='utf-8').write(page)
 s = open('index.html', encoding='utf-8').read()
 blk = '<!--ml-text-->\n<noscript><main dir="rtl" lang="ar" style="max-width:760px;margin:0 auto;padding:18px;color:#222;background:#fff;line-height:1.8"><h1>Master Ludo (ماستر لودو)</h1><p><a href="about.html">صفحة التعريف الكاملة</a> · <a href="llms.txt">النص الكامل</a></p>\n' + body + '\n</main></noscript>\n<!--/ml-text-->'
