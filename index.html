@@ -1135,6 +1135,7 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .emogrid button:active{transform:scale(.88)}
 .emobub{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:9450;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(20,24,52,.92);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:emopop .35s cubic-bezier(.2,1.4,.4,1)}
 .emobub b{font-size:2rem;line-height:1}
+.emobub.voice{gap:12px;padding:12px 24px;border-radius:22px;font-size:1.25rem;border:2px solid rgba(125,255,176,.6);background:linear-gradient(180deg,#1f2c63,#10173d);box-shadow:0 12px 34px rgba(0,0,0,.6),0 0 26px rgba(56,208,122,.4)}.emobub.voice b{font-size:2.4rem}.emobub.voice span{font-size:1.25rem}
 .emobub.txt{max-width:min(80vw,360px);border-radius:16px;padding:6px 14px}.emobub.txt span{font-size:.92rem;line-height:1.4;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chatrow{display:flex;gap:6px;align-items:center}
 .chatrow[hidden],.chathint[hidden]{display:none}
@@ -8205,7 +8206,7 @@ const olTok = () => store.get('gs_online_token', '');
 let olMe = null, olTimer = null, olHb = null;
 
 // 1.0.4.10: connection quality for online matches (speed of the replies) + one full minute to come back
-const NET = { ema: 0, lastOk: Date.now(), lastFail: 0, fails: 0, q: 'good', offAt: 0, lastHb: 0, lastClaim: 0, wasOff: false, MAX: 60000 };
+const NET = { opPoll: 1000, ema: 0, lastOk: Date.now(), lastFail: 0, fails: 0, q: 'good', offAt: 0, lastHb: 0, lastClaim: 0, wasOff: false, MAX: 60000 };
 function netOk(ms) { NET.ema = NET.ema ? NET.ema * 0.7 + ms * 0.3 : ms; NET.lastOk = Date.now(); NET.fails = 0; if (NET.wasOff) setTimeout(netTick, 0); }
 function netFail() { NET.lastFail = Date.now(); NET.fails++; }
 function netQuality() {
@@ -8243,12 +8244,12 @@ function netTick() {
     if (LD.id) ldSync(true); else if (CO.id) coFetch(true);
     netShow(T('تم الاتصال بالإنترنت'), T('ندخل المباراة الآن...'), 1500);
   }
-  if (now - (NET.oppAt || 0) > (NET.opGone ? 800 : 2000)) {                  // is the other player still there? (his last sign of life, in seconds)
+  if (now - (NET.oppAt || 0) > (NET.opGone ? 500 : NET.opPoll)) {                  // is the other player still there? (his last sign of life, in seconds)
     NET.oppAt = now; const mid = LD.id || CO.id;
     if (mid) olCall('rpc/opp_seen', { p_match_id: mid }).then((r) => { const a = r && r[0] ? Number(Object.values(r[0])[0]) : 0; NET.oppAgo = isNaN(a) ? 0 : a; NET.oppTs = Date.now(); }).catch(() => {});
   }
   const oppAgo = (NET.oppAgo || 0) + (now - (NET.oppTs || now)) / 1000;
-  if (oppAgo > 12) {                                    // the opponent lost the connection: a centred window over the blurred game
+  if (oppAgo > 6) {                                    // the opponent lost the connection: a centred window over the blurred game
     NET.opGone = true; ov.hidden = false; ov.querySelector('.netw.big').dataset.q = 'mid'; $('netN').hidden = true;   // no counter here: he is told the other player has a minute
     $('netT').textContent = T('الخصم غير متصل بالإنترنت');
     $('netP').textContent = T('جارٍ الاتصال بالخصم... لديه 60 ثانية للعودة، وإلا تفوز بالمباراة.');
@@ -8258,8 +8259,8 @@ function netTick() {
     NET.opGone = false; netShow(T('تمت عودة الخصم'), T('جارٍ الاتصال بالخصم...'), 1500); return;
   }
   ov.hidden = true;
-  if (now - NET.lastHb > 8000) { NET.lastHb = now; olCall('rpc/heartbeat', {}).catch(() => {}); olCall('rpc/match_ping', { p_match_id: LD.id || CO.id }).catch(() => {}); }   // a sign of life every 10 seconds during a match
-  if (now - NET.lastClaim > 5000) {                  // if the other player has been gone for a minute, the match is ours
+  if (now - NET.lastHb > 3000) { NET.lastHb = now; olCall('rpc/heartbeat', {}).catch(() => {}); olCall('rpc/match_ping', { p_match_id: LD.id || CO.id }).catch(() => {}); }   // a sign of life every 10 seconds during a match
+  if (now - NET.lastClaim > 2000) {                  // if the other player has been gone for a minute, the match is ours
     NET.lastClaim = now;
     const id = LD.id || CO.id;
     if (id) olCall('rpc/claim_forfeit', { p_match_id: id }).then((rows) => { if (rows && rows[0]) { if (LD.id) ldSync(true); else coFetch(true); toast(T('غاب خصمك أكثر من دقيقة، فزت بالمباراة'), 3200); } }).catch(() => {});
@@ -8327,7 +8328,8 @@ function sentMakeRoom(fn) {   // an incoming message: the "sent" card steps asid
 }
 function chatShow(text, who, ms) {
   if (sentMakeRoom(() => chatShow(text, who, ms))) return;
-  const b = $('emoBub'); b.className = 'emobub txt'; b.replaceChildren(h('span', null, who + ': ' + text)); b.hidden = false;
+  const b = $('emoBub'), voice = text === '🎤'; b.className = 'emobub txt' + (voice ? ' voice' : ''); b.replaceChildren(h('span', null, who + ': ' + text)); b.hidden = false;
+  try { const tb = document.querySelector($('s-game').hidden ? '#s-chess .topbar' : '#s-game .topbar'); if (tb) b.style.top = Math.round(tb.getBoundingClientRect().bottom + 10) + 'px'; } catch (e) { /* the default place stays */ }
   b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
   clearTimeout(EMO.hide); EMO.hide = setTimeout(() => { b.hidden = true; b.className = 'emobub'; }, ms || 4500);
 }
