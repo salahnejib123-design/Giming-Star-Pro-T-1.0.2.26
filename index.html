@@ -8407,8 +8407,7 @@ function chatPlay(url, who) {
     const a = EMO.player || (EMO.player = new Audio());
     a.pause(); a.src = url; a.volume = 1; a.currentTime = 0;
     const pr = a.play(); if (pr && pr.catch) pr.catch(() => { chatShow('🎤 ' + T('اضغط للسماع'), who, 6000); EMO.pendingAudio = url; });
-    chatShow('🎤', who, 5000);
-  } catch (e) { /* the sound is optional */ }
+  } catch (e) { /* the sound is optional */ }   // no card while the voice plays: it should feel like speech, not a recording
 }
 function emoTick(inM) {
   const loc = inM ? ((LD.id && LD.leftBy) ? onlineBots() : null) : emoLocal(); EMO.loc = loc;   // the friend left and the robots play on: text and emoji only, answered by the robots
