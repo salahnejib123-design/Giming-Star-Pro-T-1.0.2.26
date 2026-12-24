@@ -850,7 +850,7 @@ html[data-theme=night] .splash{background-color:#04061a}
 
 /* ===== main menu: floating-island buttons (real buttons: live text, press effect, gentle float) ===== */
 #s-menu{gap:0;justify-content:flex-start}
-#s-menu .menu-list{display:flex;flex-direction:column;gap:0}
+#s-menu .menu-list{display:flex;flex-direction:column;gap:0;padding-top:12%}
 .isl{display:block;position:relative;width:var(--w);aspect-ratio:var(--ar);margin:-7% 0 0;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;border-radius:0!important;cursor:pointer;color:var(--tc);-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.3,1.6,.5,1),filter .14s;container-type:inline-size;text-align:center;font:inherit;overflow:visible!important}
 .isl::before,.isl::after{display:none!important}
 .isl[hidden]{display:none}
@@ -867,16 +867,9 @@ html[data-theme=night] .splash{background-color:#04061a}
 .isl .fl small{display:none!important;max-width:100%;max-height:2.35em;font-size:4.1cqw;font-weight:700;line-height:1.15;white-space:normal;overflow:hidden;opacity:.95;text-shadow:0 1px 0 rgba(0,0,0,.3)}
 .isl.i-multi .fl b,.isl.i-multi .fl small{text-shadow:0 1px 0 rgba(255,255,255,.45)}
 
-/* compact brand row on the main menu */
-#s-menu .menu-list{padding-top:9%}
-#s-menu .tiles .tile b{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.12;font-size:min(.74rem,3.3vw);text-align:center}
-#s-menu .mbrand{position:relative;z-index:3;flex-direction:row;justify-content:center;align-items:center;gap:8px;min-height:46px;padding:4px 92px 4px 8px;margin:0}
-#s-menu .mbrand .logo{width:38px;height:38px;flex:none}
-#s-menu .mbrand h1{font-size:1.3rem;margin:0;line-height:1.1;white-space:nowrap}
-#s-menu .mbrand .topupbtn,#s-menu .mbrand .notifround{width:38px;height:38px;top:4px}
-#s-menu .mbrand .topupbtn{inset-inline-end:4px}
-#s-menu .mbrand .notifround{inset-inline-end:48px}
-html[dir="rtl"] #s-menu .mbrand{padding:4px 8px 4px 92px}
+/* menu brand: original look, with breathing room */
+#s-menu .mbrand{position:relative;z-index:3;margin:14px 0 4px;padding:0}
+#s-menu .mbrand h1{margin:2px 0 0}
 .isl:active{transform:scale(.95) translateY(3px);filter:brightness(1.08) saturate(1.12)}
 .isl:active .isl-bg{filter:drop-shadow(0 3px 5px rgba(0,10,50,.5))}
 .isl:focus-visible{outline:3px solid #ffe27a;outline-offset:2px;border-radius:24px!important}
