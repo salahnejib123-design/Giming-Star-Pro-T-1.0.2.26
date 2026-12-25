@@ -1174,7 +1174,8 @@ html[dir=rtl] .sp-bar i{transform-origin:right center}
 .hdot{width:12px;height:12px;border-radius:50%;background:#38d07a;box-shadow:0 0 0 0 rgba(56,208,122,.7);animation:hdotp 1.4s infinite;flex:0 0 auto}
 @keyframes hdotp{70%{box-shadow:0 0 0 10px rgba(56,208,122,0)}100%{box-shadow:0 0 0 0 rgba(56,208,122,0)}}
 
-.emobtn{font-size:1.1rem;padding:4px 9px;line-height:1}
+.emobtn{font-size:1.1rem;padding:4px 9px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.emobtn svg{display:block}
 .emobtn[hidden]{display:none}
 .emopanel{position:fixed;top:56px;inset-inline-end:10px;z-index:9400;display:flex;flex-direction:column;gap:8px;width:min(92vw,330px);padding:10px;border-radius:18px;background:linear-gradient(180deg,rgba(40,46,84,.97),rgba(20,24,52,.97));border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .emopanel[hidden],.emobub[hidden]{display:none}
@@ -1677,7 +1678,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   <div class="topbar">
     <button class="btn small" id="btnPause" aria-label="قائمة المباراة"><i class="ic" data-ic="menu"></i></button>
     <div class="turn-chip" id="turnChip"><i></i><span id="turnName">—</span><em id="turnTimer" hidden></em></div>
-    <button class="btn small emobtn" type="button" hidden aria-label="رموز تعبيرية">😊</button>
+    <button class="btn small emobtn" type="button" hidden aria-label="رموز تعبيرية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.8 10.6 13.7"/><path d="M21.5 2.8 14.6 21.2l-4-7.5-7.6-4z"/></svg></button>
     <span class="netw" data-q="good" hidden aria-label="جودة الاتصال" role="img"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="a3" d="M2.5 9a14 14 0 0 1 19 0"/><path class="a2" d="M5.8 12.5a9.4 9.4 0 0 1 12.4 0"/><path class="a1" d="M9 16a4.8 4.8 0 0 1 6 0"/><circle class="a0" cx="12" cy="19.3" r="1.6"/><path class="sl" d="M4 4l16 16"/></svg></span>
     <span class="coinpill" id="coinGame"><svg viewBox="-1 -1 2 2" width="22" height="22" aria-hidden="true"><circle r=".92" fill="#ffc21a" stroke="#b36b00" stroke-width=".12"/><circle r=".62" fill="none" stroke="#fff3b0" stroke-width=".1"/><path d="M0 -.38 L.1 -.12 L.38 -.1 L.16 .08 L.24 .36 L0 .2 L-.24 .36 L-.16 .08 L-.38 -.1 L-.1 -.12Z" fill="#fff3b0"/></svg><b class="coinval">0</b></span>
     <button class="btn small hintbtn" id="btnHint" aria-label="تلميح" hidden><span class="ic" data-ic="bulb"></span><i class="badge" id="hintN">0</i></button>
@@ -1698,7 +1699,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   <div class="topbar">
     <button class="btn small" id="chMenu" aria-label="قائمة الشطرنج"><i class="ic" data-ic="menu"></i></button>
     <div class="turn-chip" id="chTurn"><i></i><span id="chTurnName">—</span></div>
-    <button class="btn small emobtn" type="button" hidden aria-label="رموز تعبيرية">😊</button>
+    <button class="btn small emobtn" type="button" hidden aria-label="رموز تعبيرية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.8 10.6 13.7"/><path d="M21.5 2.8 14.6 21.2l-4-7.5-7.6-4z"/></svg></button>
     <span class="netw" data-q="good" hidden aria-label="جودة الاتصال" role="img"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="a3" d="M2.5 9a14 14 0 0 1 19 0"/><path class="a2" d="M5.8 12.5a9.4 9.4 0 0 1 12.4 0"/><path class="a1" d="M9 16a4.8 4.8 0 0 1 6 0"/><circle class="a0" cx="12" cy="19.3" r="1.6"/><path class="sl" d="M4 4l16 16"/></svg></span>
     <span class="coinpill" id="coinChess"><svg viewBox="-1 -1 2 2" width="22" height="22" aria-hidden="true"><circle r=".92" fill="#ffc21a" stroke="#b36b00" stroke-width=".12"/><circle r=".62" fill="none" stroke="#fff3b0" stroke-width=".1"/><path d="M0 -.38 L.1 -.12 L.38 -.1 L.16 .08 L.24 .36 L0 .2 L-.24 .36 L-.16 .08 L-.38 -.1 L-.1 -.12Z" fill="#fff3b0"/></svg><b class="coinval">0</b></span>
     <button class="btn small" id="chMoves" aria-label="سجل النقلات">≡</button>
@@ -3526,8 +3527,8 @@ const PLIGHT = ['#58e592', '#ffe27a', '#7fbcff', '#ff7a89'];
 const PDARK_BASE = PDARK.slice(), PLIGHT_BASE = PLIGHT.slice();
 const INK = '#26306a';
 const VIEWS = {
-  portrait: { vb: [-0.7, -0.7, 16.4, 21.2], ox: 0, oy: 2.4 },     // cards above and below the board
-  wide: { vb: [-0.2, -0.2, 24.9, 16.4], ox: 4.7, oy: 0.5 }               // cards on the left and right of the board
+  portrait: { vb: [-0.5, -0.5, 16, 20.8], ox: 0, oy: 2.4 },     // cards above and below the board
+  wide: { vb: [0, 0, 24.5, 16], ox: 4.7, oy: 0.5 }               // cards on the left and right of the board
 };
 const board = $('board');
 let gRoot, gBase, gHi, gTok, gCards, TOK = [], DICE = [], CARD = [], VIEW = '';
@@ -3575,7 +3576,7 @@ function buildBoard() {
   el('feDropShadow', { dx: 0, dy: 0.28, stdDeviation: 0.22, 'flood-color': '#02103a', 'flood-opacity': 0.6 }, sh);
 
   gRoot = el('g', {}, board);
-  el('rect', { x: -0.7, y: -0.7, width: 16.4, height: 16.4, rx: 1, fill: '#ffffff', stroke: '#14151f', 'stroke-width': 0.06, filter: 'url(#bshadow)' }, gRoot);
+  el('rect', { x: -0.5, y: -0.5, width: 16, height: 16, rx: 0.9, fill: '#ffffff', stroke: '#14151f', 'stroke-width': 0.06, filter: 'url(#bshadow)' }, gRoot);
   el('rect', { x: 0, y: 0, width: 15, height: 15, fill: '#ffffff', stroke: '#14151f', 'stroke-width': 0.08 }, gRoot);
   gBase = [];
   for (let c = 0; c < 4; c++) {
@@ -8388,6 +8389,22 @@ function netQuality() {
   if (NET.ema > 550) return 'mid';
   return 'good';
 }
+const PROBE = { ms: 0, fail: 0, at: 0, busy: false };   // a tiny request to our own site, so the signal follows the real connection in every game
+function netProbe() {
+  const now = Date.now(); if (PROBE.busy || now - PROBE.at < 4000) return;
+  PROBE.busy = true; PROBE.at = now; const t0 = performance.now();
+  fetch('robots.txt?p=' + now, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('x'); return r.text(); })
+    .then(() => { const ms = performance.now() - t0; PROBE.ms = PROBE.ms ? PROBE.ms * 0.5 + ms * 0.5 : ms; PROBE.fail = 0; })
+    .catch(() => { PROBE.fail++; }).finally(() => { PROBE.busy = false; });
+}
+function netLocalQuality() {
+  const c = navigator.connection || {}, et = String(c.effectiveType || '');
+  if (navigator.onLine === false || PROBE.fail >= 2) return 'off';
+  if (PROBE.fail === 1 || PROBE.ms > 1300 || /2g/.test(et) || c.rtt > 1000) return 'bad';
+  if (PROBE.ms > 550 || et === '3g' || c.rtt > 450) return 'mid';
+  return 'good';
+}
+const NETRANK = { good: 0, mid: 1, bad: 2, off: 3 };
 function netShow(title, sub, ms) {   // a green-wifi window for a moment (the other player is connected)
   const ov = $('netOv'); NET.hold = Date.now() + ms;
   ov.querySelector('.netw.big').dataset.q = 'good'; $('netN').hidden = true; $('netT').textContent = title; $('netP').textContent = sub; ov.hidden = false;
@@ -8396,7 +8413,10 @@ function netShow(title, sub, ms) {   // a green-wifi window for a moment (the ot
 function netInMatch() { return !!((typeof LD !== 'undefined' && LD.id && LD.active && G && G.online && !$('s-game').hidden) || (typeof CO !== 'undefined' && CO.id && CO.active && CG && CG.online && !$('s-chess').hidden)); }
 function netTick() {
   const inM = netInMatch(), q = netQuality(), now = Date.now();
-  document.querySelectorAll('.netw:not(.big)').forEach((n) => { n.hidden = !inM; n.dataset.q = q; n.setAttribute('aria-label', T('جودة الاتصال')); });
+  const inAny = inM || !$('s-game').hidden || !$('s-chess').hidden;       // the signal shows in every match, also the local ones
+  if (inAny) netProbe();
+  const ql = netLocalQuality(), qs = inM ? (NETRANK[ql] > NETRANK[q] ? ql : q) : ql;
+  document.querySelectorAll('.netw:not(.big)').forEach((n) => { n.hidden = !inAny; n.dataset.q = qs; n.setAttribute('aria-label', T('جودة الاتصال')); });
   emoTick(inM);
   const ov = $('netOv');
   if (now < (NET.hold || 0)) return;                    // a short "connected" window is on screen: leave it alone
