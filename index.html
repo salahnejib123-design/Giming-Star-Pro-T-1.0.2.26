@@ -1313,7 +1313,6 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <li><b>العين:</b> القطعة التي تستقر عليها محمية تماماً من الأكل.</li>
 <li><b>السهم (السرعة):</b> بعد استقرارك عليه تتقدم من 1 إلى 4 مربعات إضافية بحسب ما تختار.</li>
 <li><b>التهديف (التقاطع):</b> تبدّل مكان قطعتك مع قطعة خصم غير محمية على المسار.</li>
-<li><b>الحصار (المنزل):</b> ما دامت قطعتك عليه لا تستطيع قطعة خصم الاستقرار على المربع، وقطعتك محمية.</li>
 </ul>
 <p><b>أدوات داخل المباراة</b></p>
 <ul>
@@ -2237,7 +2236,7 @@ const HOME = [
   [[13, 7], [12, 7], [11, 7], [10, 7], [9, 7]]
 ];
 const SYM = {};
-[['eye', 8], ['arrow', 4], ['aim', 11], ['house', 2]].forEach(([k, o]) => {
+[['eye', 8], ['arrow', 4], ['aim', 11]].forEach(([k, o]) => {
   for (let j = 0; j < 4; j++) SYM[o + 13 * j] = k;
 });
 const absIdx = (c, p) => (START[c] + p) % 52;
@@ -3527,8 +3526,8 @@ const PLIGHT = ['#58e592', '#ffe27a', '#7fbcff', '#ff7a89'];
 const PDARK_BASE = PDARK.slice(), PLIGHT_BASE = PLIGHT.slice();
 const INK = '#26306a';
 const VIEWS = {
-  portrait: { vb: [-0.5, -0.5, 16, 20.8], ox: 0, oy: 2.4 },     // cards above and below the board
-  wide: { vb: [0, 0, 24.5, 16], ox: 4.7, oy: 0.5 }               // cards on the left and right of the board
+  portrait: { vb: [-0.7, -0.7, 16.4, 21.2], ox: 0, oy: 2.4 },     // cards above and below the board
+  wide: { vb: [-0.2, -0.2, 24.9, 16.4], ox: 4.7, oy: 0.5 }               // cards on the left and right of the board
 };
 const board = $('board');
 let gRoot, gBase, gHi, gTok, gCards, TOK = [], DICE = [], CARD = [], VIEW = '';
@@ -3541,8 +3540,7 @@ function drawSym(parent, type, x, y, scale) {
   const g = el('g', { transform: `translate(${x} ${y}) scale(${scale || 1})` }, parent);
   const st = { fill: col, 'fill-opacity': 0.2, stroke: col, 'stroke-width': 0.06, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
   if (type === 'eye') {
-    el('path', Object.assign({ d: 'M-.34 0 Q0 -.27 .34 0 Q0 .27 -.34 0Z' }, st), g);
-    el('circle', { r: 0.11, fill: col }, g);
+    el('path', { d: 'M0 -.3 L.09 -.09 L.3 -.07 L.14 .07 L.19 .29 L0 .17 L-.19 .29 L-.14 .07 L-.3 -.07 L-.09 -.09Z', fill: '#fff', stroke: '#14151f', 'stroke-width': 0.035, 'stroke-linejoin': 'round' }, g);
   } else if (type === 'arrow') {
     el('path', Object.assign({ d: 'M-.3 .3 L.2 -.2', fill: 'none' }, st), g);
     el('path', Object.assign({ d: 'M.32 -.32 L.08 -.26 L.26 -.08 Z', 'fill-opacity': 1 }, st), g);
@@ -3577,7 +3575,7 @@ function buildBoard() {
   el('feDropShadow', { dx: 0, dy: 0.28, stdDeviation: 0.22, 'flood-color': '#02103a', 'flood-opacity': 0.6 }, sh);
 
   gRoot = el('g', {}, board);
-  el('rect', { x: -0.5, y: -0.5, width: 16, height: 16, rx: 0.9, fill: '#ffffff', stroke: '#14151f', 'stroke-width': 0.06, filter: 'url(#bshadow)' }, gRoot);
+  el('rect', { x: -0.7, y: -0.7, width: 16.4, height: 16.4, rx: 1, fill: '#ffffff', stroke: '#14151f', 'stroke-width': 0.06, filter: 'url(#bshadow)' }, gRoot);
   el('rect', { x: 0, y: 0, width: 15, height: 15, fill: '#ffffff', stroke: '#14151f', 'stroke-width': 0.08 }, gRoot);
   gBase = [];
   for (let c = 0; c < 4; c++) {
@@ -4739,7 +4737,6 @@ const TIPS = [
   ['shop', 'مكافأة زيارة التطبيق', 'زيارة تطبيق بنكيلي لمدة دقيقتين تعطيك 1000 عملة، ولمدة خمس دقائق تعطيك 500 ماسة، مرة واحدة لكل منهما.'],
   ['gem', 'الماس', 'الماس يأتي من زيارة بنكيلي لخمس دقائق فقط، ولا يُكتسب من العملات، ويُصرف في المتجر على قطع خاصة.'],
   ['eye', 'استقر على العين عند الخطر', 'قطعتك على مربع العين لا يمكن أكلها، فاجعلها محطة آمنة وأنت قريب من قطع الخصم.'],
-  ['house', 'الحصار يحميك ويسدّ الطريق', 'وقوفك على المنزل يمنع الخصوم من الاستقرار عليه ويحميك من الأكل. استخدمه أمام قطعهم المتقدمة.'],
   ['target', 'التهديف لتبديل المراكز', 'بدّل مكانك مع قطعة خصم متقدمة غير محمية لتقفز للأمام وتؤخّره.'],
   ['arrow', 'السهم ليس إجبارياً', 'اختر 1 إلى 4 مربعات إضافية، أو تخطّ الحركة إن كانت الوجهة خطرة.'],
   ['swords', 'أكل القطع يمنحك رمية إضافية', 'الأكل والستة والوصول إلى المركز كلها رميات إضافية، فخطّط لتسلسل الحركات.'],
@@ -9775,7 +9772,6 @@ function buildRules() {
   <div class="sym-row"><svg data-sym="eye" viewBox="-.5 -.5 1 1" aria-hidden="true"></svg><div><b>${T('العين 👁️')}</b><p class="muted">${T('أي قطعة تستقر عليها تصبح محمية تماماً من الأكل. يمكن أن تتشارك المربع مع قطع الخصوم.')}</p></div></div>
   <div class="sym-row"><svg data-sym="arrow" viewBox="-.5 -.5 1 1" aria-hidden="true"></svg><div><b>${T('السرعة / السهم 🏹')}</b><p class="muted">${T('بعد استقرارك عليه انقر أحد المربعات الملونة لتتقدّم من 1 إلى 4 مربعات إضافية، أو انقر القطعة أو أي مكان فارغ في اللوحة لتخطّي الحركة. لا يتكرر السهم بعد حركة السهم.')}</p></div></div>
   <div class="sym-row"><svg data-sym="aim" viewBox="-.5 -.5 1 1" aria-hidden="true"></svg><div><b>${T('التهديف / التقاطع 🎯')}</b><p class="muted">${T('عندما تقف قطعتك عليه تتوهج بحلقة وردية: انقر قطعتك ثم انقر قطعة خصم على المسار (غير محمية) فيتبدّل المكان فوراً، حتى لو لم يكن دورك. إن كانت القطعة تستطيع المشي أيضاً فانقرها مرة ثانية لتحريكها بدل التبديل. مرة واحدة عند كل وصول.')}</p></div></div>
-  <div class="sym-row"><svg data-sym="house" viewBox="-.5 -.5 1 1" aria-hidden="true"></svg><div><b>${T('الحصار / المنزل 🏠')}</b><p class="muted">${T('ما دامت قطعتك واقفة عليه لا تستطيع قطعة خصم الاستقرار على هذا المربع، فتكون قطعتك محمية من الأكل أيضاً. يمكن للخصم العبور من فوقه، وقطعك أنت تتشارك المربع.')}</p></div></div>
   <h3>${T('لوحة أعداد المحصول')}</h3>
   <p class="muted">${T('تعرض نسبة تقدّم كل لاعب (من 0% إلى 100%) وعدد قطعه في المركز، وتتحدّث بعد كل حركة.')}</p>`;
   const ah = document.createElement('div'); ah.style.display = 'grid'; ah.style.gap = '8px'; ah.appendChild(h('h3', null, T('ألعاب الصالة'))); arcFillRules(ah); $('rulesBody').appendChild(ah);
