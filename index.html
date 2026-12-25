@@ -870,6 +870,8 @@ html[data-theme=night] .splash{background-color:#04061a}
 /* menu brand: original look, with breathing room */
 #s-menu .mbrand{position:relative;z-index:3;margin:14px 0 4px;padding:0}
 #s-menu .mbrand h1{margin:2px 0 0}
+#btnResume:not([hidden])~.i-bot{margin-top:3%}
+#s-menu .tiles .tile b{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.12;font-size:min(.74rem,3.3vw);text-align:center}
 .isl:active{transform:scale(.95) translateY(3px);filter:brightness(1.08) saturate(1.12)}
 .isl:active .isl-bg{filter:drop-shadow(0 3px 5px rgba(0,10,50,.5))}
 .isl:focus-visible{outline:3px solid #ffe27a;outline-offset:2px;border-radius:24px!important}
@@ -1645,8 +1647,8 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
     <h1 class="title name-en" lang="en">Master Ludo</h1>
   </div>
   <div class="menu-list">
-    <button class="isl i-resume" id="btnResume" hidden style="--w:66%;--tx:31.37%;--ty:33.51%;--tw:35.98%;--th:19.62%;--tc:#fff;--ar:900/550"><span class="fl"><img class="isl-bg" src="assets/menu/resume.webp" alt="" draggable="false"><span class="ic" data-ic="play"></span><span><b>استئناف المباراة</b><small>Resume saved match</small></span></span></button>
-    <button class="isl i-bot" id="btnBot" style="--w:76%;--tx:30.74%;--ty:49.96%;--tw:38.94%;--th:14.81%;--tc:#fff;--ar:900/694"><span class="fl"><img class="isl-bg" src="assets/menu/bot.webp" alt="" draggable="false"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت ذكي</b><small>AI Bot Mode</small></span></span></button>
+    <button class="isl i-resume" id="btnResume" hidden style="--w:80%;--tx:31.37%;--ty:33.51%;--tw:35.98%;--th:19.62%;--tc:#fff;--ar:900/550"><span class="fl"><img class="isl-bg" src="assets/menu/resume.webp" alt="" draggable="false"><span class="ic" data-ic="play"></span><span><b>استئناف المباراة</b><small>Resume saved match</small></span></span></button>
+    <button class="isl i-bot" id="btnBot" style="--w:84%;--tx:30.74%;--ty:49.96%;--tw:38.94%;--th:14.81%;--tc:#fff;--ar:900/694"><span class="fl"><img class="isl-bg" src="assets/menu/bot.webp" alt="" draggable="false"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت ذكي</b><small>AI Bot Mode</small></span></span></button>
     <button class="isl i-online" id="btnOnline" style="--w:73%;--tx:13.33%;--ty:40.29%;--tw:55.13%;--th:19.01%;--tc:#fff;--ar:900/649"><span class="fl"><img class="isl-bg" src="assets/menu/online.webp" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أونلاين</b><small>Online · أصدقاء وتحديات</small></span></span></button>
     <button class="isl i-multi" id="btnMulti" style="--w:73%;--tx:32.98%;--ty:40.29%;--tw:55.61%;--th:19.88%;--tc:#4a2a00;--ar:900/651"><span class="fl"><img class="isl-bg" src="assets/menu/multi.webp" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أصدقاء وروبوتات</b><small>Multiplayer · 2–4 · صديق أو روبوت لكل مقعد</small></span></span></button>
   </div>
@@ -8193,18 +8195,20 @@ function renderMenuTexts() { $('whoami').textContent = T('مرحباً {n}', { n
 
 function fitMenuText() {
   try {
-    document.querySelectorAll('#s-menu .isl .fl b').forEach((e) => {
-      e.style.fontSize = ''; e.style.whiteSpace = 'nowrap'; const p = e.parentElement; if (!p.clientWidth) return;
-      const base = parseFloat(getComputedStyle(e).fontSize);
-      let fs = base, n = 0;
-      const wide = () => e.scrollWidth > p.clientWidth * 0.78;
-      while (wide() && fs > 8 && n++ < 90) { fs -= 0.4; e.style.fontSize = fs + 'px'; }
-      if (fs < base * 0.55 && e.textContent.trim().indexOf(' ') > 0) {   // too small on one line: use two lines instead
-        e.style.whiteSpace = 'normal'; e.style.fontSize = ''; fs = base; n = 0;
-        const tall = () => e.scrollHeight > p.clientHeight * 0.95 || e.scrollWidth > p.clientWidth * 0.94;
-        while (tall() && fs > 8 && n++ < 90) { fs -= 0.4; e.style.fontSize = fs + 'px'; }
-      }
+    const bs = [...document.querySelectorAll('#s-menu .isl .fl b')];
+    const W = (document.getElementById('s-menu') || document.body).clientWidth || 400;
+    const target = Math.min(21, Math.max(13, W * 0.046));
+    const sizes = [];
+    bs.forEach((e) => {
+      const p = e.parentElement; if (!p.clientWidth) return;
+      e.style.whiteSpace = 'normal'; e.style.fontSize = target + 'px';
+      let fs = target, n = 0;
+      const bad = () => e.scrollHeight > p.clientHeight * 0.95 || e.scrollWidth > p.clientWidth * 0.94 || e.scrollHeight > fs * 2.5;
+      while (bad() && fs > 8 && n++ < 90) { fs -= 0.4; e.style.fontSize = fs + 'px'; }
+      if (e.closest('#btnResume')) return; sizes.push(fs);
     });
+    const S = sizes.length ? Math.min(...sizes) : target;   // one common size for every island
+    bs.forEach((e) => { if (e.parentElement.clientWidth) { e.style.fontSize = S + 'px'; e.style.whiteSpace = e.textContent.length > 12 && e.scrollWidth > e.parentElement.clientWidth * 0.9 ? 'normal' : 'nowrap'; } });
   } catch (e) { /* ignored */ }
 }
 window.addEventListener('resize', () => setTimeout(fitMenuText, 80));
