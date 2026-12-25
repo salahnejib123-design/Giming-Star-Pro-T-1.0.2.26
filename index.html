@@ -872,6 +872,7 @@ html[data-theme=night] .splash{background-color:#04061a}
 #s-menu .mbrand h1{margin:2px 0 0}
 #btnResume:not([hidden])~.i-bot{margin-top:3%}
 html[dir="rtl"] .isl .fl b{letter-spacing:0}
+.isl .fl b{text-align:center}
 #s-menu .tiles .tile b{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.12;font-size:min(.74rem,3.3vw);text-align:center}
 .isl:active{transform:scale(.95) translateY(3px);filter:brightness(1.08) saturate(1.12)}
 .isl:active .isl-bg{filter:drop-shadow(0 3px 5px rgba(0,10,50,.5))}
@@ -8206,7 +8207,7 @@ function fitMenuText() {
       const one = () => e.scrollWidth <= p.clientWidth * 0.8 && e.scrollHeight <= p.clientHeight * 0.72;
       const two = () => e.scrollWidth <= e.clientWidth && e.scrollHeight <= p.clientHeight * 0.86;
       const a = search('nowrap', one);
-      if (a < 15 && e.textContent.trim().indexOf(' ') > 0) {
+      if (a < 17 && e.textContent.trim().indexOf(' ') > 0) {
         const b = search('normal', two);
         if (b >= a * 0.95) return;
         search('nowrap', one);
