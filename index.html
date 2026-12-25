@@ -863,7 +863,7 @@ html[data-theme=night] .splash{background-color:#04061a}
 .isl .isl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(0,10,50,.4));transition:filter .14s}
 .isl>.fl>.ic,.isl>.fl>.sit{display:none}
 .isl>.fl>span:not(.ic){position:absolute;left:var(--tx);top:var(--ty);width:var(--tw);height:var(--th);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;overflow:hidden;pointer-events:none}
-.isl .fl b{display:block;max-width:100%;font-size:8cqw;font-weight:800;letter-spacing:.015em;line-height:1.1;white-space:normal;overflow-wrap:normal;overflow:hidden;text-overflow:clip;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.isl .fl b{display:block;max-width:100%;font-size:8cqw;font-weight:800;letter-spacing:.035em;line-height:1.1;white-space:normal;overflow-wrap:normal;overflow:hidden;text-overflow:clip;text-shadow:0 1px 1px rgba(0,0,0,.35)}
 .isl .fl small{display:none!important;max-width:100%;max-height:2.35em;font-size:4.1cqw;font-weight:700;line-height:1.15;white-space:normal;overflow:hidden;opacity:.95;text-shadow:0 1px 0 rgba(0,0,0,.3)}
 .isl.i-multi .fl b,.isl.i-multi .fl small{text-shadow:0 1px 0 rgba(255,255,255,.45)}
 
@@ -8195,20 +8195,22 @@ function renderMenuTexts() { $('whoami').textContent = T('مرحباً {n}', { n
 
 function fitMenuText() {
   try {
-    const bs = [...document.querySelectorAll('#s-menu .isl .fl b')];
-    const W = (document.getElementById('s-menu') || document.body).clientWidth || 400;
-    const target = Math.min(27, Math.max(15, W * 0.064));
-    const sizes = [];
-    bs.forEach((e) => {
+    document.querySelectorAll('#s-menu .isl .fl b').forEach((e) => {
       const p = e.parentElement; if (!p.clientWidth) return;
-      e.style.whiteSpace = 'normal'; e.style.fontSize = target + 'px';
-      let fs = target, n = 0;
-      const bad = () => e.scrollHeight > p.clientHeight * 0.95 || e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > fs * 2.5;
-      while (bad() && fs > 8 && n++ < 90) { fs -= 0.4; e.style.fontSize = fs + 'px'; }
-      if (e.closest('#btnResume')) return; sizes.push(fs);
+      const search = (ws, ok) => {           // biggest font size that still fits inside the card
+        e.style.whiteSpace = ws; let lo = 9, hi = 40;
+        for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; e.style.fontSize = mid + 'px'; if (ok()) lo = mid; else hi = mid; }
+        e.style.fontSize = lo + 'px'; return lo;
+      };
+      const one = () => e.scrollWidth <= p.clientWidth * 0.8 && e.scrollHeight <= p.clientHeight * 0.66;
+      const two = () => e.scrollWidth <= e.clientWidth && e.scrollHeight <= p.clientHeight * 0.86;
+      const a = search('nowrap', one);
+      if (a < 15 && e.textContent.trim().indexOf(' ') > 0) {
+        const b = search('normal', two);
+        if (b >= a * 0.95) return;
+        search('nowrap', one);
+      }
     });
-    const S = sizes.length ? Math.min(...sizes) : target;   // one common size for every island
-    bs.forEach((e) => { if (e.parentElement.clientWidth) { e.style.fontSize = S + 'px'; e.style.whiteSpace = 'normal'; } });
   } catch (e) { /* ignored */ }
 }
 window.addEventListener('resize', () => setTimeout(fitMenuText, 80));
