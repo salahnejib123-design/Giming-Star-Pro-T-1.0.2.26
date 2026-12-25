@@ -386,6 +386,46 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .coinpill.bump{animation:bump .55s ease-out}
 @keyframes bump{30%{transform:scale(1.25)}100%{transform:scale(1)}}
 .winc{color:var(--gold);font-weight:700;text-shadow:0 2px 0 var(--ink)}
+/* ---- tent shop ---- */
+#m-shop{padding:76px 12px 12px}
+.shopframe{position:relative;width:min(100%,calc((100dvh - 90px)*.4616),470px);aspect-ratio:498/1079;padding:5px;border-radius:26px;background:linear-gradient(145deg,#ffe27a,#c98a00 45%,#ffd45a 70%,#a86a00);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 2px #5a3500,inset 0 0 0 1px rgba(255,255,255,.5);animation:pop .14s ease-out}
+.tent{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;container-type:inline-size;background:#2a1a40 url(assets/shop/bg.webp) center/100% 100% no-repeat;direction:ltr;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.tent img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.tent .sh-hdr{position:absolute;left:17.7%;top:0;width:64.7%}
+.tent .sh-hdr h2{position:absolute;left:0;right:0;top:20%;margin:0;text-align:center;font-size:7.4cqw;line-height:1.2;color:#ffc21a;text-shadow:0 .5cqw 0 #6b3a00,0 0 2cqw rgba(255,190,40,.55);direction:rtl}
+.tent .sh-hdr b{position:absolute;top:57%;font-size:4.3cqw;line-height:1;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 .3cqw 0 rgba(0,0,40,.6)}
+.tent .sh-hdr .sh-c{right:60%;text-align:right;width:22%}
+.tent .sh-hdr .sh-d{left:64%;text-align:left;width:22%}
+.tent .sh-x{position:absolute;left:79.5%;top:1.8%;width:10%;padding:0;border:0;background:none;cursor:pointer}
+.tent .sh-btn{position:absolute;left:36.5%;top:94.4%;width:27%;padding:0;border:0;background:none;cursor:pointer;color:#fff}
+.tent .sh-btn span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-head);font-size:5cqw;text-shadow:0 .5cqw 0 #0d5a22,0 0 1cqw rgba(0,0,0,.4);padding-bottom:.6cqw}
+.tent .sh-x:active,.tent .sh-btn:active,.tent .sh-it:active,.tent .sh-pl:active{transform:scale(.95)}
+.tent .sh-it,.tent .sh-pl,.tent .sh-card{position:absolute;padding:0;border:0;background:none;cursor:pointer;font-family:var(--f-body);transform-origin:50% 100%;transition:transform .08s;-webkit-appearance:none;appearance:none}
+.tent .sh-it>img.sp,.tent .sh-card>img.sp{filter:drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.45))}
+.tent .sh-tag{position:absolute;left:50%;width:12.2cqw;aspect-ratio:88/38;transform:translateX(-50%);display:block;bottom:calc(var(--d,0cqw) * -1 - 2.65cqw)}
+.tent .sh-tag>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.tent .sh-tag>span{position:relative;display:flex;align-items:center;justify-content:center;gap:.5cqw;width:100%;height:100%;font-size:2.35cqw;font-weight:800;line-height:1;white-space:nowrap;color:#4a2a00;direction:rtl;padding-bottom:.2cqw}
+.tent .sh-tag.own>span,.tent .sh-tag.eqd>span{color:#fff;text-shadow:0 .25cqw 0 #0d5a22}
+.tent .sh-tag svg{width:3.3cqw;height:3.3cqw;flex:none}
+.tent .sh-it.poor .sh-tag{filter:saturate(.55) brightness(.92)}
+.tent .sh-it.eq .sh-tag{filter:drop-shadow(0 0 1.2cqw #ffe066) drop-shadow(0 0 .5cqw #fff)}
+.tent .sh-it.arm>img.sp{animation:shpulse .7s ease-in-out infinite alternate}
+.tent .sh-it.arm .sh-tag{filter:drop-shadow(0 0 1.4cqw #ff9a1a)}
+.tent .sh-it.arm .sh-tag>span{color:#7a2d00}
+@keyframes shpulse{to{filter:drop-shadow(0 0 2cqw #ffd45a) drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.45));transform:translateY(-.8cqw)}}
+.tent .sh-pl{width:24.5%;aspect-ratio:93/44;cursor:default}
+.tent .sh-pl>img{position:absolute;inset:0;width:100%;height:100%}
+.tent .sh-pl>span{position:absolute;inset:0;display:grid;place-items:center;font-size:2.55cqw;font-weight:800;color:#ffe9b0;text-shadow:0 .3cqw 0 #3a1c00;white-space:nowrap;direction:rtl;padding-bottom:.4cqw}
+.tent .sh-more{cursor:pointer}
+.tent .sh-chip{position:absolute;padding:0 1cqw;height:4.2cqw;border-radius:99px;border:.35cqw solid #c98a00;background:rgba(40,20,5,.78);color:#ffe9b0;font-size:2.2cqw;font-weight:700;cursor:pointer;display:grid;place-items:center;white-space:nowrap}
+.tent .sh-chip[aria-pressed=true]{background:linear-gradient(#ffe27a,#ffb400);color:#4a2a00;border-color:#fff3b0}
+.tent .sh-slots{position:absolute;left:50%;top:13.6%;transform:translateX(-50%);display:flex;gap:1.2cqw;padding:.9cqw 1.5cqw;border-radius:99px;background:rgba(30,12,50,.72);border:.4cqw solid #c98a00;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tent .sh-slots button{position:relative;width:8.6cqw;height:7cqw;border-radius:2cqw;border:.35cqw solid transparent;background:rgba(255,255,255,.1);color:#ffe9b0;padding:0;display:grid;place-items:center;font-size:2.4cqw;font-weight:800;cursor:pointer}
+.tent .sh-slots button[aria-pressed=true]{background:linear-gradient(#ffe27a,#ffb400);border-color:#fff3b0;color:#4a2a00}
+.tent .sh-slots svg{width:5.2cqw;height:5.8cqw;display:block}
+.tent .sh-slots button i{position:absolute;right:.2cqw;bottom:.1cqw;font-style:normal;font-size:2cqw;line-height:1;text-shadow:0 0 .5cqw #000;color:#fff}
+.tent .sh-slots button[aria-pressed=true] i{color:#4a2a00;text-shadow:none}
+.tent .sh-badge{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:var(--f-head);font-size:3.6cqw;color:#fff;text-shadow:0 .3cqw 0 #3a1c60,0 0 .6cqw #3a1c60;line-height:1}
 .shopcard{max-width:560px}
 .shopbody{display:flex;flex-direction:column;gap:14px;overflow:auto;padding-inline-end:2px}
 .shopbody h3{font-size:1.25rem}
@@ -1650,7 +1690,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   </div>
   <div class="menu-list">
     <button class="isl i-resume" id="btnResume" hidden style="--w:96%;--tx:31.37%;--ty:33.51%;--tw:35.98%;--th:19.62%;--tc:#fff;--ar:900/550"><span class="fl"><img class="isl-bg" src="assets/menu/resume.webp" alt="" draggable="false"><span class="ic" data-ic="play"></span><span><b>استئناف المباراة</b><small>Resume saved match</small></span></span></button>
-    <button class="isl i-bot" id="btnBot" style="--w:86%;--tx:30.74%;--ty:49.96%;--tw:38.94%;--th:14.81%;--tc:#fff;--ar:900/694"><span class="fl"><img class="isl-bg" src="assets/menu/bot.webp" alt="" draggable="false"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت</b><small>AI Bot Mode</small></span></span></button>
+    <button class="isl i-bot" id="btnBot" style="--w:86%;--tx:30.74%;--ty:47.8%;--tw:38.94%;--th:14.81%;--tc:#fff;--ar:900/694"><span class="fl"><img class="isl-bg" src="assets/menu/bot.webp" alt="" draggable="false"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت</b><small>AI Bot Mode</small></span></span></button>
     <button class="isl i-online" id="btnOnline" style="--w:73%;--tx:13.33%;--ty:40.29%;--tw:55.13%;--th:19.01%;--tc:#fff;--ar:900/649"><span class="fl"><img class="isl-bg" src="assets/menu/online.webp" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أونلاين</b><small>Online · أصدقاء وتحديات</small></span></span></button>
     <button class="isl i-multi" id="btnMulti" style="--w:73%;--tx:32.98%;--ty:40.29%;--tw:55.61%;--th:19.88%;--tc:#4a2a00;--ar:900/651"><span class="fl"><img class="isl-bg" src="assets/menu/multi.webp" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أصدقاء وروبوتات</b><small>Multiplayer · 2–4 · صديق أو روبوت لكل مقعد</small></span></span></button>
   </div>
@@ -2147,10 +2187,21 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 </div>
 
 <div class="modal" id="m-shop" hidden>
-  <div class="card glass shopcard" role="dialog" aria-modal="true" aria-labelledby="t-shop">
-    <div class="row sb"><h2 id="t-shop" style="text-align:start">المتجر</h2><span class="pills"><span class="coinpill" id="coinShop"><svg viewBox="-1 -1 2 2" width="22" height="22" aria-hidden="true"><circle r=".92" fill="#ffc21a" stroke="#b36b00" stroke-width=".12"/><circle r=".62" fill="none" stroke="#fff3b0" stroke-width=".1"/><path d="M0 -.38 L.1 -.12 L.38 -.1 L.16 .08 L.24 .36 L0 .2 L-.24 .36 L-.16 .08 L-.38 -.1 L-.1 -.12Z" fill="#fff3b0"/></svg><b class="coinval">0</b></span><span class="coinpill dia"><svg viewBox="-1 -1 2 2" width="22" height="22" aria-hidden="true"><path d="M-.9 -.2 L-.45 -.7 L.45 -.7 L.9 -.2 L0 .85Z" fill="#7ee8ff" stroke="#1f7fb0" stroke-width=".1" stroke-linejoin="round"/><path d="M-.9 -.2 L.9 -.2 M-.45 -.7 L-.2 -.2 L0 .85 L.2 -.2 L.45 -.7" fill="none" stroke="#dff9ff" stroke-width=".08"/></svg><b class="diacount">0</b></span></span></div>
-    <div id="shopBody" class="shopbody"></div>
-    <button class="btn primary" data-close="m-shop">إغلاق</button>
+  <div class="shopframe" role="dialog" aria-modal="true" aria-labelledby="t-shop">
+    <div class="tent" id="shopScene">
+      <div class="sh-hdr"><img src="assets/shop/hdr.webp" alt="" draggable="false"><h2 id="t-shop">المتجر</h2><b class="sh-c coinval">0</b><b class="sh-d diacount">0</b></div>
+      <button type="button" class="sh-x" data-close="m-shop" title="إغلاق"><img src="assets/shop/close.webp" alt="" draggable="false"></button>
+      <div id="shopBody"></div>
+      <button type="button" class="sh-btn" data-close="m-shop"><img src="assets/shop/btn.webp" alt="" draggable="false"><span>إغلاق</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-shopx" hidden>
+  <div class="card glass shopcard" role="dialog" aria-modal="true" aria-labelledby="t-shopx">
+    <h2 id="t-shopx">المزيد من المتجر</h2>
+    <div id="shopxBody" class="shopbody"></div>
+    <button class="btn primary" data-close="m-shopx">رجوع</button>
   </div>
 </div>
 
@@ -4197,87 +4248,125 @@ document.addEventListener('keydown', (e) => {
 let shopTarget = 'all', shopPending = null, hintArmed = false;
 function h(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
+let hintKind = 'ludo';
+const SH_W = 498, SH_H = 1079, SH_U = 100 / 498;                  // the tent scene is laid out on a 498x1079 grid; everything is placed in percent
+const SH_PX = { pawn: [85, 115], knight: [85, 133], bishop: [85, 136], rook: [85, 118], queen: [85, 149], king: [86, 166], moon: [99, 114], flame: [100, 119], clover: [98, 115], hex: [99, 118], gem: [52, 51], star: [119, 118], heart: [99, 109], bolt: [99, 117], shield: [118, 125], diamond: [96, 100], crown: [122, 113], classic: [103, 126], disc: [90, 90], cone: [89, 108], cardy: [108, 117], cardb: [107, 116], cardp: [107, 115], chestc: [162, 164], chestd: [162, 168], jarc: [71, 101], jarg: [71, 96], coins: [75, 74] };
+// id: [centre x, bottom y, display width, tag offset below the bottom]
+const SH_POS = {
+  pawn: [85, 374, 46, 11], knight: [152, 374, 46, 11], bishop: [217, 374, 46, 11], rook: [283, 382, 46, 11], queen: [348, 382, 46, 11], king: [414, 382, 46, 11],
+  moon: [57, 755, 67, -2], flame: [135, 759, 68, -2], clover: [210, 749, 67, -2],
+  star: [100, 868, 81, -2], heart: [175, 846, 67, -2], bolt: [248, 823, 67, -2],
+  shield: [150, 968, 80, -2], diamond: [225, 944, 65, -2], crown: [298, 918, 83, -2],
+  hex: [205, 628, 60, 14], gem: [265, 628, 34, 14],
+  disc: [398, 478, 44, 13], cone: [458, 478, 38, 13],
+  classic: [432, 986, 74, -6]
+};
+function shPlace(el, cx, bottom, w, k) {
+  const nat = SH_PX[k], hh = w * nat[1] / nat[0];
+  el.style.left = ((cx - w / 2) * SH_U).toFixed(3) + '%';
+  el.style.top = ((bottom - hh) / SH_H * 100).toFixed(3) + '%';
+  el.style.width = (w * SH_U).toFixed(3) + '%';
+}
+function shImg(k, cls) { const i = document.createElement('img'); i.src = 'assets/shop/' + k + '.webp'; i.alt = ''; i.draggable = false; i.className = cls || 'sp'; return i; }
+function shTag(kind, content, d) {
+  const t = h('span', 'sh-tag ' + kind); t.style.setProperty('--d', (d * SH_U).toFixed(2) + 'cqw');
+  t.appendChild(shImg(kind === 'price' ? 'tagprice' : 'tagown', ''));
+  const sp = h('span'); if (typeof content === 'string' && content.charAt(0) === '<') sp.innerHTML = content; else sp.textContent = content;
+  t.appendChild(sp); return t;
+}
+function shPlaque(cx, cy, w, text, cls) {
+  const p = h(cls ? 'button' : 'div', 'sh-pl' + (cls ? ' ' + cls : '')); if (cls) p.type = 'button';
+  p.style.left = ((cx - w / 2) * SH_U) + '%'; p.style.top = ((cy - w * 44 / 93 / 2) / SH_H * 100) + '%'; p.style.width = (w * SH_U) + '%';
+  p.appendChild(shImg('plaque', '')); p.appendChild(h('span', null, text)); return p;
+}
+
 function renderShop() {
   const w = getWallet(), body = $('shopBody'), col = 3;   // the shop always shows its shapes in red (red is colour 3 in the classic order)
-  const top = body.scrollTop;
   body.innerHTML = '';
+  const add = (n) => { body.appendChild(n); return n; };
 
-  // 1) the four pieces: pick which one to swap
-  const s1 = h('div'); s1.style.cssText = 'display:grid;gap:8px';
-  const t1 = h('h3', null, T('قطعي الأربع')); t1.appendChild(h('small', null, T('اختر القطعة التي تريد تبديلها ثم اختر شكلها')));
-  s1.appendChild(t1);
-  const slots = h('div', 'slots');
-  const all = h('button', 'slotbtn'); all.type = 'button'; all.setAttribute('aria-pressed', String(shopTarget === 'all'));
-  const ic = h('span', 'all', '★'); all.append(ic, h('span', null, T('كل القطع')));
+  // decor: pure scenery, never clickable
+  [['chestc', 50, 646, 84], ['chestd', 432, 752, 92], ['jarc', 282, 490, 36], ['jarg', 150, 585, 34], ['coins', 392, 634, 34]].forEach(([k, cx, bt, ww]) => {
+    const im = shImg(k, 'sp'); im.style.position = 'absolute'; shPlace(im, cx, bt, ww, k); im.style.filter = 'drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.4))'; add(im);
+  });
+
+  // 1) the four pieces: pick which one to swap (a glass bar under the title)
+  const slots = h('div', 'sh-slots'); slots.setAttribute('role', 'group');
+  const all = h('button'); all.type = 'button'; all.setAttribute('aria-pressed', String(shopTarget === 'all')); all.textContent = T('الكل');
   all.addEventListener('click', () => { shopTarget = 'all'; shopPending = null; Sound.sfx('click'); renderShop(); });
   slots.appendChild(all);
   for (let i = 0; i < 4; i++) {
-    const b = h('button', 'slotbtn'); b.type = 'button'; b.setAttribute('aria-pressed', String(shopTarget === i));
+    const b = h('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(shopTarget === i));
     b.setAttribute('aria-label', T('القطعة {n}', { n: i + 1 }) + ': ' + T(SKIN_BY[w.equipped[i]].name));
-    b.append(skinPreview(w.equipped[i], col), h('span', null, T('قطعة {n}', { n: i + 1 })));
+    b.append(skinPreview(w.equipped[i], col), h('i', null, String(i + 1)));
     b.addEventListener('click', () => { shopTarget = i; shopPending = null; Sound.sfx('click'); renderShop(); });
     slots.appendChild(b);
   }
-  s1.appendChild(slots);
-  body.appendChild(s1);
+  add(slots);
 
-  // 2) catalog rows
-  CATS.forEach((cat) => {
-    const sec = h('div'); sec.style.cssText = 'display:grid;gap:8px';
-    const t = h('h3', null, T(cat.title)); t.appendChild(h('small', null, T(cat.sub))); sec.appendChild(t);
-    const grid = h('div', 'shop-grid');
-    SKINS.filter((s) => s.cat === cat.id).forEach((s) => {
-      const owned = w.owned.includes(s.id);
-      const eq = shopTarget === 'all' ? w.equipped.every((x) => x === s.id) : w.equipped[shopTarget] === s.id;
-      const armed = shopPending === s.id;
-      const b = h('button', 'item' + (owned ? ' owned' : '') + (eq ? ' eq' : '') + (armed ? ' arm' : '') + (!owned && w[curOf(s)] < s.price ? ' poor' : ''));
-      b.type = 'button'; b.dataset.skin = s.id;
-      b.append(skinPreview(s.id, col), h('span', 'nm', T(s.name)));
-      const st = h('span', 'st');
-      if (eq) st.textContent = T('مُطبّقة ✓');
-      else if (owned) st.textContent = T('تطبيق');
-      else if (armed) st.textContent = T('اضغط للتأكيد');
-      else { st.insertAdjacentHTML('beforeend', s.cur === 'dia' ? DIA_SVG : COIN_SVG); st.appendChild(document.createTextNode(String(s.price))); }
-      b.appendChild(st);
-      b.addEventListener('click', () => onShopItem(s.id));
-      grid.appendChild(b);
-    });
-    sec.appendChild(grid); body.appendChild(sec);
+  // 2) skins on shelves, pedestals, counter
+  const label = (cat) => cat === 'chess' ? T('القطع الشطرنجية') : T('الأشكال المميزة');
+  add(shPlaque(148, 282, 122, label('chess')));
+  add(shPlaque(135, 670, 122, label('special')));
+  SKINS.forEach((s) => {
+    const pos = SH_POS[s.id]; if (!pos) return;
+    const owned = w.owned.includes(s.id);
+    const eq = shopTarget === 'all' ? w.equipped.every((x) => x === s.id) : w.equipped[shopTarget] === s.id;
+    const armed = shopPending === s.id;
+    const b = h('button', 'sh-it' + (owned ? ' owned' : '') + (eq ? ' eq' : '') + (armed ? ' arm' : '') + (!owned && w[curOf(s)] < s.price ? ' poor' : ''));
+    b.type = 'button'; b.dataset.skin = s.id; b.setAttribute('aria-label', T(s.name));
+    shPlace(b, pos[0], pos[1], pos[2], s.id);
+    b.appendChild(shImg(s.id, 'sp'));
+    let tag;
+    if (eq) tag = shTag('own eqd', T('مُطبّقة') + ' ✓', pos[3]);
+    else if (owned) tag = shTag('own', T('مملوكة') + ' ✓', pos[3]);
+    else if (armed) tag = shTag('price', T('تأكيد') + '؟', pos[3]);
+    else tag = shTag('price', (s.cur === 'dia' ? DIA_SVG : COIN_SVG) + '<b>' + s.price + '</b>', pos[3]);
+    if (s.id === 'classic') { tag.style.display = 'none'; const bar = h('span', null, eq ? T('مُطبّقة') + ' ✓' : T('تطبيق')); bar.style.cssText = 'position:absolute;left:12%;right:12%;bottom:7%;height:19%;display:grid;place-items:center;font-size:2.3cqw;font-weight:800;color:#fff;text-shadow:0 .25cqw 0 #0d5a22;white-space:nowrap'; b.appendChild(bar); }
+    b.appendChild(tag);
+    b.addEventListener('click', () => onShopItem(s.id));
+    add(b);
   });
 
-  // 3) hints: one stock for Ludo, one for chess
-  const hintSection = (title, have, buy, note, after) => {
-    const sec = h('div'); sec.style.cssText = 'display:grid;gap:8px';
-    const t = h('h3', null, title); t.appendChild(h('small', null, T('لديك {n} تلميح', { n: have }))); sec.appendChild(t);
-    const packs = h('div', 'packs');
-    HINT_PACKS.forEach((p, k) => {
-      const b = h('button', 'item pack'); b.type = 'button'; b.dataset.pack = k;
-      if (w.coins < p.price) b.classList.add('poor');
-      const n = h('b', null, String(p.n)); const st = h('span', 'st'); st.insertAdjacentHTML('beforeend', COIN_SVG); st.appendChild(document.createTextNode(String(p.price)));
-      b.append(n, h('span', null, T('تلميحات')), st);
-      b.addEventListener('click', () => {
-        const r = buy(p.n, p.price);
-        if (r.ok) { Sound.sfx('home'); toast(T('اشتريت {n} تلميحات', { n: p.n })); } else { Sound.sfx('err'); toast(T('تحتاج {n} عملة إضافية', { n: r.need })); }
-        shopPending = null; renderShop();
-      });
-      packs.appendChild(b);
+  // 3) hints on the lower-left shelf (one stock for Ludo, one for chess)
+  const chess = hintKind === 'chess', have = chess ? w.chessHints : w.hints, buy = chess ? buyChessHints : buyHints;
+  add(shPlaque(148, 432, 122, T('التلميحات') + ' · ' + have));
+  [['لودو', 'ludo', 219, 417], ['شطرنج', 'chess', 219, 441]].forEach(([nm, k, cx, cy]) => {
+    const c = h('button', 'sh-chip', T(nm)); c.type = 'button'; c.setAttribute('aria-pressed', String(hintKind === k));
+    c.style.left = (cx * SH_U) + '%'; c.style.top = (cy / SH_H * 100) + '%'; c.style.transform = 'translate(0,-50%)';
+    c.addEventListener('click', () => { hintKind = k; Sound.sfx('click'); renderShop(); });
+    add(c);
+  });
+  ['cardy', 'cardb', 'cardp'].forEach((k, i) => {
+    const p = HINT_PACKS[i], cx = [78, 132, 188][i];
+    const b = h('button', 'sh-card' + (w.coins < p.price ? ' poor sh-it' : '')); b.type = 'button'; b.dataset.pack = i;
+    b.classList.add('sh-it');
+    b.setAttribute('aria-label', T('{n} تلميحات', { n: p.n }));
+    shPlace(b, cx, 505, 50, k);
+    b.appendChild(shImg(k, 'sp')); b.appendChild(h('span', 'sh-badge', '×' + p.n));
+    b.appendChild(shTag('price', COIN_SVG + '<b>' + p.price + '</b>', 7));
+    b.addEventListener('click', () => {
+      const r = buy(p.n, p.price);
+      if (r.ok) { Sound.sfx('home'); toast(T('اشتريت {n} تلميحات', { n: p.n })); } else { Sound.sfx('err'); toast(T('تحتاج {n} عملة إضافية', { n: r.need })); }
+      shopPending = null; renderShop();
     });
-    sec.appendChild(packs); sec.appendChild(h('p', 'hint', note));
-    body.appendChild(sec);
-  };
-  hintSection(T('التلميحات'), w.hints, buyHints, T('التلميح يضيء أفضل قطعة لتحريكها في دورك. سعر التلميح الواحد داخل المباراة {n} عملات.', { n: HINT_PRICE }));
-  hintSection(T('تلميحات الشطرنج'), w.chessHints, buyChessHints, T('تلميح الشطرنج يقترح أفضل حركة في دورك. سعر التلميح الواحد داخل المباراة {n} عملات.', { n: HINT_PRICE }));
+    add(b);
+  });
 
-  // 4) how to earn
-  const s4 = h('div'); s4.style.cssText = 'display:grid;gap:6px';
-  s4.appendChild(h('h3', null, T('كيف تجمع العملات؟')));
-  const ul = h('ul', 'earn');
-  [T('كل مرة تأكل فيها قطعة خصم: +{n} عملة.', { n: COIN_CAPTURE }),
-   T('كل مرة تفوز بمباراة: +{n} عملة، و+10 عند الفوز على الروبوت المتوسط و+20 على الصعب.', { n: COIN_WIN }),
-   T('هدية يومية عند فتح اللعبة: من 30 إلى 90 عملة حسب عدد الأيام المتتالية.'),
-   T('كل مستوى جديد: +{n} عملة.', { n: COIN_LEVEL }),
-   T('الأرباح من المباريات ضد الروبوت فقط، لا من اللعب الجماعي على جهاز واحد.')].forEach((t) => ul.appendChild(h('li', null, t)));
-  s4.appendChild(ul); body.appendChild(s4);
+  // 4) the rest (diamond hint packs, how to earn) lives behind a small plaque
+  add(shPlaque(118, 1034, 100, T('المزيد'), 'sh-more')).addEventListener('click', () => { Sound.sfx('click'); renderShopX(); openModal('m-shopx'); });
+  if (!$('m-shopx').hidden) renderShopX();
+}
+function renderShopX() {
+  const w = getWallet(), body = $('shopxBody'); body.innerHTML = '';
+  void w;
+  const note = (txt) => { const p = h('p', 'hint', txt); return p; };
+  // hints: how they work
+  const s1 = h('div'); s1.style.cssText = 'display:grid;gap:6px';
+  s1.appendChild(h('h3', null, T('عن التلميحات')));
+  s1.appendChild(note(T('التلميح يضيء أفضل قطعة لتحريكها في دورك. سعر التلميح الواحد داخل المباراة {n} عملات.', { n: HINT_PRICE })));
+  s1.appendChild(note(T('تلميح الشطرنج يقترح أفضل حركة في دورك. سعر التلميح الواحد داخل المباراة {n} عملات.', { n: HINT_PRICE })));
+  body.appendChild(s1);
   // diamonds: hint packs bought with diamonds only
   const sd = h('div'); sd.style.cssText = 'display:grid;gap:8px';
   const td = h('h3', null, T('تلميحات بالماس')); td.appendChild(h('small', null, T('للودو والشطرنج، تُشترى بالماس فقط')));
@@ -4292,7 +4381,16 @@ function renderShop() {
     sd.appendChild(b);
   });
   body.appendChild(sd);
-  body.scrollTop = top;
+  // how to earn
+  const s4 = h('div'); s4.style.cssText = 'display:grid;gap:6px';
+  s4.appendChild(h('h3', null, T('كيف تجمع العملات؟')));
+  const ul = h('ul', 'earn');
+  [T('كل مرة تأكل فيها قطعة خصم: +{n} عملة.', { n: COIN_CAPTURE }),
+   T('كل مرة تفوز بمباراة: +{n} عملة، و+10 عند الفوز على الروبوت المتوسط و+20 على الصعب.', { n: COIN_WIN }),
+   T('هدية يومية عند فتح اللعبة: من 30 إلى 90 عملة حسب عدد الأيام المتتالية.'),
+   T('كل مستوى جديد: +{n} عملة.', { n: COIN_LEVEL }),
+   T('الأرباح من المباريات ضد الروبوت فقط، لا من اللعب الجماعي على جهاز واحد.')].forEach((t) => ul.appendChild(h('li', null, t)));
+  s4.appendChild(ul); body.appendChild(s4);
 }
 function onShopItem(id) {
   const w = getWallet(), s = SKIN_BY[id], cur = curOf(s);
@@ -10310,6 +10408,10 @@ Object.assign(I18N.fr,{"تفعيل الإشعارات والميكروفون":"A
 Object.assign(I18N.en,{"أهلاً بك في Master Ludo": "Welcome to Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, chess and an arcade. Play with your friends anytime", "المتابعة باستخدام Google": "Continue with Google", "تسجيل الدخول": "Sign in", "رجوع": "Back", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Could not open the Google window. Try again.", "اضغط الزر مرة أخرى للمتابعة": "Tap the button again to continue", "لا يوجد اتصال بالإنترنت": "No internet connection", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Could not sign in with Google. Try again later.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Your account is linked to Google and needs no password"});
 Object.assign(I18N.fr,{"أهلاً بك في Master Ludo": "Bienvenue sur Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, échecs et salle de jeux. Jouez avec vos amis quand vous voulez", "المتابعة باستخدام Google": "Continuer avec Google", "تسجيل الدخول": "Se connecter", "رجوع": "Retour", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Impossible d'ouvrir la fenêtre Google. Réessayez.", "اضغط الزر مرة أخرى للمتابعة": "Appuyez de nouveau sur le bouton pour continuer", "لا يوجد اتصال بالإنترنت": "Pas de connexion internet", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Connexion Google impossible. Réessayez plus tard.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Votre compte est lié à Google et n'a pas besoin de mot de passe"});
 Object.assign(I18N.en,{'لعب مع روبوت':'Play vs robot'}); Object.assign(I18N.fr,{'لعب مع روبوت':'Jouer contre un robot'}); Object.assign(I18N.es,{'لعب مع روبوت':'Jugar contra bot'}); Object.assign(I18N.ko,{'لعب مع روبوت':'봇과 대결'});
+Object.assign(I18N.en,{"مملوكة":"Owned","مُطبّقة":"Applied","تأكيد":"Sure","القطع الشطرنجية":"Chess pieces","الأشكال المميزة":"Special shapes","المزيد":"More","المزيد من المتجر":"More from the shop","الكل":"All","عن التلميحات":"About hints"});
+Object.assign(I18N.fr,{"مملوكة":"Acquis","مُطبّقة":"Équipé","تأكيد":"Sûr","القطع الشطرنجية":"Pièces d'échecs","الأشكال المميزة":"Formes spéciales","المزيد":"Plus","المزيد من المتجر":"Plus de la boutique","الكل":"Tout","عن التلميحات":"À propos des indices"});
+Object.assign(I18N.es,{"مملوكة":"Tuya","مُطبّقة":"Puesta","تأكيد":"Seguro","القطع الشطرنجية":"Piezas de ajedrez","الأشكال المميزة":"Formas especiales","المزيد":"Más","المزيد من المتجر":"Más de la tienda","الكل":"Todas","عن التلميحات":"Sobre las pistas"});
+Object.assign(I18N.ko,{"مملوكة":"보유","مُطبّقة":"착용","تأكيد":"확인","القطع الشطرنجية":"체스 말","الأشكال المميزة":"특별한 모양","المزيد":"더보기","المزيد من المتجر":"상점 더보기","الكل":"전체","عن التلميحات":"힌트 안내"});
 function init() {
   try { if (!store.get('gs_colorperm', false)) { const pk = store.get('gs_online_color', null); if (pk != null && pk >= 0 && pk <= 3) store.set('gs_online_color', (pk + 3) % 4); store.set('gs_colorperm', true); } } catch (e) { /* ignored */ }
   startOneSignal();
