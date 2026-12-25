@@ -1648,7 +1648,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   </div>
   <div class="menu-list">
     <button class="isl i-resume" id="btnResume" hidden style="--w:80%;--tx:31.37%;--ty:33.51%;--tw:35.98%;--th:19.62%;--tc:#fff;--ar:900/550"><span class="fl"><img class="isl-bg" src="assets/menu/resume.webp" alt="" draggable="false"><span class="ic" data-ic="play"></span><span><b>استئناف المباراة</b><small>Resume saved match</small></span></span></button>
-    <button class="isl i-bot" id="btnBot" style="--w:84%;--tx:30.74%;--ty:49.96%;--tw:38.94%;--th:14.81%;--tc:#fff;--ar:900/694"><span class="fl"><img class="isl-bg" src="assets/menu/bot.webp" alt="" draggable="false"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت ذكي</b><small>AI Bot Mode</small></span></span></button>
+    <button class="isl i-bot" id="btnBot" style="--w:86%;--tx:30.74%;--ty:49.96%;--tw:38.94%;--th:14.81%;--tc:#fff;--ar:900/694"><span class="fl"><img class="isl-bg" src="assets/menu/bot.webp" alt="" draggable="false"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت ذكي</b><small>AI Bot Mode</small></span></span></button>
     <button class="isl i-online" id="btnOnline" style="--w:73%;--tx:13.33%;--ty:40.29%;--tw:55.13%;--th:19.01%;--tc:#fff;--ar:900/649"><span class="fl"><img class="isl-bg" src="assets/menu/online.webp" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أونلاين</b><small>Online · أصدقاء وتحديات</small></span></span></button>
     <button class="isl i-multi" id="btnMulti" style="--w:73%;--tx:32.98%;--ty:40.29%;--tw:55.61%;--th:19.88%;--tc:#4a2a00;--ar:900/651"><span class="fl"><img class="isl-bg" src="assets/menu/multi.webp" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أصدقاء وروبوتات</b><small>Multiplayer · 2–4 · صديق أو روبوت لكل مقعد</small></span></span></button>
   </div>
@@ -4197,7 +4197,7 @@ let shopTarget = 'all', shopPending = null, hintArmed = false;
 function h(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
 function renderShop() {
-  const w = getWallet(), body = $('shopBody'), col = 0;   // 1.0.3.90: the shop always shows its shapes in red
+  const w = getWallet(), body = $('shopBody'), col = 3;   // the shop always shows its shapes in red (red is colour 3 in the classic order)
   const top = body.scrollTop;
   body.innerHTML = '';
 
@@ -8197,18 +8197,18 @@ function fitMenuText() {
   try {
     const bs = [...document.querySelectorAll('#s-menu .isl .fl b')];
     const W = (document.getElementById('s-menu') || document.body).clientWidth || 400;
-    const target = Math.min(22, Math.max(14, W * 0.05));
+    const target = Math.min(27, Math.max(15, W * 0.064));
     const sizes = [];
     bs.forEach((e) => {
       const p = e.parentElement; if (!p.clientWidth) return;
       e.style.whiteSpace = 'normal'; e.style.fontSize = target + 'px';
       let fs = target, n = 0;
-      const bad = () => e.scrollHeight > p.clientHeight * 0.95 || e.scrollWidth > p.clientWidth * 0.97 || e.scrollHeight > fs * 2.5;
+      const bad = () => e.scrollHeight > p.clientHeight * 0.95 || e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > fs * 2.5;
       while (bad() && fs > 8 && n++ < 90) { fs -= 0.4; e.style.fontSize = fs + 'px'; }
       if (e.closest('#btnResume')) return; sizes.push(fs);
     });
     const S = sizes.length ? Math.min(...sizes) : target;   // one common size for every island
-    bs.forEach((e) => { if (e.parentElement.clientWidth) { e.style.fontSize = S + 'px'; e.style.whiteSpace = e.textContent.length > 12 && e.scrollWidth > e.parentElement.clientWidth * 0.9 ? 'normal' : 'nowrap'; } });
+    bs.forEach((e) => { if (e.parentElement.clientWidth) { e.style.fontSize = S + 'px'; e.style.whiteSpace = 'normal'; } });
   } catch (e) { /* ignored */ }
 }
 window.addEventListener('resize', () => setTimeout(fitMenuText, 80));
@@ -8917,7 +8917,7 @@ function olPaintGame() {
   olPaintColor();
 }
 function olPaintColor() {
-  const box = $('olCols'), pick = store.get('gs_online_color', null);
+  const box = $('olCols'), pick = store.get('gs_online_color', 3);
   box.replaceChildren();
   PCOL_BASE.forEach((c, k) => {
     const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c);
@@ -9544,7 +9544,7 @@ function ldFromState(L) {
 // the colour chosen for this player in the online panel: my seat and the opposite seat take it; other devices keep their own choice
 let PAL_ON = false;
 function ldPalette(on) {
-  const pick = store.get('gs_online_color', null), use = !!on && pick != null && pick >= 0 && pick <= 3;
+  const pick = store.get('gs_online_color', 3), use = !!on && pick != null && pick >= 0 && pick <= 3;
   if (!use && !PAL_ON) return;                                      // nothing to change
   [PCOL, CNAME, PDARK, PLIGHT].forEach((a, i) => { const base = [PCOL_BASE, CNAME_BASE, PDARK_BASE, PLIGHT_BASE][i]; base.forEach((v, k) => { a[k] = v; }); });
   if (use) {
@@ -9821,7 +9821,21 @@ function syncSoundCycle() {
 $('btnSoundCycle').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); cycleSound(); });
 
 /* ---------- setup ---------- */
-const setup = Object.assign({ mode: 'bot', color: 0, opp: 1, diff: 'hard', cols: [0, 2], step: 1, names: ['', '', '', ''], slots: ['human', 'human', 'normal', 'normal'] }, store.get('gs_setup', {}));
+const _setupSaved = (() => {
+  const sv = store.get('gs_setup', {}) || {};
+  try {   // one time: stored colour numbers were saved with the old colour order, keep the same visible colours
+    if (!store.get('gs_setupperm', false)) {
+      const m = (c) => (typeof c === 'number' ? (c + 3) % 4 : c);
+      if ('color' in sv) sv.color = m(sv.color);
+      if (Array.isArray(sv.cols)) sv.cols = sv.cols.map(m);
+      if (Array.isArray(sv.slots) && sv.slots.length === 4) sv.slots = [sv.slots[1], sv.slots[2], sv.slots[3], sv.slots[0]];
+      if (Object.keys(sv).length) store.set('gs_setup', sv);
+      store.set('gs_setupperm', true);
+    }
+  } catch (e) { /* ignored */ }
+  return sv;
+})();
+const setup = Object.assign({ mode: 'bot', color: 3, opp: 1, diff: 'hard', cols: [3, 1], step: 1, names: ['', '', '', ''], slots: ['human', 'normal', 'normal', 'human'] }, _setupSaved);
 function chipGroup(label, opts, cur, onPick) {
   const wrap = document.createElement('div'); wrap.className = 'f'; wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:.88rem';
   const l = document.createElement('span'); l.textContent = label; wrap.appendChild(l);
