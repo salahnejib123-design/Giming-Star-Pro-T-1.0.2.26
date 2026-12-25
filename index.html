@@ -871,6 +871,7 @@ html[data-theme=night] .splash{background-color:#04061a}
 #s-menu .mbrand{position:relative;z-index:3;margin:14px 0 4px;padding:0}
 #s-menu .mbrand h1{margin:2px 0 0}
 #btnResume:not([hidden])~.i-bot{margin-top:3%}
+html[dir="rtl"] .isl .fl b{letter-spacing:0}
 #s-menu .tiles .tile b{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.12;font-size:min(.74rem,3.3vw);text-align:center}
 .isl:active{transform:scale(.95) translateY(3px);filter:brightness(1.08) saturate(1.12)}
 .isl:active .isl-bg{filter:drop-shadow(0 3px 5px rgba(0,10,50,.5))}
@@ -1648,7 +1649,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   </div>
   <div class="menu-list">
     <button class="isl i-resume" id="btnResume" hidden style="--w:80%;--tx:31.37%;--ty:33.51%;--tw:35.98%;--th:19.62%;--tc:#fff;--ar:900/550"><span class="fl"><img class="isl-bg" src="assets/menu/resume.webp" alt="" draggable="false"><span class="ic" data-ic="play"></span><span><b>استئناف المباراة</b><small>Resume saved match</small></span></span></button>
-    <button class="isl i-bot" id="btnBot" style="--w:86%;--tx:30.74%;--ty:49.96%;--tw:38.94%;--th:14.81%;--tc:#fff;--ar:900/694"><span class="fl"><img class="isl-bg" src="assets/menu/bot.webp" alt="" draggable="false"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت ذكي</b><small>AI Bot Mode</small></span></span></button>
+    <button class="isl i-bot" id="btnBot" style="--w:86%;--tx:30.74%;--ty:49.96%;--tw:38.94%;--th:14.81%;--tc:#fff;--ar:900/694"><span class="fl"><img class="isl-bg" src="assets/menu/bot.webp" alt="" draggable="false"><span class="ic" data-ic="bot"></span><span><b>لعب مع روبوت</b><small>AI Bot Mode</small></span></span></button>
     <button class="isl i-online" id="btnOnline" style="--w:73%;--tx:13.33%;--ty:40.29%;--tw:55.13%;--th:19.01%;--tc:#fff;--ar:900/649"><span class="fl"><img class="isl-bg" src="assets/menu/online.webp" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أونلاين</b><small>Online · أصدقاء وتحديات</small></span></span></button>
     <button class="isl i-multi" id="btnMulti" style="--w:73%;--tx:32.98%;--ty:40.29%;--tw:55.61%;--th:19.88%;--tc:#4a2a00;--ar:900/651"><span class="fl"><img class="isl-bg" src="assets/menu/multi.webp" alt="" draggable="false"><span class="ic" data-ic="group"></span><span><b>أصدقاء وروبوتات</b><small>Multiplayer · 2–4 · صديق أو روبوت لكل مقعد</small></span></span></button>
   </div>
@@ -8202,7 +8203,7 @@ function fitMenuText() {
         for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; e.style.fontSize = mid + 'px'; if (ok()) lo = mid; else hi = mid; }
         e.style.fontSize = lo + 'px'; return lo;
       };
-      const one = () => e.scrollWidth <= p.clientWidth * 0.8 && e.scrollHeight <= p.clientHeight * 0.66;
+      const one = () => e.scrollWidth <= p.clientWidth * 0.8 && e.scrollHeight <= p.clientHeight * 0.72;
       const two = () => e.scrollWidth <= e.clientWidth && e.scrollHeight <= p.clientHeight * 0.86;
       const a = search('nowrap', one);
       if (a < 15 && e.textContent.trim().indexOf(' ') > 0) {
@@ -10291,6 +10292,7 @@ Object.assign(I18N.en,{"تفعيل الإشعارات والميكروفون":"E
 Object.assign(I18N.fr,{"تفعيل الإشعارات والميكروفون":"Activer les notifications et le micro","تفعيل الميكروفون":"Activer le micro","منعتَ الإذن سابقاً: افتح إعدادات الموقع من شريط العنوان (أيقونة القفل) ثم اسمح به":"Vous l'avez bloqué : ouvrez les réglages du site (icône cadenas) et autorisez-le"});
 Object.assign(I18N.en,{"أهلاً بك في Master Ludo": "Welcome to Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, chess and an arcade. Play with your friends anytime", "المتابعة باستخدام Google": "Continue with Google", "تسجيل الدخول": "Sign in", "رجوع": "Back", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Could not open the Google window. Try again.", "اضغط الزر مرة أخرى للمتابعة": "Tap the button again to continue", "لا يوجد اتصال بالإنترنت": "No internet connection", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Could not sign in with Google. Try again later.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Your account is linked to Google and needs no password"});
 Object.assign(I18N.fr,{"أهلاً بك في Master Ludo": "Bienvenue sur Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, échecs et salle de jeux. Jouez avec vos amis quand vous voulez", "المتابعة باستخدام Google": "Continuer avec Google", "تسجيل الدخول": "Se connecter", "رجوع": "Retour", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Impossible d'ouvrir la fenêtre Google. Réessayez.", "اضغط الزر مرة أخرى للمتابعة": "Appuyez de nouveau sur le bouton pour continuer", "لا يوجد اتصال بالإنترنت": "Pas de connexion internet", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Connexion Google impossible. Réessayez plus tard.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Votre compte est lié à Google et n'a pas besoin de mot de passe"});
+Object.assign(I18N.en,{'لعب مع روبوت':'Play vs robot'}); Object.assign(I18N.fr,{'لعب مع روبوت':'Jouer contre un robot'}); Object.assign(I18N.es,{'لعب مع روبوت':'Jugar contra bot'}); Object.assign(I18N.ko,{'لعب مع روبوت':'봇과 대결'});
 function init() {
   try { if (!store.get('gs_colorperm', false)) { const pk = store.get('gs_online_color', null); if (pk != null && pk >= 0 && pk <= 3) store.set('gs_online_color', (pk + 3) % 4); store.set('gs_colorperm', true); } } catch (e) { /* ignored */ }
   startOneSignal();
