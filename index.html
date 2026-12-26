@@ -387,8 +387,8 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 @keyframes bump{30%{transform:scale(1.25)}100%{transform:scale(1)}}
 .winc{color:var(--gold);font-weight:700;text-shadow:0 2px 0 var(--ink)}
 /* ---- tent shop ---- */
-#m-shop{padding:76px 12px 12px}
-.shopframe{position:relative;width:min(100%,calc((100dvh - 90px)*.4616),470px);aspect-ratio:498/1079;padding:5px;border-radius:26px;background:linear-gradient(145deg,#ffe27a,#c98a00 45%,#ffd45a 70%,#a86a00);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 2px #5a3500,inset 0 0 0 1px rgba(255,255,255,.5);animation:pop .14s ease-out}
+#m-shop{padding:14px 12px;--fw:min(100vw - 24px,470px,calc((100dvh - 28px)*.5))}
+.shopframe{position:relative;width:var(--fw);height:min(calc(100dvh - 28px),calc(var(--fw)/.4616*1.08));padding:5px;border-radius:26px;background:linear-gradient(145deg,#8cc4ff,#2f74e6 40%,#173f9e 70%,#5aa6ff);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 2px #0a1a5c,inset 0 0 0 1px rgba(255,255,255,.55);animation:pop .14s ease-out}
 .tent{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;container-type:inline-size;background:#2a1a40 url(assets/shop/bg.webp) center/100% 100% no-repeat;direction:ltr;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .tent img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 .tent .sh-hdr{position:absolute;left:17.7%;top:-.9cqw;width:64.7%}
@@ -402,13 +402,16 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .tent .sh-x:active,.tent .sh-btn:active,.tent .sh-it:active,.tent .sh-pl:active{transform:scale(.95)}
 .tent .sh-it,.tent .sh-pl,.tent .sh-card{position:absolute;padding:0;border:0;background:none;cursor:pointer;font-family:var(--f-body);transform-origin:50% 100%;transition:transform .08s;-webkit-appearance:none;appearance:none}
 .tent .sh-it>img.sp,.tent .sh-card>img.sp{filter:drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.45))}
-.tent .sh-tag{position:absolute;left:50%;width:14.6cqw;aspect-ratio:88/38;transform:translateX(-50%);display:block;bottom:calc(var(--d,0cqw) * -1 - 3.15cqw)}
+.tent .sh-tag{position:absolute;left:50%;width:13.4cqw;aspect-ratio:88/38;transform:translateX(-50%);display:block;bottom:calc(var(--d,0cqw) * -1 - 2.9cqw)}
 .tent .sh-tag>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.tent .sh-tag>span{position:relative;display:flex;align-items:center;justify-content:center;gap:.5cqw;width:100%;height:100%;font-size:3cqw;font-weight:800;line-height:1;white-space:nowrap;color:#4a2a00;direction:rtl;padding-bottom:.2cqw}
+.tent .sh-tag>span{position:relative;display:flex;align-items:center;justify-content:center;gap:.5cqw;width:100%;height:100%;font-size:2.7cqw;font-weight:800;line-height:1;white-space:nowrap;color:#4a2a00;overflow:hidden;direction:rtl;padding-bottom:.2cqw}
 .tent .sh-tag.own>span,.tent .sh-tag.eqd>span{color:#fff;text-shadow:0 .25cqw 0 #0d5a22}
 .tent .sh-tag svg{width:4cqw;height:4cqw;flex:none}
 .tent .sh-it.poor .sh-tag{filter:saturate(.55) brightness(.92)}
 .tent .sh-it.eq .sh-tag{filter:drop-shadow(0 0 1.2cqw #ffe066) drop-shadow(0 0 .5cqw #fff)}
+.tent .sh-it>img.sp{animation:shfloat 3.4s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes shfloat{from{transform:translateY(0)}to{transform:translateY(-.9cqw)}}
+html[data-calm="1"] .tent .sh-it>img.sp{animation:none}
 .tent .sh-it.arm>img.sp{animation:shpulse .7s ease-in-out infinite alternate}
 .tent .sh-it.arm .sh-tag{filter:drop-shadow(0 0 1.4cqw #ff9a1a)}
 .tent .sh-it.arm .sh-tag>span{color:#7a2d00}
@@ -4258,7 +4261,7 @@ const SH_POS = {
   star: [100, 868, 81, -2], heart: [175, 846, 67, -2], bolt: [248, 823, 67, -2],
   shield: [150, 968, 80, -2], diamond: [225, 944, 65, -2], crown: [298, 918, 83, -2],
   hex: [200, 626, 64, 16], gem: [268, 626, 38, 16],
-  disc: [394, 476, 48, 15], cone: [462, 476, 42, 15],
+  disc: [382, 476, 48, 15], cone: [452, 476, 42, 15],
   classic: [432, 986, 74, -6]
 };
 function shPlace(el, cx, bottom, w, k) {
@@ -4290,31 +4293,14 @@ function renderShop() {
     const im = shImg(k, 'sp'); im.style.position = 'absolute'; shPlace(im, cx, bt, ww, k); im.style.filter = 'drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.4))'; add(im);
   });
 
-  // 1) the four pieces: pick which one to swap (a glass bar under the title)
-  const slots = h('div', 'sh-slots'); slots.setAttribute('role', 'group');
-  const all = h('button'); all.type = 'button'; all.setAttribute('aria-pressed', String(shopTarget === 'all')); all.textContent = T('الكل');
-  all.addEventListener('click', () => { shopTarget = 'all'; shopPending = null; Sound.sfx('click'); renderShop(); });
-  slots.appendChild(all);
-  for (let i = 0; i < 4; i++) {
-    const b = h('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(shopTarget === i));
-    b.setAttribute('aria-label', T('القطعة {n}', { n: i + 1 }) + ': ' + T(SKIN_BY[w.equipped[i]].name));
-    b.append(skinPreview(w.equipped[i], col), h('i', null, String(i + 1)));
-    b.addEventListener('click', () => { shopTarget = i; shopPending = null; Sound.sfx('click'); renderShop(); });
-    slots.appendChild(b);
-  }
-  add(slots);
-
   // 2) skins on shelves, pedestals, counter
-  const label = (cat) => cat === 'chess' ? T('القطع الشطرنجية') : T('الأشكال المميزة');
-  add(shPlaque(148, 282, 140, label('chess')));
-  add(shPlaque(140, 658, 140, label('special')));
   SKINS.forEach((s) => {
     const pos = SH_POS[s.id]; if (!pos) return;
     const owned = w.owned.includes(s.id);
     const eq = shopTarget === 'all' ? w.equipped.every((x) => x === s.id) : w.equipped[shopTarget] === s.id;
     const armed = shopPending === s.id;
     const b = h('button', 'sh-it' + (owned ? ' owned' : '') + (eq ? ' eq' : '') + (armed ? ' arm' : '') + (!owned && w[curOf(s)] < s.price ? ' poor' : ''));
-    b.type = 'button'; b.dataset.skin = s.id; b.setAttribute('aria-label', T(s.name));
+    b.type = 'button'; b.dataset.skin = s.id; b.style.setProperty('--dl', (-(Math.abs(pos[0] * 7 + pos[1] * 3) % 34) / 10).toFixed(1) + 's'); b.setAttribute('aria-label', T(s.name));
     shPlace(b, pos[0], pos[1], pos[2], s.id);
     b.appendChild(shImg(s.id, 'sp'));
     let tag;
@@ -4322,21 +4308,15 @@ function renderShop() {
     else if (owned) tag = shTag('own', T('مملوكة') + ' ✓', pos[3]);
     else if (armed) tag = shTag('price', T('تأكيد') + '؟', pos[3]);
     else tag = shTag('price', (s.cur === 'dia' ? DIA_SVG : COIN_SVG) + '<b>' + s.price + '</b>', pos[3]);
-    if (s.id === 'classic') { tag.style.display = 'none'; const bar = h('span', null, eq ? T('مُطبّقة') + ' ✓' : T('تطبيق')); bar.style.cssText = 'position:absolute;left:12%;right:12%;bottom:7%;height:19%;display:grid;place-items:center;font-size:3cqw;font-weight:800;color:#fff;text-shadow:0 .25cqw 0 #0d5a22;white-space:nowrap'; b.appendChild(bar); }
+    if (s.id === 'classic') { tag.style.display = 'none'; const bar = h('span', null, eq ? T('مُطبّقة') + ' ✓' : T('تطبيق')); bar.style.cssText = 'position:absolute;left:12%;right:12%;bottom:7%;height:19%;display:grid;place-items:center;font-size:2.6cqw;font-weight:800;color:#fff;text-shadow:0 .25cqw 0 #0d5a22;white-space:nowrap'; b.appendChild(bar); }
     b.appendChild(tag);
     b.addEventListener('click', () => onShopItem(s.id));
     add(b);
   });
 
   // 3) hints on the lower-left shelf (one stock for Ludo, one for chess)
-  const chess = hintKind === 'chess', have = chess ? w.chessHints : w.hints, buy = chess ? buyChessHints : buyHints;
+  const have = w.hints, buy = buyHints;
   add(shPlaque(148, 432, 140, T('التلميحات') + ' · ' + have));
-  [['لودو', 'ludo', 224, 410], ['شطرنج', 'chess', 224, 442]].forEach(([nm, k, cx, cy]) => {
-    const c = h('button', 'sh-chip', T(nm)); c.type = 'button'; c.setAttribute('aria-pressed', String(hintKind === k));
-    c.style.left = (cx * SH_U) + '%'; c.style.top = (cy / SH_H * 100) + '%'; c.style.transform = 'translate(0,-50%)';
-    c.addEventListener('click', () => { hintKind = k; Sound.sfx('click'); renderShop(); });
-    add(c);
-  });
   ['cardy', 'cardb', 'cardp'].forEach((k, i) => {
     const p = HINT_PACKS[i], cx = [74, 134, 194][i];
     const b = h('button', 'sh-card' + (w.coins < p.price ? ' poor sh-it' : '')); b.type = 'button'; b.dataset.pack = i;
@@ -4367,6 +4347,17 @@ function renderShopX() {
   s1.appendChild(note(T('التلميح يضيء أفضل قطعة لتحريكها في دورك. سعر التلميح الواحد داخل المباراة {n} عملات.', { n: HINT_PRICE })));
   s1.appendChild(note(T('تلميح الشطرنج يقترح أفضل حركة في دورك. سعر التلميح الواحد داخل المباراة {n} عملات.', { n: HINT_PRICE })));
   body.appendChild(s1);
+  const sc = h('div'); sc.style.cssText = 'display:grid;gap:8px';
+  const tc = h('h3', null, T('تلميحات الشطرنج')); tc.appendChild(h('small', null, T('لديك {n} تلميح', { n: getWallet().chessHints }))); sc.appendChild(tc);
+  HINT_PACKS.forEach((p) => {
+    const b = h('button', 'btn'); b.type = 'button'; b.textContent = T('{n} تلميحات', { n: p.n }) + ' · ' + p.price + ' ' + T('عملة');
+    b.addEventListener('click', () => {
+      Sound.init(); const r = buyChessHints(p.n, p.price);
+      if (r.ok) { Sound.sfx('coin'); toast(T('اشتريت {n} تلميحات', { n: p.n })); renderShop(); } else { Sound.sfx('err'); toast(T('تحتاج {n} عملة إضافية', { n: r.need })); }
+    });
+    sc.appendChild(b);
+  });
+  body.appendChild(sc);
   // diamonds: hint packs bought with diamonds only
   const sd = h('div'); sd.style.cssText = 'display:grid;gap:8px';
   const td = h('h3', null, T('تلميحات بالماس')); td.appendChild(h('small', null, T('للودو والشطرنج، تُشترى بالماس فقط')));
@@ -10408,10 +10399,10 @@ Object.assign(I18N.fr,{"تفعيل الإشعارات والميكروفون":"A
 Object.assign(I18N.en,{"أهلاً بك في Master Ludo": "Welcome to Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, chess and an arcade. Play with your friends anytime", "المتابعة باستخدام Google": "Continue with Google", "تسجيل الدخول": "Sign in", "رجوع": "Back", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Could not open the Google window. Try again.", "اضغط الزر مرة أخرى للمتابعة": "Tap the button again to continue", "لا يوجد اتصال بالإنترنت": "No internet connection", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Could not sign in with Google. Try again later.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Your account is linked to Google and needs no password"});
 Object.assign(I18N.fr,{"أهلاً بك في Master Ludo": "Bienvenue sur Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, échecs et salle de jeux. Jouez avec vos amis quand vous voulez", "المتابعة باستخدام Google": "Continuer avec Google", "تسجيل الدخول": "Se connecter", "رجوع": "Retour", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Impossible d'ouvrir la fenêtre Google. Réessayez.", "اضغط الزر مرة أخرى للمتابعة": "Appuyez de nouveau sur le bouton pour continuer", "لا يوجد اتصال بالإنترنت": "Pas de connexion internet", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Connexion Google impossible. Réessayez plus tard.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Votre compte est lié à Google et n'a pas besoin de mot de passe"});
 Object.assign(I18N.en,{'لعب مع روبوت':'Play vs robot'}); Object.assign(I18N.fr,{'لعب مع روبوت':'Jouer contre un robot'}); Object.assign(I18N.es,{'لعب مع روبوت':'Jugar contra bot'}); Object.assign(I18N.ko,{'لعب مع روبوت':'봇과 대결'});
-Object.assign(I18N.en,{"مملوكة":"Owned","مُطبّقة":"Applied","تأكيد":"Sure","القطع الشطرنجية":"Chess pieces","الأشكال المميزة":"Special shapes","المزيد":"More","المزيد من المتجر":"More from the shop","الكل":"All","عن التلميحات":"About hints"});
-Object.assign(I18N.fr,{"مملوكة":"Acquis","مُطبّقة":"Équipé","تأكيد":"Sûr","القطع الشطرنجية":"Pièces d'échecs","الأشكال المميزة":"Formes spéciales","المزيد":"Plus","المزيد من المتجر":"Plus de la boutique","الكل":"Tout","عن التلميحات":"À propos des indices"});
-Object.assign(I18N.es,{"مملوكة":"Tuya","مُطبّقة":"Puesta","تأكيد":"Seguro","القطع الشطرنجية":"Piezas de ajedrez","الأشكال المميزة":"Formas especiales","المزيد":"Más","المزيد من المتجر":"Más de la tienda","الكل":"Todas","عن التلميحات":"Sobre las pistas"});
-Object.assign(I18N.ko,{"مملوكة":"보유","مُطبّقة":"착용","تأكيد":"확인","القطع الشطرنجية":"체스 말","الأشكال المميزة":"특별한 모양","المزيد":"더보기","المزيد من المتجر":"상점 더보기","الكل":"전체","عن التلميحات":"힌트 안내"});
+Object.assign(I18N.en,{"عملة":"coins","مملوكة":"Owned","مُطبّقة":"Applied","تأكيد":"Sure","القطع الشطرنجية":"Chess pieces","الأشكال المميزة":"Special shapes","المزيد":"More","المزيد من المتجر":"More from the shop","الكل":"All","عن التلميحات":"About hints"});
+Object.assign(I18N.fr,{"عملة":"pièces","مملوكة":"Acquis","مُطبّقة":"Équipé","تأكيد":"Sûr","القطع الشطرنجية":"Pièces d'échecs","الأشكال المميزة":"Formes spéciales","المزيد":"Plus","المزيد من المتجر":"Plus de la boutique","الكل":"Tout","عن التلميحات":"À propos des indices"});
+Object.assign(I18N.es,{"عملة":"monedas","مملوكة":"Tuya","مُطبّقة":"Puesta","تأكيد":"Seguro","القطع الشطرنجية":"Piezas de ajedrez","الأشكال المميزة":"Formas especiales","المزيد":"Más","المزيد من المتجر":"Más de la tienda","الكل":"Todas","عن التلميحات":"Sobre las pistas"});
+Object.assign(I18N.ko,{"عملة":"코인","مملوكة":"보유","مُطبّقة":"착용","تأكيد":"확인","القطع الشطرنجية":"체스 말","الأشكال المميزة":"특별한 모양","المزيد":"더보기","المزيد من المتجر":"상점 더보기","الكل":"전체","عن التلميحات":"힌트 안내"});
 function init() {
   try { if (!store.get('gs_colorperm', false)) { const pk = store.get('gs_online_color', null); if (pk != null && pk >= 0 && pk <= 3) store.set('gs_online_color', (pk + 3) % 4); store.set('gs_colorperm', true); } } catch (e) { /* ignored */ }
   startOneSignal();
