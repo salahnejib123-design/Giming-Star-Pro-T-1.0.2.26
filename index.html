@@ -404,7 +404,8 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .tent .sh-it>img.sp,.tent .sh-card>img.sp{filter:drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.45))}
 .tent .sh-tag{position:absolute;left:50%;width:13.4cqw;aspect-ratio:88/38;transform:translateX(-50%);display:block;bottom:calc(var(--d,0cqw) * -1 - 2.9cqw)}
 .tent .sh-tag>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.tent .sh-tag>span{position:relative;display:flex;align-items:center;justify-content:center;gap:.5cqw;width:100%;height:100%;font-size:2.7cqw;font-weight:800;line-height:1;white-space:nowrap;color:#4a2a00;overflow:hidden;direction:rtl;padding-bottom:.2cqw}
+.tent .sh-tag>span{position:relative;display:flex;align-items:center;justify-content:center;gap:.5cqw;width:100%;height:100%;font-size:2.7cqw;font-weight:800;line-height:1;white-space:nowrap;color:#4a2a00;overflow:hidden;direction:rtl;padding:0}
+.tent .sh-tag>span svg,.tent .sh-bar svg{width:2.7cqw!important;height:2.7cqw!important;flex:none;filter:drop-shadow(0 .2cqw 0 #0d5a22)}
 .tent .sh-tag.own>span,.tent .sh-tag.eqd>span{color:#fff;text-shadow:0 .25cqw 0 #0d5a22;font-size:2.4cqw}
 .tent .sh-tag svg{width:4cqw;height:4cqw;flex:none}
 .tent .sh-it.poor .sh-tag{filter:saturate(.55) brightness(.92)}
@@ -4250,6 +4251,8 @@ let shopTarget = 'all', shopPending = null, hintArmed = false;
 function h(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
 let hintKind = 'ludo';
+const SH_CHK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.5 4.9 9.1 9.9 3.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const shEqLabel = () => (LANG === 'ar' ? 'تطبيق' : T('مُطبّقة') + SH_CHK);
 const SH_W = 498, SH_H = 1079, SH_U = 100 / 498;                  // the tent scene is laid out on a 498x1079 grid; everything is placed in percent
 const SH_PX = { pawn: [85, 115], knight: [85, 133], bishop: [85, 136], rook: [85, 118], queen: [85, 149], king: [86, 166], moon: [99, 114], flame: [100, 119], clover: [98, 115], hex: [99, 118], gem: [52, 51], star: [119, 118], heart: [99, 109], bolt: [99, 117], shield: [118, 125], diamond: [96, 100], crown: [122, 113], classic: [103, 126], disc: [90, 90], cone: [89, 108], cardy: [108, 117], cardb: [107, 116], cardp: [107, 115], chestc: [162, 164], chestd: [162, 168], jarc: [71, 101], jarg: [71, 96], coins: [75, 74] };
 // id: [centre x, bottom y, display width, tag offset below the bottom]
@@ -4302,11 +4305,11 @@ function renderShop() {
     shPlace(b, pos[0], pos[1], pos[2], s.id);
     b.appendChild(shImg(s.id, 'sp'));
     let tag;
-    if (eq) tag = shTag('own eqd', T('مُطبّقة') + ' ✓', pos[3]);
-    else if (owned) tag = shTag('own', T('مملوكة') + ' ✓', pos[3]);
+    if (eq) tag = shTag('own eqd', shEqLabel(), pos[3]);
+    else if (owned) tag = shTag('own', T('مملوكة') + SH_CHK, pos[3]);
     else if (armed) tag = shTag('price', T('تأكيد') + '؟', pos[3]);
     else tag = shTag('price', (s.cur === 'dia' ? DIA_SVG : COIN_SVG) + '<b>' + s.price + '</b>', pos[3]);
-    if (s.id === 'classic') { tag.style.display = 'none'; const bar = h('span', null, eq ? T('مُطبّقة') + ' ✓' : T('تطبيق')); bar.style.cssText = 'position:absolute;left:12%;right:12%;bottom:7%;height:19%;display:grid;place-items:center;font-size:2.6cqw;font-weight:800;color:#fff;text-shadow:0 .25cqw 0 #0d5a22;white-space:nowrap'; b.appendChild(bar); }
+    if (s.id === 'classic') { tag.style.display = 'none'; const bar = h('span', 'sh-bar'); bar.innerHTML = eq ? shEqLabel() : T('تطبيق'); bar.style.cssText = 'position:absolute;left:12%;right:12%;bottom:7%;height:19%;display:flex;align-items:center;justify-content:center;gap:.5cqw;font-size:2.6cqw;font-weight:800;color:#fff;text-shadow:0 .25cqw 0 #0d5a22;white-space:nowrap'; b.appendChild(bar); }
     b.appendChild(tag);
     b.addEventListener('click', () => onShopItem(s.id));
     add(b);
@@ -10397,8 +10400,8 @@ Object.assign(I18N.fr,{"تفعيل الإشعارات والميكروفون":"A
 Object.assign(I18N.en,{"أهلاً بك في Master Ludo": "Welcome to Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, chess and an arcade. Play with your friends anytime", "المتابعة باستخدام Google": "Continue with Google", "تسجيل الدخول": "Sign in", "رجوع": "Back", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Could not open the Google window. Try again.", "اضغط الزر مرة أخرى للمتابعة": "Tap the button again to continue", "لا يوجد اتصال بالإنترنت": "No internet connection", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Could not sign in with Google. Try again later.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Your account is linked to Google and needs no password"});
 Object.assign(I18N.fr,{"أهلاً بك في Master Ludo": "Bienvenue sur Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, échecs et salle de jeux. Jouez avec vos amis quand vous voulez", "المتابعة باستخدام Google": "Continuer avec Google", "تسجيل الدخول": "Se connecter", "رجوع": "Retour", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Impossible d'ouvrir la fenêtre Google. Réessayez.", "اضغط الزر مرة أخرى للمتابعة": "Appuyez de nouveau sur le bouton pour continuer", "لا يوجد اتصال بالإنترنت": "Pas de connexion internet", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Connexion Google impossible. Réessayez plus tard.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Votre compte est lié à Google et n'a pas besoin de mot de passe"});
 Object.assign(I18N.en,{'لعب مع روبوت':'Play vs robot'}); Object.assign(I18N.fr,{'لعب مع روبوت':'Jouer contre un robot'}); Object.assign(I18N.es,{'لعب مع روبوت':'Jugar contra bot'}); Object.assign(I18N.ko,{'لعب مع روبوت':'봇과 대결'});
-Object.assign(I18N.en,{"عملة":"coins","مملوكة":"Owned","مُطبّقة":"Up","تأكيد":"Sure","القطع الشطرنجية":"Chess pieces","الأشكال المميزة":"Special shapes","المزيد":"More","المزيد من المتجر":"More from the shop","الكل":"All","عن التلميحات":"About hints"});
-Object.assign(I18N.fr,{"عملة":"pièces","مملوكة":"Acquis","مُطبّقة":"Actif","تأكيد":"Sûr","القطع الشطرنجية":"Pièces d'échecs","الأشكال المميزة":"Formes spéciales","المزيد":"Plus","المزيد من المتجر":"Plus de la boutique","الكل":"Tout","عن التلميحات":"À propos des indices"});
+Object.assign(I18N.en,{"عملة":"coins","مملوكة":"Owned","مُطبّقة":"App","تأكيد":"Sure","القطع الشطرنجية":"Chess pieces","الأشكال المميزة":"Special shapes","المزيد":"More","المزيد من المتجر":"More from the shop","الكل":"All","عن التلميحات":"About hints"});
+Object.assign(I18N.fr,{"عملة":"pièces","مملوكة":"Acquis","مُطبّقة":"App","تأكيد":"Sûr","القطع الشطرنجية":"Pièces d'échecs","الأشكال المميزة":"Formes spéciales","المزيد":"Plus","المزيد من المتجر":"Plus de la boutique","الكل":"Tout","عن التلميحات":"À propos des indices"});
 Object.assign(I18N.es,{"عملة":"monedas","مملوكة":"Tuya","مُطبّقة":"Puesta","تأكيد":"Seguro","القطع الشطرنجية":"Piezas de ajedrez","الأشكال المميزة":"Formas especiales","المزيد":"Más","المزيد من المتجر":"Más de la tienda","الكل":"Todas","عن التلميحات":"Sobre las pistas"});
 Object.assign(I18N.ko,{"عملة":"코인","مملوكة":"보유","مُطبّقة":"착용","تأكيد":"확인","القطع الشطرنجية":"체스 말","الأشكال المميزة":"특별한 모양","المزيد":"더보기","المزيد من المتجر":"상점 더보기","الكل":"전체","عن التلميحات":"힌트 안내"});
 function init() {
