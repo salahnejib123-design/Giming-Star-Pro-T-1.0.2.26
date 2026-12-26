@@ -96,6 +96,15 @@ html.force-land body{position:fixed;top:0;left:50%;transform:translateX(-50%);he
 #m-settings .hintt{margin-top:4px;line-height:1.45}
 #m-settings .pane>.btn,#m-settings .pane>button{margin-top:2px}
 #m-settings .f>.rl{margin-bottom:2px}
+/* ---- all pages: no control glued to another ---- */
+.modal .card{gap:18px}
+.modal .chips{gap:12px}
+.modal .sw-row{padding:14px 16px;gap:16px}
+.seatrow .chips{gap:8px!important}
+.seatrow .chip{padding:6px 2px!important;font-size:.72rem!important;letter-spacing:0}
+.seatrow{gap:14px}
+.modal .row{gap:12px}
+.modal .f,.modal label.f{gap:12px}
 </style>
 <style>
 /* Layout: bright blue stage with slow sunburst rays, glossy candy buttons, deep-blue panels.
@@ -10420,6 +10429,7 @@ Object.assign(I18N.ko,{"عملة":"코인","مملوكة":"보유","مُطبّق
 function init() {
   try { if (!store.get('gs_colorperm', false)) { const pk = store.get('gs_online_color', null); if (pk != null && pk >= 0 && pk <= 3) store.set('gs_online_color', (pk + 3) % 4); store.set('gs_colorperm', true); } } catch (e) { /* ignored */ }
   startOneSignal();
+  { const SH_ART = ["bg", "bishop", "bolt", "btn", "cardb", "cardp", "cardy", "chestc", "chestd", "classic", "close", "clover", "coins", "cone", "crown", "diamond", "disc", "flame", "gem", "hdr", "heart", "hex", "jarc", "jarg", "king", "knight", "moon", "pawn", "plaque", "queen", "rook", "shield", "star", "tagown", "tagprice"]; window._shArt = []; const warm = () => { SH_ART.forEach((n) => { const im = new Image(); im.decoding = 'async'; im.src = 'assets/shop/' + n + '.webp'; window._shArt.push(im); if (im.decode) im.decode().catch(() => {}); }); setTimeout(() => { try { renderShop(); } catch (e) { /* the shop builds itself again when opened */ } }, 600); }; if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 2500 }); else setTimeout(warm, 1200); }
   micRefresh(); try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'notifications' }).then((p) => p.addEventListener('change', () => { renderNotifPerm(); osLink(); })).catch(() => {}); } catch (e) { /* ignored */ }
   i18nCapture($('app'));
   i18nCapture($('rndOv')); i18nCapture($('rndVs'));   // the random-match popups sit outside #app
