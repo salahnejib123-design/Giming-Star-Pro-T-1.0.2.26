@@ -38,6 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Master Ludo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="image" href="assets/shop/bg.webp" fetchpriority="low">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -407,8 +408,8 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 @keyframes bump{30%{transform:scale(1.25)}100%{transform:scale(1)}}
 .winc{color:var(--gold);font-weight:700;text-shadow:0 2px 0 var(--ink)}
 /* ---- tent shop ---- */
-#m-shop{padding:14px 12px;--fw:min(100vw - 24px,470px,calc((100dvh - 28px)*.5))}
-.shopframe{position:relative;width:var(--fw);height:min(calc(100dvh - 28px),calc(var(--fw)/.4616*1.08));padding:5px;border-radius:26px;background:linear-gradient(145deg,#8cc4ff,#2f74e6 40%,#173f9e 70%,#5aa6ff);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 2px #0a1a5c,inset 0 0 0 1px rgba(255,255,255,.55);animation:pop .14s ease-out}
+#m-shop{padding:14px 12px;--fw:min(100vw - 24px,470px,calc((100dvh - 28px)*.48))}
+.shopframe{position:relative;width:var(--fw);height:min(calc(100dvh - 28px),calc(var(--fw)/.4346*1.06));padding:5px;border-radius:26px;background:linear-gradient(145deg,#8cc4ff,#2f74e6 40%,#173f9e 70%,#5aa6ff);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 2px #0a1a5c,inset 0 0 0 1px rgba(255,255,255,.55);animation:pop .14s ease-out}
 .tent{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;container-type:inline-size;background:#2a1a40 url(assets/shop/bg.webp) center/100% 100% no-repeat;direction:ltr;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .tent img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 .tent .sh-hdr{position:absolute;left:17.7%;top:-.9cqw;width:64.7%}
@@ -4275,22 +4276,21 @@ function h(tag, cls, text) { const n = document.createElement(tag); if (cls) n.c
 let hintKind = 'ludo';
 const SH_CHK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.5 4.9 9.1 9.9 3.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const shEqLabel = () => (LANG === 'ar' ? 'تطبيق' : T('مُطبّقة') + SH_CHK);
-const SH_W = 498, SH_H = 1079, SH_U = 100 / 498;                  // the tent scene is laid out on a 498x1079 grid; everything is placed in percent
+const SH_OX = 38, SH_OY = 40, SH_W = 598, SH_H = 1376, SH_U = 100 / 598;                  // the tent scene is laid out on a 498x1079 grid; everything is placed in percent
 const SH_PX = { pawn: [85, 115], knight: [85, 133], bishop: [85, 136], rook: [85, 118], queen: [85, 149], king: [86, 166], moon: [99, 114], flame: [100, 119], clover: [98, 115], hex: [99, 118], gem: [52, 51], star: [119, 118], heart: [99, 109], bolt: [99, 117], shield: [118, 125], diamond: [96, 100], crown: [122, 113], classic: [103, 126], disc: [90, 90], cone: [89, 108], cardy: [108, 117], cardb: [107, 116], cardp: [107, 115], chestc: [162, 164], chestd: [162, 168], jarc: [71, 101], jarg: [71, 96], coins: [75, 74] };
 // id: [centre x, bottom y, display width, tag offset below the bottom]
 const SH_POS = {
-  pawn: [82, 372, 54, 14], knight: [150, 372, 54, 14], bishop: [218, 372, 54, 14], rook: [286, 380, 54, 14], queen: [352, 380, 54, 14], king: [418, 380, 54, 14],
-  moon: [55, 755, 72, -2], flame: [135, 759, 74, -2], clover: [212, 749, 72, -2],
-  star: [100, 868, 81, -2], heart: [175, 846, 67, -2], bolt: [248, 823, 67, -2],
-  shield: [150, 968, 80, -2], diamond: [225, 944, 65, -2], crown: [298, 918, 83, -2],
-  hex: [200, 626, 64, 16], gem: [268, 626, 38, 16],
-  disc: [382, 476, 48, 15], cone: [452, 476, 42, 15],
-  classic: [432, 986, 74, -6]
+  pawn: [138, 535, 64, 12], knight: [223, 535, 64, 12], bishop: [303, 535, 64, 12], rook: [386, 538, 64, 12], queen: [467, 538, 64, 12], king: [547, 538, 64, 12],
+  moon: [90, 1030, 76, -2], flame: [180, 1018, 78, -2], clover: [270, 1006, 76, -2],
+  star: [130, 1148, 86, -2], heart: [225, 1130, 70, -2], bolt: [320, 1112, 70, -2],
+  shield: [175, 1252, 84, -2], diamond: [275, 1232, 68, -2], crown: [370, 1210, 88, -2],
+  hex: [262, 850, 68, 19], gem: [466, 868, 44, 19],
+  classic: [565, 1296, 90, -7]
 };
 function shPlace(el, cx, bottom, w, k) {
   const nat = SH_PX[k], hh = w * nat[1] / nat[0];
-  el.style.left = ((cx - w / 2) * SH_U).toFixed(3) + '%';
-  el.style.top = ((bottom - hh) / SH_H * 100).toFixed(3) + '%';
+  el.style.left = ((cx - SH_OX - w / 2) * SH_U).toFixed(3) + '%';
+  el.style.top = ((bottom - SH_OY - hh) / SH_H * 100).toFixed(3) + '%';
   el.style.width = (w * SH_U).toFixed(3) + '%';
 }
 function shImg(k, cls) { const i = document.createElement('img'); i.src = 'assets/shop/' + k + '.webp'; i.alt = ''; i.draggable = false; i.className = cls || 'sp'; return i; }
@@ -4302,7 +4302,7 @@ function shTag(kind, content, d) {
 }
 function shPlaque(cx, cy, w, text, cls) {
   const p = h(cls ? 'button' : 'div', 'sh-pl' + (cls ? ' ' + cls : '')); if (cls) p.type = 'button';
-  p.style.left = ((cx - w / 2) * SH_U) + '%'; p.style.top = ((cy - w * 44 / 93 / 2) / SH_H * 100) + '%'; p.style.width = (w * SH_U) + '%';
+  p.style.left = ((cx - SH_OX - w / 2) * SH_U) + '%'; p.style.top = ((cy - SH_OY - w * 44 / 93 / 2) / SH_H * 100) + '%'; p.style.width = (w * SH_U) + '%';
   p.appendChild(shImg('plaque', '')); p.appendChild(h('span', null, text)); return p;
 }
 
@@ -4312,7 +4312,7 @@ function renderShop() {
   const add = (n) => { body.appendChild(n); return n; };
 
   // decor: pure scenery, never clickable
-  [['chestc', 50, 646, 84], ['chestd', 432, 752, 92], ['jarc', 282, 490, 36], ['jarg', 150, 585, 34], ['coins', 392, 634, 34], ['disc', 412, 482, 48, 1], ['cone', 459, 482, 42, 1]].forEach(([k, cx, bt, ww, fl]) => {
+  [['chestc', 143, 862, 100], ['jarc', 390, 668, 44], ['coins', 72, 868, 36], ['disc', 488, 668, 58, 1], ['cone', 568, 668, 50, 1]].forEach(([k, cx, bt, ww, fl]) => {
     const im = shImg(k, fl ? 'sp dec-fl' : 'sp'); im.style.position = 'absolute'; shPlace(im, cx, bt, ww, k); im.style.filter = 'drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.4))'; add(im);
   });
 
@@ -4339,15 +4339,15 @@ function renderShop() {
 
   // 3) hints on the lower-left shelf (one stock for Ludo, one for chess)
   const have = w.hints, buy = buyHints;
-  add(shPlaque(148, 432, 140, T('التلميحات') + ' · ' + have));
+  add(shPlaque(213, 590, 126, T('التلميحات') + ' · ' + have));
   ['cardy', 'cardb', 'cardp'].forEach((k, i) => {
-    const p = HINT_PACKS[i], cx = [74, 134, 194][i];
+    const p = HINT_PACKS[i], cx = [128, 201, 274][i];
     const b = h('button', 'sh-card' + (w.coins < p.price ? ' poor sh-it' : '')); b.type = 'button'; b.dataset.pack = i;
     b.classList.add('sh-it');
     b.setAttribute('aria-label', T('{n} تلميحات', { n: p.n }));
-    shPlace(b, cx, 502, 56, k);
+    shPlace(b, cx, 678, 67, k);
     b.appendChild(shImg(k, 'sp')); b.appendChild(h('span', 'sh-badge', '×' + p.n));
-    b.appendChild(shTag('price', COIN_SVG + '<b>' + p.price + '</b>', 10));
+    b.appendChild(shTag('price', COIN_SVG + '<b>' + p.price + '</b>', 12));
     b.addEventListener('click', () => {
       const r = buy(p.n, p.price);
       if (r.ok) { Sound.sfx('home'); toast(T('اشتريت {n} تلميحات', { n: p.n })); } else { Sound.sfx('err'); toast(T('تحتاج {n} عملة إضافية', { n: r.need })); }
@@ -4356,8 +4356,18 @@ function renderShop() {
     add(b);
   });
 
+  // the diamond chest sells 10 hints for diamonds (works in Ludo and chess)
+  { const dc = h('button', 'sh-it' + (w.dia < 40 ? ' poor' : '')); dc.type = 'button'; dc.dataset.pack = 'dia'; dc.setAttribute('aria-label', T('{n} تلميحات · {p} ماسة', { n: 10, p: 40 }));
+    shPlace(dc, 580, 972, 108, 'chestd'); dc.appendChild(shImg('chestd', 'sp')); const bd = h('span', 'sh-badge', '×10'); bd.style.bottom = '16%'; bd.style.fontSize = '3.2cqw'; dc.appendChild(bd);
+    dc.appendChild(shTag('price', DIA_SVG + '<b>40</b>', 6));
+    dc.addEventListener('click', () => {
+      Sound.init();
+      if (buyHintsDia(10, 40)) { Sound.sfx('coin'); toast(T('تم الشراء'), 1600); } else { Sound.sfx('err'); toast(T('لا تكفي الماس لهذا الشراء'), 2000); }
+      renderShop();
+    });
+    add(dc); }
   // 4) the rest (diamond hint packs, how to earn) lives behind a small plaque
-  add(shPlaque(100, 1036, 120, T('المزيد'), 'sh-more')).addEventListener('click', () => { Sound.sfx('click'); renderShopX(); openModal('m-shopx'); });
+  add(shPlaque(158, 1361, 144, T('المزيد'), 'sh-more')).addEventListener('click', () => { Sound.sfx('click'); renderShopX(); openModal('m-shopx'); });
   if (!$('m-shopx').hidden) renderShopX();
 }
 function renderShopX() {
@@ -4420,7 +4430,7 @@ function onShopItem(id) {
   if (r.ok) { equipSkin(shopTarget, id); Sound.sfx('home'); toast(T('اشتريت «{s}» وطبّقتها على {t}', { s: T(s.name), t: tgt })); if (r.bought) inboxAdd('تم الشراء', 'اشتريت «{s}» من المتجر', { s: s.name }); }
   shopPending = null; renderShop();
 }
-$('btnShop').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); shopTarget = 'all'; shopPending = null; renderShop(); openModal('m-shop'); });
+$('btnShop').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); shopTarget = 'all'; shopPending = null; renderShop(); if (window._shReady || !window._shWait) openModal('m-shop'); else Promise.race([window._shWait, new Promise((r) => setTimeout(r, 1500))]).then(() => { renderShop(); openModal('m-shop'); }); });
 
 /* ===== Extras: theme, detailed settings tabs, achievements, daily missions, match history ===== */
 const THEME_META = { day: '#0b1240', night: '#04061a' };
@@ -10429,7 +10439,10 @@ Object.assign(I18N.ko,{"عملة":"코인","مملوكة":"보유","مُطبّق
 function init() {
   try { if (!store.get('gs_colorperm', false)) { const pk = store.get('gs_online_color', null); if (pk != null && pk >= 0 && pk <= 3) store.set('gs_online_color', (pk + 3) % 4); store.set('gs_colorperm', true); } } catch (e) { /* ignored */ }
   startOneSignal();
-  { const SH_ART = ["bg", "bishop", "bolt", "btn", "cardb", "cardp", "cardy", "chestc", "chestd", "classic", "close", "clover", "coins", "cone", "crown", "diamond", "disc", "flame", "gem", "hdr", "heart", "hex", "jarc", "jarg", "king", "knight", "moon", "pawn", "plaque", "queen", "rook", "shield", "star", "tagown", "tagprice"]; window._shArt = []; const warm = () => { SH_ART.forEach((n) => { const im = new Image(); im.decoding = 'async'; im.src = 'assets/shop/' + n + '.webp'; window._shArt.push(im); if (im.decode) im.decode().catch(() => {}); }); setTimeout(() => { try { renderShop(); } catch (e) { /* the shop builds itself again when opened */ } }, 600); }; if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 2500 }); else setTimeout(warm, 1200); }
+  { const SH_ART = ["bg", "bishop", "bolt", "btn", "cardb", "cardp", "cardy", "chestc", "chestd", "classic", "close", "clover", "coins", "cone", "crown", "diamond", "disc", "flame", "gem", "hdr", "heart", "hex", "jarc", "jarg", "king", "knight", "moon", "pawn", "plaque", "queen", "rook", "shield", "star", "tagown", "tagprice"]; window._shArt = []; window._shReady = false;
+    const jobs = SH_ART.map((n) => new Promise((ok) => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(ok); }; im.src = 'assets/shop/' + n + '.webp'; window._shArt.push(im); }));
+    window._shWait = Promise.all(jobs).then(() => { window._shReady = true; });
+    window._shWait.then(() => { try { renderShop(); } catch (e) { /* the shop builds itself again when opened */ } }); }
   micRefresh(); try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'notifications' }).then((p) => p.addEventListener('change', () => { renderNotifPerm(); osLink(); })).catch(() => {}); } catch (e) { /* ignored */ }
   i18nCapture($('app'));
   i18nCapture($('rndOv')); i18nCapture($('rndVs'));   // the random-match popups sit outside #app
