@@ -8533,6 +8533,11 @@ function netShow(title, sub, ms) {   // a green-wifi window for a moment (the ot
   setTimeout(() => { if (Date.now() >= NET.hold) { ov.hidden = true; netTick(); } }, ms + 30);
 }
 function netInMatch() { return !!((typeof LD !== 'undefined' && LD.id && LD.active && G && G.online && !$('s-game').hidden) || (typeof CO !== 'undefined' && CO.id && CO.active && CG && CG.online && !$('s-chess').hidden)); }
+function netClaim() {   // the other player has been silent for the whole minute: the match is ours
+  const id = LD.id || CO.id; if (!id) return;
+  NET.lastClaim = Date.now();
+  olCall('rpc/claim_forfeit', { p_match_id: id }).then((rows) => { if (rows && rows[0]) { NET.opGone = false; $('netOv').hidden = true; if (LD.id) ldSync(true); else coFetch(true); toast(T('غاب خصمك أكثر من دقيقة، فزت بالمباراة'), 3200); } }).catch(() => {});
+}
 function netTick() {
   const inM = netInMatch(), q = netQuality(), now = Date.now();
   const inAny = inM || !$('s-game').hidden || !$('s-chess').hidden;       // the signal shows in every match, also the local ones
@@ -8564,9 +8569,12 @@ function netTick() {
   }
   const oppAgo = (NET.oppAgo || 0) + (now - (NET.oppTs || now)) / 1000;
   if (oppAgo > 6) {                                    // the opponent lost the connection: a centred window over the blurred game
-    NET.opGone = true; ov.hidden = false; ov.querySelector('.netw.big').dataset.q = 'mid'; $('netN').hidden = true;   // no counter here: he is told the other player has a minute
+    NET.opGone = true; ov.hidden = false; ov.querySelector('.netw.big').dataset.q = 'mid';
+    const oleft = Math.max(0, Math.ceil(60 - (oppAgo - 6)));   // 6 seconds of silence open this window, then he has a full minute
+    $('netN').hidden = false; $('netN').textContent = String(oleft); $('netN').classList.toggle('low', oleft <= 10);
     $('netT').textContent = T('الخصم غير متصل بالإنترنت');
     $('netP').textContent = T('جارٍ الاتصال بالخصم... لديه 60 ثانية للعودة، وإلا تفوز بالمباراة.');
+    if (oleft <= 0 && now - NET.lastClaim > 2000) netClaim();   // his minute is over: ask the server to give us the win
     return;
   }
   if (NET.opGone) {                                    // the opponent is back: green wifi, "he is back", then straight into the match
@@ -8575,9 +8583,7 @@ function netTick() {
   ov.hidden = true;
   if (now - NET.lastHb > 3000) { NET.lastHb = now; olCall('rpc/heartbeat', {}).catch(() => {}); olCall('rpc/match_ping', { p_match_id: LD.id || CO.id }).catch(() => {}); }   // a sign of life every 10 seconds during a match
   if (now - NET.lastClaim > 2000) {                  // if the other player has been gone for a minute, the match is ours
-    NET.lastClaim = now;
-    const id = LD.id || CO.id;
-    if (id) olCall('rpc/claim_forfeit', { p_match_id: id }).then((rows) => { if (rows && rows[0]) { if (LD.id) ldSync(true); else coFetch(true); toast(T('غاب خصمك أكثر من دقيقة، فزت بالمباراة'), 3200); } }).catch(() => {});
+    netClaim();
   }
 }
 
