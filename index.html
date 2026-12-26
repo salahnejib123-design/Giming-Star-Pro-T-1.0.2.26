@@ -2657,12 +2657,12 @@ const store = {
 let TIMESCALE = 1;
 const VIBE = { dice: [14], six: [30, 30, 30], capture: [45, 30, 70], home: [35], win: [80, 40, 80, 40, 140], swap: [25, 25, 25] };
 function vib(name) { try { if (settings.vibrate && VIBE[name] && navigator.vibrate) navigator.vibrate(VIBE[name]); } catch (e) { /* unsupported */ } }
-const settings = Object.assign({ music: true, musicVol: 0.6, sfx: true, sfxVol: 1, confirm: false, speed: 'fast', table: true, theme: 'night', textSize: 'normal', vibrate: true, autoMove: true, showPath: true, effects: true, turnTimer: 'off', autoPause: true, keepAwake: true, lang: 'en', chessTheme: 'classic', chessHints: true, musicStyle: 'calm', fsAuto: false, bigButtons: false, reduceMotion: false }, store.get('gs_settings', {}));
+const settings = Object.assign({ music: true, musicVol: 0.6, sfx: true, sfxVol: 1, confirm: false, speed: 'normal', table: true, theme: 'night', textSize: 'normal', vibrate: true, autoMove: true, showPath: true, effects: true, turnTimer: 'off', autoPause: true, keepAwake: true, lang: 'en', chessTheme: 'classic', chessHints: true, musicStyle: 'calm', fsAuto: false, bigButtons: false, reduceMotion: false }, store.get('gs_settings', {}));
 settings.fsAuto = false;   // no browser full-screen popup: the installed app is already full screen from its manifest
 const saveSettings = () => store.set('gs_settings', settings);
 /* v1.9: one-tap play, no confirmation questions */
 if ((settings.ver || 0) < 3) { settings.confirm = false; settings.autoMove = true; settings.ver = 3; saveSettings(); }
-if ((settings.speedV || 0) < 1) { settings.speed = 'fast'; settings.speedV = 1; saveSettings(); }   // game speed starts on fast for everyone
+if ((settings.speedV || 0) < 2) { settings.speed = 'normal'; settings.speedV = 2; saveSettings(); }   // game speed starts on normal for everyone
 if ((settings.sfxV || 0) < 1) { settings.sfxVol = 1; settings.sfxV = 1; saveSettings(); }   // 1.0.3.31: effects start at full level (same sound, louder)
 if ((settings.themeV || 0) < 4) { settings.theme = 'night'; settings.themeV = 4; saveSettings(); }   // dark is the default from 1.0.2.46
 if ((settings.musicV || 0) < 1) { settings.musicVol = Math.max(settings.musicVol || 0, 0.6); settings.musicV = 1; saveSettings(); }   // 1.0.2.49: music was too quiet
@@ -4483,7 +4483,7 @@ armBtn('btnResetStats', 'stats', 'مسح إحصائياتي وسجل المبا�
   store.del(statsKey()); store.del(metaKey()); renderLevel(); updateBadges(); toast(T('تم مسح الإحصائيات وسجل المباريات'));
 });
 armBtn('btnResetSet', 'set', 'استعادة الإعدادات الافتراضية', 'اضغط مرة أخرى للتأكيد', () => {
-  Object.assign(settings, { music: true, musicVol: 0.6, sfx: true, sfxVol: 1, confirm: false, speed: 'fast', theme: 'night', textSize: 'normal', vibrate: true, autoMove: true, showPath: true, effects: true, turnTimer: 'off', autoPause: true, keepAwake: true, musicStyle: 'calm', fsAuto: false, bigButtons: false, reduceMotion: false });
+  Object.assign(settings, { music: true, musicVol: 0.6, sfx: true, sfxVol: 1, confirm: false, speed: 'normal', theme: 'night', textSize: 'normal', vibrate: true, autoMove: true, showPath: true, effects: true, turnTimer: 'off', autoPause: true, keepAwake: true, musicStyle: 'calm', fsAuto: false, bigButtons: false, reduceMotion: false });
   applySettings(); applyTheme(); if (G) refresh(); toast(T('تمت استعادة الإعدادات الافتراضية'));
 });
 
