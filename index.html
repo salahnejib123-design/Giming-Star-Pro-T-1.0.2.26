@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Master Ludo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" as="image" href="assets/shop/bg.webp" fetchpriority="low">
+<link rel="preload" as="image" href="assets/shop/tent.webp" fetchpriority="low">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -410,7 +410,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 /* ---- tent shop ---- */
 #m-shop{padding:14px 12px;--fw:min(100vw - 24px,470px,calc((100dvh - 28px)*.48))}
 .shopframe{position:relative;width:var(--fw);height:min(calc(100dvh - 28px),calc(var(--fw)/.4346*1.06));padding:5px;border-radius:26px;background:linear-gradient(145deg,#8cc4ff,#2f74e6 40%,#173f9e 70%,#5aa6ff);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 2px #0a1a5c,inset 0 0 0 1px rgba(255,255,255,.55);animation:pop .14s ease-out}
-.tent{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;container-type:inline-size;background:#2a1a40 url(assets/shop/bg.webp) center/100% 100% no-repeat;direction:ltr;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.tent{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;container-type:inline-size;background:#2a1a40 url(assets/shop/tent.webp) center/100% 100% no-repeat;direction:ltr;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .tent img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 .tent .sh-hdr{position:absolute;left:17.7%;top:-.9cqw;width:64.7%}
 .tent .sh-hdr h2{position:absolute;left:0;right:0;top:11%;margin:0;text-align:center;font-size:8.4cqw;line-height:1.2;color:#ffc21a;text-shadow:0 .5cqw 0 #6b3a00,0 0 2cqw rgba(255,190,40,.55);direction:rtl}
@@ -10439,7 +10439,7 @@ Object.assign(I18N.ko,{"عملة":"코인","مملوكة":"보유","مُطبّق
 function init() {
   try { if (!store.get('gs_colorperm', false)) { const pk = store.get('gs_online_color', null); if (pk != null && pk >= 0 && pk <= 3) store.set('gs_online_color', (pk + 3) % 4); store.set('gs_colorperm', true); } } catch (e) { /* ignored */ }
   startOneSignal();
-  { const SH_ART = ["bg", "bishop", "bolt", "btn", "cardb", "cardp", "cardy", "chestc", "chestd", "classic", "close", "clover", "coins", "cone", "crown", "diamond", "disc", "flame", "gem", "hdr", "heart", "hex", "jarc", "jarg", "king", "knight", "moon", "pawn", "plaque", "queen", "rook", "shield", "star", "tagown", "tagprice"]; window._shArt = []; window._shReady = false;
+  { const SH_ART = ["tent", "bishop", "bolt", "btn", "cardb", "cardp", "cardy", "chestc", "chestd", "classic", "close", "clover", "coins", "cone", "crown", "diamond", "disc", "flame", "gem", "hdr", "heart", "hex", "jarc", "jarg", "king", "knight", "moon", "pawn", "plaque", "queen", "rook", "shield", "star", "tagown", "tagprice"]; window._shArt = []; window._shReady = false;
     const jobs = SH_ART.map((n) => new Promise((ok) => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(ok); }; im.src = 'assets/shop/' + n + '.webp'; window._shArt.push(im); }));
     window._shWait = Promise.all(jobs).then(() => { window._shReady = true; });
     window._shWait.then(() => { try { renderShop(); } catch (e) { /* the shop builds itself again when opened */ } }); }
