@@ -413,6 +413,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .tent .sh-it>img.sp{animation:shfloat 3.4s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
 @keyframes shfloat{from{transform:translateY(0)}to{transform:translateY(-.9cqw)}}
 .tent img.dec-fl{animation:shfloat 3.4s ease-in-out infinite alternate;animation-delay:-1.3s}
+.tent .sh-it[data-skin=classic]>img.sp{animation:none}
 .tent .sh-it.arm>img.sp{animation:shpulse .7s ease-in-out infinite alternate}
 .tent .sh-it.arm .sh-tag{filter:drop-shadow(0 0 1.4cqw #ff9a1a)}
 .tent .sh-it.arm .sh-tag>span{color:#7a2d00}
@@ -4275,7 +4276,7 @@ function shImg(k, cls) { const i = document.createElement('img'); i.src = 'asset
 function shTag(kind, content, d) {
   const t = h('span', 'sh-tag ' + kind); t.style.setProperty('--d', (d * SH_U).toFixed(2) + 'cqw');
   t.appendChild(shImg(kind === 'price' ? 'tagprice' : 'tagown', ''));
-  const sp = h('span'); if (typeof content === 'string' && content.charAt(0) === '<') sp.innerHTML = content; else sp.textContent = content;
+  const sp = h('span'); if (typeof content === 'string' && content.indexOf('<') >= 0) sp.innerHTML = content; else sp.textContent = content;
   t.appendChild(sp); return t;
 }
 function shPlaque(cx, cy, w, text, cls) {
