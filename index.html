@@ -405,13 +405,13 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .tent .sh-tag{position:absolute;left:50%;width:13.4cqw;aspect-ratio:88/38;transform:translateX(-50%);display:block;bottom:calc(var(--d,0cqw) * -1 - 2.9cqw)}
 .tent .sh-tag>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .tent .sh-tag>span{position:relative;display:flex;align-items:center;justify-content:center;gap:.5cqw;width:100%;height:100%;font-size:2.7cqw;font-weight:800;line-height:1;white-space:nowrap;color:#4a2a00;overflow:hidden;direction:rtl;padding-bottom:.2cqw}
-.tent .sh-tag.own>span,.tent .sh-tag.eqd>span{color:#fff;text-shadow:0 .25cqw 0 #0d5a22}
+.tent .sh-tag.own>span,.tent .sh-tag.eqd>span{color:#fff;text-shadow:0 .25cqw 0 #0d5a22;font-size:2.4cqw}
 .tent .sh-tag svg{width:4cqw;height:4cqw;flex:none}
 .tent .sh-it.poor .sh-tag{filter:saturate(.55) brightness(.92)}
 .tent .sh-it.eq .sh-tag{filter:drop-shadow(0 0 1.2cqw #ffe066) drop-shadow(0 0 .5cqw #fff)}
 .tent .sh-it>img.sp{animation:shfloat 3.4s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
 @keyframes shfloat{from{transform:translateY(0)}to{transform:translateY(-.9cqw)}}
-html[data-calm="1"] .tent .sh-it>img.sp{animation:none}
+.tent img.dec-fl{animation:shfloat 3.4s ease-in-out infinite alternate;animation-delay:-1.3s}
 .tent .sh-it.arm>img.sp{animation:shpulse .7s ease-in-out infinite alternate}
 .tent .sh-it.arm .sh-tag{filter:drop-shadow(0 0 1.4cqw #ff9a1a)}
 .tent .sh-it.arm .sh-tag>span{color:#7a2d00}
@@ -2050,7 +2050,6 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
         <div class="chips"><button class="chip" data-key="textSize" data-val="normal" aria-pressed="false">عادي</button><button class="chip" data-key="textSize" data-val="large" aria-pressed="false">كبير</button></div>
       </div>
       <div class="sw-row"><span class="rl"><i class="ic" data-ic="hand"></i><span>أزرار أكبر<small class="hintt">مساحات لمس أوسع في كل الألعاب</small></span></span><button class="tg" data-tg="bigButtons" aria-pressed="false" aria-label="أزرار أكبر"></button></div>
-      <div class="sw-row"><span class="rl"><i class="ic" data-ic="bolt"></i><span>تقليل الحركة<small class="hintt">إيقاف الحركات الزخرفية لجهاز أخف</small></span></span><button class="tg" data-tg="reduceMotion" aria-pressed="false" aria-label="تقليل الحركة"></button></div>
       <div class="sw-row"><span class="rl"><i class="ic" data-ic="sparkle"></i><span>المؤثرات البصرية<small class="hintt">قصاصات الفوز واهتزاز الطاولة عند الأكل</small></span></span><button class="tg" data-tg="effects" aria-pressed="true" aria-label="المؤثرات البصرية"></button></div>
     </div>
     <div class="pane" data-pane="account" hidden>
@@ -2193,7 +2192,6 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
   <div class="shopframe" role="dialog" aria-modal="true" aria-labelledby="t-shop">
     <div class="tent" id="shopScene">
       <div class="sh-hdr"><img src="assets/shop/hdr.webp" alt="" draggable="false"><h2 id="t-shop">المتجر</h2><b class="sh-c coinval">0</b><b class="sh-d diacount">0</b></div>
-      <button type="button" class="sh-x" data-close="m-shop" title="إغلاق"><img src="assets/shop/close.webp" alt="" draggable="false"></button>
       <div id="shopBody"></div>
       <button type="button" class="sh-btn" data-close="m-shop"><img src="assets/shop/btn.webp" alt="" draggable="false"><span>إغلاق</span></button>
     </div>
@@ -4289,13 +4287,13 @@ function renderShop() {
   const add = (n) => { body.appendChild(n); return n; };
 
   // decor: pure scenery, never clickable
-  [['chestc', 50, 646, 84], ['chestd', 432, 752, 92], ['jarc', 282, 490, 36], ['jarg', 150, 585, 34], ['coins', 392, 634, 34]].forEach(([k, cx, bt, ww]) => {
-    const im = shImg(k, 'sp'); im.style.position = 'absolute'; shPlace(im, cx, bt, ww, k); im.style.filter = 'drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.4))'; add(im);
+  [['chestc', 50, 646, 84], ['chestd', 432, 752, 92], ['jarc', 282, 490, 36], ['jarg', 150, 585, 34], ['coins', 392, 634, 34], ['disc', 412, 482, 48, 1], ['cone', 459, 482, 42, 1]].forEach(([k, cx, bt, ww, fl]) => {
+    const im = shImg(k, fl ? 'sp dec-fl' : 'sp'); im.style.position = 'absolute'; shPlace(im, cx, bt, ww, k); im.style.filter = 'drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.4))'; add(im);
   });
 
   // 2) skins on shelves, pedestals, counter
   SKINS.forEach((s) => {
-    const pos = SH_POS[s.id]; if (!pos) return;
+    const pos = SH_POS[s.id]; if (!pos || s.id === 'disc' || s.id === 'cone') return;
     const owned = w.owned.includes(s.id);
     const eq = shopTarget === 'all' ? w.equipped.every((x) => x === s.id) : w.equipped[shopTarget] === s.id;
     const armed = shopPending === s.id;
@@ -4406,7 +4404,7 @@ function applyTheme() {
   const eff = settings.theme === 'auto' ? (dark ? 'night' : 'day') : (settings.theme === 'night' ? 'night' : 'day');
   const root = document.documentElement;
   root.dataset.theme = eff; root.dataset.text = settings.textSize === 'large' ? 'large' : 'normal';
-  root.dataset.big = settings.bigButtons ? '1' : '0'; root.dataset.calm = settings.reduceMotion ? '1' : '0';
+  root.dataset.big = settings.bigButtons ? '1' : '0'; root.dataset.calm = '0';
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEME_META[eff];
 }
 try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) { /* old browser */ }
@@ -10399,8 +10397,8 @@ Object.assign(I18N.fr,{"تفعيل الإشعارات والميكروفون":"A
 Object.assign(I18N.en,{"أهلاً بك في Master Ludo": "Welcome to Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, chess and an arcade. Play with your friends anytime", "المتابعة باستخدام Google": "Continue with Google", "تسجيل الدخول": "Sign in", "رجوع": "Back", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Could not open the Google window. Try again.", "اضغط الزر مرة أخرى للمتابعة": "Tap the button again to continue", "لا يوجد اتصال بالإنترنت": "No internet connection", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Could not sign in with Google. Try again later.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Your account is linked to Google and needs no password"});
 Object.assign(I18N.fr,{"أهلاً بك في Master Ludo": "Bienvenue sur Master Ludo", "لودو وشطرنج وصالة ألعاب، العب مع أصدقائك في أي وقت": "Ludo, échecs et salle de jeux. Jouez avec vos amis quand vous voulez", "المتابعة باستخدام Google": "Continuer avec Google", "تسجيل الدخول": "Se connecter", "رجوع": "Retour", "تعذّر فتح نافذة Google. حاول مرة أخرى.": "Impossible d'ouvrir la fenêtre Google. Réessayez.", "اضغط الزر مرة أخرى للمتابعة": "Appuyez de nouveau sur le bouton pour continuer", "لا يوجد اتصال بالإنترنت": "Pas de connexion internet", "تعذّر الدخول بحساب Google. حاول لاحقاً.": "Connexion Google impossible. Réessayez plus tard.", "حسابك مرتبط بـGoogle ولا يحتاج كلمة مرور": "Votre compte est lié à Google et n'a pas besoin de mot de passe"});
 Object.assign(I18N.en,{'لعب مع روبوت':'Play vs robot'}); Object.assign(I18N.fr,{'لعب مع روبوت':'Jouer contre un robot'}); Object.assign(I18N.es,{'لعب مع روبوت':'Jugar contra bot'}); Object.assign(I18N.ko,{'لعب مع روبوت':'봇과 대결'});
-Object.assign(I18N.en,{"عملة":"coins","مملوكة":"Owned","مُطبّقة":"Applied","تأكيد":"Sure","القطع الشطرنجية":"Chess pieces","الأشكال المميزة":"Special shapes","المزيد":"More","المزيد من المتجر":"More from the shop","الكل":"All","عن التلميحات":"About hints"});
-Object.assign(I18N.fr,{"عملة":"pièces","مملوكة":"Acquis","مُطبّقة":"Équipé","تأكيد":"Sûr","القطع الشطرنجية":"Pièces d'échecs","الأشكال المميزة":"Formes spéciales","المزيد":"Plus","المزيد من المتجر":"Plus de la boutique","الكل":"Tout","عن التلميحات":"À propos des indices"});
+Object.assign(I18N.en,{"عملة":"coins","مملوكة":"Owned","مُطبّقة":"Up","تأكيد":"Sure","القطع الشطرنجية":"Chess pieces","الأشكال المميزة":"Special shapes","المزيد":"More","المزيد من المتجر":"More from the shop","الكل":"All","عن التلميحات":"About hints"});
+Object.assign(I18N.fr,{"عملة":"pièces","مملوكة":"Acquis","مُطبّقة":"Actif","تأكيد":"Sûr","القطع الشطرنجية":"Pièces d'échecs","الأشكال المميزة":"Formes spéciales","المزيد":"Plus","المزيد من المتجر":"Plus de la boutique","الكل":"Tout","عن التلميحات":"À propos des indices"});
 Object.assign(I18N.es,{"عملة":"monedas","مملوكة":"Tuya","مُطبّقة":"Puesta","تأكيد":"Seguro","القطع الشطرنجية":"Piezas de ajedrez","الأشكال المميزة":"Formas especiales","المزيد":"Más","المزيد من المتجر":"Más de la tienda","الكل":"Todas","عن التلميحات":"Sobre las pistas"});
 Object.assign(I18N.ko,{"عملة":"코인","مملوكة":"보유","مُطبّقة":"착용","تأكيد":"확인","القطع الشطرنجية":"체스 말","الأشكال المميزة":"특별한 모양","المزيد":"더보기","المزيد من المتجر":"상점 더보기","الكل":"전체","عن التلميحات":"힌트 안내"});
 function init() {
