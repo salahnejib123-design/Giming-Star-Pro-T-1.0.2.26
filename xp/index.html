@@ -229,9 +229,9 @@ function baseXp(){return stats.games*10+stats.wins*30+stats.caps*3+stats.sixes+(
 var AV={person:'<svg viewBox="-1 -1 2 2"><circle r=".92" fill="#7fbcff" stroke="#fff" stroke-width=".1"/><circle cy="-.22" r=".3" fill="#fff"/><path d="M-.55 .62 Q-.55 .12 0 .12 Q.55 .12 .55 .62 Z" fill="#fff"/></svg>',
 robot:'<svg viewBox="-1 -1 2 2"><circle r=".92" fill="#58e592" stroke="#fff" stroke-width=".1"/><rect x="-.42" y="-.36" width=".84" height=".62" rx=".16" fill="#fff"/><circle cx="-.18" cy="-.08" r=".09" fill="#1b2f7a"/><circle cx=".18" cy="-.08" r=".09" fill="#1b2f7a"/></svg>'};
 $('av').innerHTML=ST.get('gs_avatar','person')==='robot'?AV.robot:AV.person;
-var nm=sess?(sess.guest?'—':(sess.google?String(sess.name).replace(/_[0-9a-f]{4}$/,''):sess.name)):'—';
+var nm=sess?(sess.guest?'—':(sess.google?(sess.full||String(sess.name).replace(/_[0-9a-f]{4}$/,'')):sess.name)):'—';
 var online=ST.get('gs_online_names',{});
-try{var ol=online[String(uname).toLowerCase()];if(ol&&ol.nick)nm=ol.nick;else if(typeof ol==='string')nm=ol}catch(e){}
+try{if(!(sess&&sess.google)){var ol=online[String(uname).toLowerCase()];if(ol&&ol.nick)nm=ol.nick;else if(typeof ol==='string')nm=ol}}catch(e){}
 $('nm').textContent=nm;
 
 var shown={c:null,d:null,x:null};
