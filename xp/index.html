@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon-48.png">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+html,body{touch-action:pan-x pan-y pinch-zoom}
 html,body{margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;background:#f6f8fc;color:#14213d;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
 button{font:inherit;cursor:pointer;border:0}
@@ -18,7 +19,7 @@ button{font:inherit;cursor:pointer;border:0}
 .top b{font-size:18px;letter-spacing:.2px}
 .top b span{color:#1f7be6}
 .top .sp{flex:1}
-.back{background:#eef4ff;color:#1b5fc4;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.back{background:#1f6fe0;color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;box-shadow:0 3px 0 #1550a8;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
 main{max-width:760px;margin:0 auto;padding:16px}
 .card{background:#fff;border:1px solid #e6ebf4;border-radius:22px;box-shadow:0 6px 24px rgba(31,70,140,.07)}
 .pc{padding:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -50,7 +51,9 @@ h2{font-size:15px;margin:22px 4px 10px;color:#5b6b8c;font-weight:700}
 .view{display:none}
 .view.on{display:block}
 .vh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.vh button{background:#eef4ff;color:#1b5fc4;border-radius:12px;padding:9px 14px;font-weight:700}
+.vh button{background:#1f6fe0;color:#fff;border-radius:14px;padding:11px 18px;font-weight:800;font-size:16px;box-shadow:0 3px 0 #1550a8;display:inline-flex;align-items:center;gap:6px}
+.vh button:active{transform:translateY(2px);box-shadow:0 1px 0 #1550a8}
+.vh button b{font-size:22px;line-height:1}
 .vh h3{margin:0;font-size:18px;flex:1}
 .vh small{color:#7585a3}
 .q{padding:20px}
@@ -73,8 +76,7 @@ h2{font-size:15px;margin:22px 4px 10px;color:#5b6b8c;font-weight:700}
 .wheelbox{padding:20px;text-align:center}
 .wrap{position:relative;width:min(320px,82vw);margin:6px auto 0}
 .wrap svg{width:100%;display:block}
-#wh{transform-origin:50% 50%;transition:transform 5s cubic-bezier(.12,.7,.1,1)}
-.ptr{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid #e5534b;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25));z-index:2}
+.ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);transform-origin:50% 20%;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid #e5534b;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25));z-index:2}
 .hub{position:absolute;inset:0;margin:auto;width:20%;height:20%;border-radius:50%;background:#fff;border:5px solid #1f6fe0;display:grid;place-items:center;font-weight:900;color:#1f6fe0;font-size:15px;z-index:1}
 .ov{position:fixed;inset:0;background:rgba(15,28,60,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
 .ov.on{display:flex;animation:fi .2s}
@@ -153,23 +155,23 @@ var $=function(i){return document.getElementById(i)};
 var settings=ST.get('gs_settings',{})||{};
 var LANG=({ar:1,en:1,fr:1})[settings.lang]?settings.lang:(settings.lang?'en':'ar');
 var TX={
-ar:{back:'العودة إلى اللعبة',coins:'العملات',dia:'الألماس',xp:'نقاط الخبرة',games:'الألعاب',quiz:'سؤال وجواب',quizD:'أسئلة عامة',tf:'صح أم خطأ',tfD:'قرّر بسرعة',guess:'خمّن الرقم',guessD:'من 1 إلى 20',wheel:'العجلة الدوارة',wheelD:'جائزة كل يوم',daily:'اليوم',
+ar:{back:'العودة إلى اللعبة',backList:'رجوع',coins:'العملات',dia:'الألماس',xp:'نقاط الخبرة',games:'الألعاب',quiz:'سؤال وجواب',quizD:'أسئلة عامة',tf:'صح أم خطأ',tfD:'قرّر بسرعة',guess:'خمّن الرقم',guessD:'من 1 إلى 20',wheel:'العجلة الدوارة',wheelD:'جائزة كل يوم',daily:'اليوم',
 level:'المستوى',left:'متبقٍ',done:'أنجزتها',needTitle:'سجّل الدخول أولاً',needText:'هذه الصفحة تعمل مع حسابك الأونلاين. افتح اللعبة وسجّل الدخول من قسم الأونلاين ثم ارجع إلى هنا.',openGame:'افتح اللعبة',openGame2:'العودة إلى اللعبة',
-back2:'ارجع إلى التطبيق وستجد كل شيء في انتظارك.',right:'إجابة صحيحة!',wrong:'إجابة خاطئة',next:'التالي',finish:'إنهاء',noMoreQ:'أنهيت كل أسئلة اليوم هنا. عُد غداً لأسئلة جديدة.',qOf:'سؤال',rights:'الصحيحة اليوم',
+back2:'ارجع إلى التطبيق وستجد كل شيء في انتظارك.',right:'إجابة صحيحة!',wrong:'إجابة خاطئة',next:'التالي',finish:'إنهاء',noMoreQ:'أنهيت كل أسئلة اليوم هنا. عُد غداً لأسئلة جديدة.',qOf:'سؤال',rights:'الصحيحة اليوم',roundDone:'أنهيت الجولة!',
 tru:'صح',fal:'خطأ',gTitle:'خمّن الرقم السري',gText:'فكّرت في رقم من 1 إلى 20. لديك 4 محاولات.',gGo:'خمّن',up:'الرقم أكبر ⬆',down:'الرقم أصغر ⬇',gWin:'أصبت!',gLose:'انتهت المحاولات. جرّب غداً.',gOver:'لعبتها اليوم. عُد غداً.',
 spin:'ادر العجلة',spun:'دُرتها اليوم. عُد غداً.',spinning:'...',wonT:'مبروك!',errT:'تعذّر الاتصال',errX:'تحقق من الإنترنت وأعد المحاولة.',
 p_c:'20 عملة',p_c2:'50 عملة',p_c3:'100 عملة',p_x:'30 خبرة',p_d:'ألماسة',p_d2:'ألماستان',p_s:'قطعة مجانية',p_x2:'60 خبرة',
 info:'كل سؤال يُحتسب مرة واحدة في اليوم، والجوائز تنتظرك داخل اللعبة. حد الألماس اليومي 10.',done2:'تم اليوم',open:'متاح'},
-en:{back:'Back to game',coins:'Coins',dia:'Diamonds',xp:'XP',games:'Games',quiz:'Quiz',quizD:'General knowledge',tf:'True or False',tfD:'Decide fast',guess:'Guess the number',guessD:'From 1 to 20',wheel:'Spin wheel',wheelD:'A prize every day',daily:'Today',
+en:{back:'Back to game',backList:'Back',coins:'Coins',dia:'Diamonds',xp:'XP',games:'Games',quiz:'Quiz',quizD:'General knowledge',tf:'True or False',tfD:'Decide fast',guess:'Guess the number',guessD:'From 1 to 20',wheel:'Spin wheel',wheelD:'A prize every day',daily:'Today',
 level:'Level',left:'left',done:'Done',needTitle:'Sign in first',needText:'This page works with your online account. Open the game, sign in from the Online section, then come back here.',openGame:'Open the game',openGame2:'Back to the game',
-back2:'Return to the app and everything will be waiting for you.',right:'Correct!',wrong:'Wrong answer',next:'Next',finish:'Finish',noMoreQ:'You finished all of today\'s questions here. Come back tomorrow for more.',qOf:'Question',rights:'Correct today',
+back2:'Return to the app and everything will be waiting for you.',right:'Correct!',wrong:'Wrong answer',next:'Next',finish:'Finish',noMoreQ:'You finished all of today\'s questions here. Come back tomorrow for more.',qOf:'Question',rights:'Correct today',roundDone:'Round complete!',
 tru:'True',fal:'False',gTitle:'Guess the secret number',gText:'I picked a number from 1 to 20. You have 4 tries.',gGo:'Guess',up:'Higher ⬆',down:'Lower ⬇',gWin:'You got it!',gLose:'Out of tries. Try tomorrow.',gOver:'You played it today. Come back tomorrow.',
 spin:'Spin the wheel',spun:'You spun today. Come back tomorrow.',spinning:'...',wonT:'Congratulations!',errT:'Connection problem',errX:'Check your internet and try again.',
 p_c:'20 coins',p_c2:'50 coins',p_c3:'100 coins',p_x:'30 XP',p_d:'1 diamond',p_d2:'2 diamonds',p_s:'Free piece',p_x2:'60 XP',
 info:'Each question counts once a day, and prizes wait for you inside the game. Daily diamond limit: 10.',done2:'Done today',open:'Open'},
-fr:{back:'Retour au jeu',coins:'Pièces',dia:'Diamants',xp:'XP',games:'Jeux',quiz:'Quiz',quizD:'Culture générale',tf:'Vrai ou faux',tfD:'Décide vite',guess:'Devine le nombre',guessD:'De 1 à 20',wheel:'Roue',wheelD:'Un cadeau par jour',daily:'Aujourd\'hui',
+fr:{back:'Retour au jeu',backList:'Retour',coins:'Pièces',dia:'Diamants',xp:'XP',games:'Jeux',quiz:'Quiz',quizD:'Culture générale',tf:'Vrai ou faux',tfD:'Décide vite',guess:'Devine le nombre',guessD:'De 1 à 20',wheel:'Roue',wheelD:'Un cadeau par jour',daily:'Aujourd\'hui',
 level:'Niveau',left:'restant',done:'Fait',needTitle:'Connecte-toi d\'abord',needText:'Cette page utilise ton compte en ligne. Ouvre le jeu, connecte-toi dans la section En ligne, puis reviens ici.',openGame:'Ouvrir le jeu',openGame2:'Retour au jeu',
-back2:'Retourne dans l\'application, tout t\'attend.',right:'Bonne réponse !',wrong:'Mauvaise réponse',next:'Suivant',finish:'Terminer',noMoreQ:'Tu as fini les questions du jour. Reviens demain.',qOf:'Question',rights:'Bonnes aujourd\'hui',
+back2:'Retourne dans l\'application, tout t\'attend.',right:'Bonne réponse !',wrong:'Mauvaise réponse',next:'Suivant',finish:'Terminer',noMoreQ:'Tu as fini les questions du jour. Reviens demain.',qOf:'Question',rights:'Bonnes aujourd\'hui',roundDone:'Manche terminée !',
 tru:'Vrai',fal:'Faux',gTitle:'Devine le nombre secret',gText:'J\'ai choisi un nombre de 1 à 20. Tu as 4 essais.',gGo:'Deviner',up:'Plus grand ⬆',down:'Plus petit ⬇',gWin:'Bravo !',gLose:'Plus d\'essais. Demain.',gOver:'Déjà joué aujourd\'hui. Reviens demain.',
 spin:'Tourner la roue',spun:'Déjà tourné aujourd\'hui. Reviens demain.',spinning:'...',wonT:'Félicitations !',errT:'Problème de connexion',errX:'Vérifie internet et réessaie.',
 p_c:'20 pièces',p_c2:'50 pièces',p_c3:'100 pièces',p_x:'30 XP',p_d:'1 diamant',p_d2:'2 diamants',p_s:'Pièce gratuite',p_x2:'60 XP',
@@ -177,6 +179,7 @@ info:'Chaque question compte une fois par jour, les cadeaux t\'attendent dans le
 };
 var t=function(k){return (TX[LANG]&&TX[LANG][k])||TX.en[k]||k};
 document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+if(LANG==='ar')$('back').firstChild.nodeValue='› ';
 document.querySelectorAll('[data-t]').forEach(function(n){n.textContent=t(n.dataset.t)});
 
 /* questions: texts live here, the right answers are kept on the server */
@@ -254,8 +257,8 @@ function call(name,args){
 }
 function fail(e){$('ovt').textContent=t('errT');$('ovg').innerHTML='';$('ovg').textContent=t('errX')+' ('+String(e&&e.message||e).slice(0,40)+')';show('ov',true,true)}
 function show(id,on,bad){var o=$(id);o.classList.toggle('on',on);if(id==='ov')document.querySelector('.chk').style.display=bad?'none':''}
+function addPend(c,d,x){pend.c+=c||0;pend.d+=d||0;pend.x+=x||0;paint()}
 function reward(title,c,d,x,extra){
-  pend.c+=c;pend.d+=d;pend.x+=x;paint();
   $('ovt').textContent=title;var g=$('ovg');g.innerHTML='';
   function chip(s){var e=document.createElement('span');e.textContent=s;g.appendChild(e)}
   if(c)chip('🪙 +'+c);if(d)chip('💎 +'+d);if(x)chip('⭐ +'+x+' XP');if(extra)chip(extra);
@@ -266,7 +269,7 @@ $('ov').onclick=function(e){if(e.target===$('ov'))show('ov',false)};
 
 function go(v){['home','v-quiz','v-tf','v-guess','v-wheel'].forEach(function(i){$(i).classList.toggle('on',i===v||(v==='home'&&i==='home'))});window.scrollTo(0,0)}
 function head(el,title,sub){el.innerHTML='';var h=document.createElement('div');h.className='vh';
-  var b=document.createElement('button');b.textContent=LANG==='ar'?'›':'‹';b.onclick=function(){go('home');paint()};
+  var b=document.createElement('button');b.innerHTML='<b>'+(LANG==='ar'?'›':'‹')+'</b> ';b.appendChild(document.createTextNode(t('backList')));b.onclick=function(){go('home');paint()};
   var h3=document.createElement('h3');h3.textContent=title;h.appendChild(b);h.appendChild(h3);if(sub){var s=document.createElement('small');s.textContent=sub;h.appendChild(s)}el.appendChild(h)}
 
 /* quiz and true/false share one player */
@@ -274,7 +277,7 @@ function playQ(vid,list,title,isTF){
   var el=$(vid);head(el,title,t('rights')+': '+S.right_n);
   var todo=list.filter(function(q){return S.done.indexOf(q[0])<0}).slice(0,5);
   if(!todo.length){var n=document.createElement('div');n.className='card note';n.textContent=t('noMoreQ');el.appendChild(n);return}
-  var i=0;
+  var i=0,tot={c:0,d:0,x:0,n:0};
   function one(){
     var q=todo[i],box=document.createElement('div');box.className='card q';
     var pg=document.createElement('div');pg.className='prog';pg.innerHTML='<span>'+t('qOf')+' '+(i+1)+' / '+todo.length+'</span>';box.appendChild(pg);
@@ -285,8 +288,8 @@ function playQ(vid,list,title,isTF){
         call('xp_answer',{qid:q[0],choice:k}).then(function(r){var a=r[0];S.done.push(q[0]);if(a.ok)S.right_n++;S.dia+=a.dia||0;
           btns[a.right_ans].classList.add('ok');if(!a.ok)b.classList.add('no');
           var nx=document.createElement('button');nx.className='next';nx.textContent=i+1<todo.length?t('next'):t('finish');
-          nx.onclick=function(){i++;if(i<todo.length)one();else{go('home');paint()}};box.appendChild(nx);
-          if(a.ok&&(a.coins||a.xp))setTimeout(function(){reward(t('right'),a.coins,a.dia,a.xp)},350);else if(!a.ok)paint();
+          nx.onclick=function(){i++;if(i<todo.length)one();else{go('home');paint();if(tot.n)reward(t('roundDone'),tot.c,tot.d,tot.x)}};box.appendChild(nx);
+          if(a.ok){tot.c+=a.coins;tot.d+=a.dia;tot.x+=a.xp;tot.n++;addPend(a.coins,a.dia,a.xp)}else paint();
         }).catch(function(e){btns.forEach(function(x){x.disabled=false});fail(e)})}
       box.appendChild(b)});
     var old=el.querySelector('.q');if(old)old.remove();el.appendChild(box)}
@@ -301,7 +304,7 @@ function playGuess(){
   function hearts(n){hs.textContent=new Array(n+1).join('❤')+new Array(4-n+1).join('🤍')}hearts(4-S.tries);
   btn.onclick=function(){var n=parseInt(inp.value,10);if(!(n>=1&&n<=20)){hint.textContent='1 – 20';return}
     btn.disabled=true;call('xp_guess',{n:n}).then(function(r){var a=r[0];btn.disabled=false;inp.value='';S.tries=4-a.tries_left;hearts(a.tries_left);
-      if(a.res==='win'){S.guessed=true;S.dia+=a.dia;hint.style.color='#18884a';hint.textContent=t('gWin');btn.disabled=true;reward(t('gWin'),a.coins,a.dia,a.xp)}
+      if(a.res==='win'){S.guessed=true;S.dia+=a.dia;hint.style.color='#18884a';hint.textContent=t('gWin');btn.disabled=true;addPend(a.coins,a.dia,a.xp);reward(t('gWin'),a.coins,a.dia,a.xp)}
       else if(a.res==='lose'){S.tries=4;hint.style.color='#e5534b';hint.textContent=t('gLose');btn.disabled=true}
       else if(a.res==='over'){hint.textContent=t('gOver');btn.disabled=true}
       else{hint.style.color='#1b5fc4';hint.textContent=a.res==='up'?t('up'):t('down')}
@@ -309,23 +312,35 @@ function playGuess(){
 }
 
 /* wheel */
-var SL=[['p_c','#e8f1ff','🪙'],['p_c2','#fff1d6','🪙'],['p_c3','#e6f8ec','💰'],['p_x','#f1eaff','⭐'],['p_d','#dff4ff','💎'],['p_d2','#ffe6ee','💎'],['p_s','#fff6a8','🎁'],['p_x2','#e1f6e8','🌟']];
+var SL=[['p_c','#dbeafe','🪙'],['p_c2','#fde7b8','🪙'],['p_c3','#d4f3df','💰'],['p_x','#e7dcff','⭐'],['p_d','#cdeefd','💎'],['p_d2','#ffd9e4','💎'],['p_s','#fff08a','🎁'],['p_x2','#cfeedd','🌟']];
 var rot=0;
 function playWheel(){
   var el=$('v-wheel');head(el,t('wheel'));var box=document.createElement('div');box.className='card wheelbox';el.appendChild(box);
-  var NS='http://www.w3.org/2000/svg',svg='<div class="wrap"><div class="ptr"></div><div class="hub">Ludo</div><svg viewBox="-110 -110 220 220"><circle r="108" fill="#1f6fe0"/><g id="wh">';
-  for(var i=0;i<8;i++){var a0=(i*45-90)*Math.PI/180,a1=((i+1)*45-90)*Math.PI/180,am=(i*45+22.5-90)*Math.PI/180;
-    svg+='<path d="M0 0 L'+(98*Math.cos(a0)).toFixed(2)+' '+(98*Math.sin(a0)).toFixed(2)+' A98 98 0 0 1 '+(98*Math.cos(a1)).toFixed(2)+' '+(98*Math.sin(a1)).toFixed(2)+' Z" fill="'+SL[i][1]+'" stroke="#fff" stroke-width="2"/>';
-    svg+='<g transform="rotate('+(i*45+22.5)+')"><text y="-70" text-anchor="middle" font-size="22">'+SL[i][2]+'</text><text y="-52" text-anchor="middle" font-size="9" font-weight="800" fill="#14213d">'+t(SL[i][0])+'</text></g>'}
-  svg+='</g><circle r="105" fill="none" stroke="#f2a900" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/></svg></div>';
+  var svg='<div class="wrap"><div class="ptr" id="ptr"></div><div class="hub">Ludo</div><svg viewBox="-120 -120 240 240"><defs><radialGradient id="tire" r="1"><stop offset=".86" stop-color="#2a3550"/><stop offset="1" stop-color="#0f1730"/></radialGradient></defs><circle r="118" fill="#0f1730"/><g id="wh"><circle r="116" fill="url(#tire)"/>';
+  for(var k=0;k<24;k++){var ak=k*15*Math.PI/180;svg+='<circle cx="'+(108*Math.sin(ak)).toFixed(1)+'" cy="'+(-108*Math.cos(ak)).toFixed(1)+'" r="2.6" fill="'+(k%2?'#ffd34d':'#fff')+'"/>'}
+  svg+='<circle r="99" fill="#e9eef8"/>';
+  for(var i=0;i<8;i++){var a0=(i*45-90)*Math.PI/180,a1=((i+1)*45-90)*Math.PI/180;
+    svg+='<path d="M0 0 L'+(96*Math.cos(a0)).toFixed(2)+' '+(96*Math.sin(a0)).toFixed(2)+' A96 96 0 0 1 '+(96*Math.cos(a1)).toFixed(2)+' '+(96*Math.sin(a1)).toFixed(2)+' Z" fill="'+SL[i][1]+'" stroke="#fff" stroke-width="2.5"/>';
+    svg+='<g transform="rotate('+(i*45+22.5)+')"><text y="-74" text-anchor="middle" font-size="24">'+SL[i][2]+'</text><text y="-56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14213d">'+t(SL[i][0])+'</text></g>'}
+  svg+='<circle r="96" fill="none" stroke="#c7d3ea" stroke-width="2"/></g></svg></div>';
   box.innerHTML=svg+'<button class="next gold" id="spinB"></button>';
-  var sb=$('spinB'),wh=$('wh');wh.style.transform='rotate('+rot+'deg)';
+  var sb=$('spinB'),wh=$('wh'),ptr=$('ptr');wh.setAttribute('transform','rotate('+rot+')');
   if(S.spun){sb.textContent=t('spun');sb.disabled=true;sb.style.opacity=.6;return}
   sb.textContent=t('spin');
+  function bez(x1,y1,x2,y2){return function(x){var lo=0,hi=1,m,u;for(var n=0;n<30;n++){m=(lo+hi)/2;u=3*m*(1-m)*(1-m)*x1+3*m*m*(1-m)*x2+m*m*m;if(u<x)lo=m;else hi=m}m=(lo+hi)/2;return 3*m*(1-m)*(1-m)*y1+3*m*m*(1-m)*y2+m*m*m}}
+  var ease=bez(.22,.08,.08,1);
+  function spinTo(a,done){
+    var start=rot%360,target=360*8+(360-(a.slot*45+22.5)),delta=target-start,dur=7500,t0=null,last=Math.floor(start/45);
+    function f(n){if(t0==null)t0=n;var p=Math.min(1,(n-t0)/dur),ang=start+delta*ease(p);rot=ang;wh.setAttribute('transform','rotate('+ang.toFixed(2)+')');
+      var seg=Math.floor(ang/45);
+      if(seg!==last){last=seg;ptr.style.transform='translateX(-50%) rotate(-26deg)';try{navigator.vibrate&&navigator.vibrate(6)}catch(x){}}
+      else{var ph=(ang%45)/45;ptr.style.transform='translateX(-50%) rotate('+(ph<.35?-(1-ph/.35)*26:0).toFixed(1)+'deg)'}
+      if(p<1)requestAnimationFrame(f);else{rot=target%360;wh.setAttribute('transform','rotate('+rot+')');ptr.style.transform='translateX(-50%)';done()}}
+    requestAnimationFrame(f)}
   sb.onclick=function(){sb.disabled=true;sb.textContent=t('spinning');
-    call('xp_spin').then(function(r){var a=r[0];rot=rot-(rot%360)+360*6+(360-(a.slot*45+22.5));wh.style.transform='rotate('+rot+'deg)';
-      setTimeout(function(){S.spun=true;S.dia+=a.dia||0;sb.textContent=t('spun');sb.style.opacity=.6;
-        reward(t('wonT'),a.coins,a.dia,a.xp,a.skin?'🎁 '+t('p_s'):null)},5200);
+    call('xp_spin').then(function(r){var a=r[0];S.spun=true;S.dia+=a.dia||0;
+      spinTo(a,function(){sb.textContent=t('spun');sb.style.opacity=.6;addPend(a.coins,a.dia,a.xp);
+        setTimeout(function(){reward(t('wonT'),a.coins,a.dia,a.xp,a.skin?'🎁 '+t('p_s'):null)},450)});
     }).catch(function(e){sb.disabled=false;sb.textContent=t('spin');fail(e)})};
 }
 
