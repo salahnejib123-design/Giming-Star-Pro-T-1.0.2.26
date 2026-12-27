@@ -1313,6 +1313,15 @@ html[dir="rtl"] .sit{right:auto;left:16px}
 html[dir="rtl"] .fly-bat{left:auto;right:8px}
 </style>
 <style>
+
+/* XP site entry (Settings > Account) */
+#btnXp{display:flex;align-items:center;gap:12px;text-align:start;padding:12px 14px;margin-bottom:6px;background:linear-gradient(135deg,rgba(255,226,120,.95),rgba(255,176,40,.92));color:#4a2c00;border:1px solid rgba(255,255,255,.7);box-shadow:0 5px 0 #b8760a,0 10px 18px rgba(0,0,30,.3),inset 0 2px 0 rgba(255,255,255,.7)}
+#btnXp .xpic{width:42px;height:42px;flex:none;border-radius:13px;background:#fff;color:#f29a00;display:grid;place-items:center;font-size:25px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+#btnXp .xpt{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.25}
+#btnXp .xpt b{font-size:16px}
+#btnXp .xpt small{font-size:12px;opacity:.78;font-weight:600}
+#btnXp .xpgo{font-size:26px;font-weight:900;opacity:.7}
+[dir=rtl] #btnXp .xpgo{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -2077,6 +2086,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
     </div>
     <div class="pane" data-pane="account" hidden>
       <div class="sw-row"><span class="rl"><i class="ic" data-ic="user"></i><span>الحساب الحالي</span></span><b id="setWho">—</b></div>
+      <button class="btn xpbtn" id="btnXp" type="button"><span class="xpic" aria-hidden="true">★</span><span class="xpt"><b>مكافآت وXP</b><small>العب أسئلة وجرّب حظك في العجلة</small></span><span class="xpgo" aria-hidden="true">›</span></button>
       <button class="btn" id="btnInfo" type="button"><span class="ic" aria-hidden="true" style="font-weight:900">!</span><span>معلومات المطور والفريق</span></button>
       <button class="btn" id="btnChPass" type="button"><span class="ic" aria-hidden="true" data-ic="lock"></span><span>تغيير كلمة السر</span></button>
       <button class="btn" id="btnResetSet">استعادة الإعدادات الافتراضية</button>
@@ -8340,6 +8350,7 @@ setInterval(() => { const m = document.getElementById('s-menu'); if (m && !m.hid
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(fitMenuText, 100));
 function goMenu() {
   ldStop();
+  setTimeout(xpCollect, 900);
   runId++; kickId++; G = null; paused = false; keepAwake(false);
   show('s-menu');
   renderMenuTexts();
@@ -9877,7 +9888,7 @@ function ldAutoOpen(row) {
 const statsKey = () => 'gs_stats_' + currentUser();
 const getStats = () => Object.assign({ games: 0, wins: 0, caps: 0, sixes: 0 }, store.get(statsKey(), {}));
 function levelInfo(s) {
-  const xp = s.games * 10 + s.wins * 30 + s.caps * 3 + s.sixes;
+  const xp = s.games * 10 + s.wins * 30 + s.caps * 3 + s.sixes + (s.xpb || 0);   // xpb: XP won on the XP site
   const level = 1 + Math.floor(Math.sqrt(xp / 40)), lo = 40 * (level - 1) * (level - 1), hi = 40 * level * level;
   return { xp, level, lo, hi };
 }
@@ -10201,6 +10212,26 @@ $('btnResume').addEventListener('click', () => { Sound.init(); Sound.sfx('click'
 $('btnRules').addEventListener('click', () => { Sound.sfx('click'); openModal('m-rules'); });
 $('btnSettings').addEventListener('click', () => { Sound.init(); syncSettingsUI(); openModal('m-settings'); });
 // the "!" button in settings opens the developer and team window; closing it returns to settings
+$('btnXp').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); location.href = 'xp/'; });
+/* XP site rewards: the site puts prizes in a waiting list on the server; the game takes them when it opens */
+let xpBusy = false;
+function xpCollect() {
+  const s = session(); if (xpBusy || !s || s.guest || !olTok()) return;
+  xpBusy = true;
+  olCall('rpc/xp_collect', {}).then((rows) => {
+    const r = rows && rows[0]; if (!r) return;
+    const coins = +r.coins || 0, dia = +r.dia || 0, xp = +r.xp || 0, skins = (r.skins || []).filter(Boolean);
+    if (!coins && !dia && !xp && !skins.length) return;
+    const w = getWallet(); w.coins += coins; w.dia = (w.dia || 0) + dia; let extra = 0;
+    skins.forEach((id) => { if (SKIN_BY[id] && !w.owned.includes(id)) w.owned.push(id); else extra += 100; });
+    w.coins += extra; saveWallet(w); renderDia();
+    if (xp) { const st = getStats(); st.xpb = (st.xpb || 0) + xp; store.set(statsKey(), st); renderLevel(); }
+    const parts = [];
+    if (coins + extra) parts.push('🪙 ' + (coins + extra)); if (dia) parts.push('💎 ' + dia); if (xp) parts.push('⭐ ' + xp + ' XP'); if (skins.length) parts.push('🎁');
+    toast(T('وصلتك مكافآت الموقع') + ': ' + parts.join('  '), 4200);
+  }).catch(() => {}).then(() => { xpBusy = false; });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(xpCollect, 400); });
 $('btnInfo').addEventListener('click', () => { Sound.init(); Sound.sfx('click'); $('infoVer').textContent = APP_VERSION; modalReturn = 'm-settings'; $('m-settings').hidden = true; openModal('m-info'); });
 $('btnStats').addEventListener('click', () => { Sound.sfx('click'); openStats(); });
 window.addEventListener('pagehide', () => save());
@@ -10442,6 +10473,10 @@ Object.assign(I18N.en,{"عملة":"coins","مملوكة":"Owned","مُطبّقة
 Object.assign(I18N.fr,{"عملة":"pièces","مملوكة":"Acquis","مُطبّقة":"App","تأكيد":"Sûr","القطع الشطرنجية":"Pièces d'échecs","الأشكال المميزة":"Formes spéciales","المزيد":"Plus","المزيد من المتجر":"Plus de la boutique","الكل":"Tout","عن التلميحات":"À propos des indices"});
 Object.assign(I18N.es,{"عملة":"monedas","مملوكة":"Tuya","مُطبّقة":"Puesta","تأكيد":"Seguro","القطع الشطرنجية":"Piezas de ajedrez","الأشكال المميزة":"Formas especiales","المزيد":"Más","المزيد من المتجر":"Más de la tienda","الكل":"Todas","عن التلميحات":"Sobre las pistas"});
 Object.assign(I18N.ko,{"عملة":"코인","مملوكة":"보유","مُطبّقة":"착용","تأكيد":"확인","القطع الشطرنجية":"체스 말","الأشكال المميزة":"특별한 모양","المزيد":"더보기","المزيد من المتجر":"상점 더보기","الكل":"전체","عن التلميحات":"힌트 안내"});
+Object.assign(I18N.en, {"مكافآت وXP": "Rewards & XP", "العب أسئلة وجرّب حظك في العجلة": "Play quizzes and spin the wheel", "وصلتك مكافآت الموقع": "Rewards from the XP site arrived"});
+Object.assign(I18N.fr, {"مكافآت وXP": "Récompenses & XP", "العب أسئلة وجرّب حظك في العجلة": "Joue aux quiz et tente la roue", "وصلتك مكافآت الموقع": "Récompenses du site XP reçues"});
+Object.assign(I18N.es, {"مكافآت وXP": "Premios y XP", "العب أسئلة وجرّب حظك في العجلة": "Juega y gira la ruleta", "وصلتك مكافآت الموقع": "Llegaron premios del sitio XP"});
+Object.assign(I18N.ko, {"مكافآت وXP": "보상 및 XP", "العب أسئلة وجرّب حظك في العجلة": "퀴즈와 룰렛을 즐기세요", "وصلتك مكافآت الموقع": "XP 사이트 보상이 도착했습니다"});
 function init() {
   try { if (!store.get('gs_colorperm', false)) { const pk = store.get('gs_online_color', null); if (pk != null && pk >= 0 && pk <= 3) store.set('gs_online_color', (pk + 3) % 4); store.set('gs_colorperm', true); } } catch (e) { /* ignored */ }
   startOneSignal();

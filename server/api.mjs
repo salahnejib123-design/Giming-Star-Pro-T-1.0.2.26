@@ -173,6 +173,11 @@ const RPC = {
   get_emotes: ["p_match_id", "p_after"],
   set_my_email: ["p_email"],
   list_my_matches: [],
+  xp_state: [],
+  xp_answer: ["p_qid", "p_choice"],
+  xp_guess: ["p_n"],
+  xp_spin: [],
+  xp_collect: [],
 };
 
 async function callRpc(client, name, body) {
