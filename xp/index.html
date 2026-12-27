@@ -96,7 +96,7 @@ h2{font-size:15px;margin:22px 4px 10px;color:#5b6b8c;font-weight:700}
 .go{margin-top:16px;display:block;width:100%;background:#1f6fe0;color:#fff;border-radius:14px;padding:13px;font-weight:800;text-decoration:none;font-size:15px}
 .offb{margin-top:16px;width:100%;background:#1f6fe0;color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:16px;box-shadow:0 4px 0 #1550a8}
 .wifi{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:#fff1d6;display:grid;place-items:center;font-size:40px;box-shadow:0 0 0 10px #fff8e8}
-.wm{position:fixed;inset:-50%;z-index:30;pointer-events:none;display:flex;flex-wrap:wrap;align-content:flex-start;gap:34px 50px;transform:rotate(-24deg);opacity:.07;font-weight:800;font-size:15px;color:#14213d;overflow:hidden}
+.wm{display:none!important;position:fixed;inset:-50%;z-index:30;pointer-events:none;display:flex;flex-wrap:wrap;align-content:flex-start;gap:34px 50px;transform:rotate(-24deg);opacity:.07;font-weight:800;font-size:15px;color:#14213d;overflow:hidden}
 .wm span{white-space:nowrap}
 .shield{position:fixed;inset:0;z-index:40;background:#fff;display:none;align-items:center;justify-content:center;font-weight:800;color:#5b6b8c}
 body.hid .shield{display:flex}
@@ -294,7 +294,7 @@ var online=ST.get('gs_online_names',{});
 try{if(!(sess&&sess.google)){var ol=online[String(uname).toLowerCase()];if(ol&&ol.nick)nm=ol.nick;else if(typeof ol==='string')nm=ol}}catch(e){}
 $('nm').textContent=nm;
 
-(function(){var w=$('wm'),tx=(nm||'Master Ludo')+' · '+new Date().toISOString().slice(0,10);for(var k=0;k<240;k++){var sp=document.createElement('span');sp.textContent=tx;w.appendChild(sp)}
+(function(){var w=$('wm'),tx=(nm||'Master Ludo')+' · '+new Date().toISOString().slice(0,10);for(var k=0;k<0;k++){var sp=document.createElement('span');sp.textContent=tx;w.appendChild(sp)}
   function chk(){document.body.classList.toggle('hid',document.hidden||!document.hasFocus())}
   document.addEventListener('visibilitychange',chk);window.addEventListener('blur',chk);window.addEventListener('focus',chk);window.addEventListener('pagehide',function(){document.body.classList.add('hid')})})();
 var shown={c:null,d:null,x:null};
