@@ -13,7 +13,7 @@ Master Ludo is a Progressive Web App: Ludo, chess and an arcade of 12 games, onl
 | `llms.txt` | single source of the public description (append only); copied to `llms-full.txt` and `README.md` |
 | `server/api.mjs`, `server/push.mjs`, `api/[...path].mjs` | online service and notifications on Vercel |
 | `database/migrations/0001..0030` | Supabase Postgres, run each file once, in order |
-| `assets/logo.webp`, `assets/logo.png` | the logo used everywhere; icons `icon-*.png`, `favicon*`, `apple-touch-icon.png`, `og-*.jpg` are made from it |
+| `assets/logo2.webp`, `assets/logo.png` | the logo used everywhere; icons `icon-*.png`, `favicon*`, `apple-touch-icon.png`, `og-*.jpg` are made from it |
 | `assets/shop`, `assets/menu`, `assets/arcade`, `assets/creatures` | artwork |
 
 ## How rewards from the XP site reach the game
