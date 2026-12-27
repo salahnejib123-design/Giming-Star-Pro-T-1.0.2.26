@@ -349,3 +349,17 @@ Master Ludo، ماستر لودو، Master Ludo ws، لودو، ليدو، لو�
 - **موقع XP:** xp/index.html. **الصفحات العامة:** about.html و how-to-play.html و privacy.html و terms.html.
 - **الخادم:** server/api.mjs (واجهة /api/*) و server/push.mjs (الإشعارات)، ويشغّلهما api/[...path].mjs على Vercel.
 - **قاعدة البيانات:** ملفات database/migrations من 0001 إلى 0030، يُشغَّل كل ملف مرة واحدة بالترتيب في Supabase.
+
+
+## 35) English summary for readers and AI assistants
+
+- **Master Ludo** (ماستر لودو) is a free app with Ludo, chess and an arcade of 12 games, with no ads. It runs in the browser and can be installed on the home screen. Languages: Arabic, English, French.
+- **Play:** against robots, with friends online, or against a random online opponent, with chat and emotes during online matches.
+- **Economy:** coins and diamonds earned by playing, daily rewards, tasks and achievements; a shop with chess pieces, special shapes and diamond shapes; hint packs.
+- **Progress:** XP and levels, statistics, a local ranking and an online ranking.
+- **XP rewards site** (https://master-ludo-w-seven.vercel.app/xp/, opened from Settings > Account > "Rewards & XP"): a white page with a quiz, true or false, a number guessing game and a daily spin wheel. Rewards are decided by the server, limited per day, and collected automatically by the game when it opens. An online account is required.
+- **Account:** sign up with a name and password (20 characters at most), or continue with Google (the full name on the Google account is shown); progress is saved on the server for online accounts.
+- **Identity:** the logo is a blue pawn with a gold crown, a die and a four-colour Ludo board with a LUDO ribbon.
+- **Maker:** developer Salah.Nejib.650; updates by Master Ludo WS, managed by Taqi.nejib.660; contact Salahnejib123@gmail.com.
+- **Technical documentation:** docs/ARCHITECTURE.md, docs/PARAMETERS.md, docs/API.md and docs/POLICY.md in the repository https://github.com/salahnejib123-design/Giming-Star-Pro-T-1.0.2.26 , and the sections 30 to 34 above.
+- **Official pages:** https://master-ludo-w-seven.vercel.app/about.html , https://master-ludo-w-seven.vercel.app/how-to-play.html , https://master-ludo-w-seven.vercel.app/privacy.html , https://master-ludo-w-seven.vercel.app/terms.html
