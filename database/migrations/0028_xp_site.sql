@@ -32,6 +32,7 @@ ALTER TABLE xp_grants ENABLE ROW LEVEL SECURITY;
 -- the state shown on the site
 CREATE OR REPLACE FUNCTION xp_state() RETURNS TABLE (done integer[], right_n integer, dia integer, spun boolean, guessed boolean, tries integer, wait_coins integer, wait_dia integer, wait_xp integer)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+#variable_conflict use_column
 DECLARE v_uid uuid := require_uid(); d date := (now() AT TIME ZONE 'utc')::date; r xp_day;
 BEGIN
   INSERT INTO xp_day (user_id, day) VALUES (v_uid, d) ON CONFLICT DO NOTHING;
@@ -48,6 +49,7 @@ END $$;
 -- answer one question (each question once a day, at most 20 right answers a day)
 CREATE OR REPLACE FUNCTION xp_answer(p_qid integer, p_choice integer) RETURNS TABLE (ok boolean, right_ans integer, coins integer, dia integer, xp integer, capped boolean)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+#variable_conflict use_column
 DECLARE v_uid uuid := require_uid(); d date := (now() AT TIME ZONE 'utc')::date; a integer; n integer; g integer := 0; gd integer := 0; r xp_day; good boolean;
 BEGIN
   SELECT q.ans INTO a FROM xp_q q WHERE q.qid = p_qid;
@@ -69,6 +71,7 @@ END $$;
 -- guessing game: one secret number from 1 to 20, four tries, once a day
 CREATE OR REPLACE FUNCTION xp_guess(p_n integer) RETURNS TABLE (res text, tries_left integer, coins integer, dia integer, xp integer)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+#variable_conflict use_column
 DECLARE v_uid uuid := require_uid(); d date := (now() AT TIME ZONE 'utc')::date; r xp_day; gd integer := 0;
 BEGIN
   INSERT INTO xp_day (user_id, day) VALUES (v_uid, d) ON CONFLICT DO NOTHING;
@@ -91,6 +94,7 @@ END $$;
 -- spinning wheel: once a day
 CREATE OR REPLACE FUNCTION xp_spin() RETURNS TABLE (slot integer, coins integer, dia integer, xp integer, skin text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+#variable_conflict use_column
 DECLARE v_uid uuid := require_uid(); d date := (now() AT TIME ZONE 'utc')::date; r xp_day; x integer; s integer; c integer := 0; gd integer := 0; p integer := 0; k text := NULL;
 BEGIN
   INSERT INTO xp_day (user_id, day) VALUES (v_uid, d) ON CONFLICT DO NOTHING;
@@ -115,6 +119,7 @@ END $$;
 -- the game takes everything that is waiting
 CREATE OR REPLACE FUNCTION xp_collect() RETURNS TABLE (coins integer, dia integer, xp integer, skins text[])
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+#variable_conflict use_column
 DECLARE v_uid uuid := require_uid();
 BEGIN
   RETURN QUERY
