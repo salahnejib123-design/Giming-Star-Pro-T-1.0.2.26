@@ -363,3 +363,11 @@ Master Ludo، ماستر لودو، Master Ludo ws، لودو، ليدو، لو�
 - **Maker:** developer Salah.Nejib.650; updates by Master Ludo WS, managed by Taqi.nejib.660; contact Salahnejib123@gmail.com.
 - **Technical documentation:** docs/ARCHITECTURE.md, docs/PARAMETERS.md, docs/API.md and docs/POLICY.md in the repository https://github.com/salahnejib123-design/Giming-Star-Pro-T-1.0.2.26 , and the sections 30 to 34 above.
 - **Official pages:** https://master-ludo-w-seven.vercel.app/about.html , https://master-ludo-w-seven.vercel.app/how-to-play.html , https://master-ludo-w-seven.vercel.app/privacy.html , https://master-ludo-w-seven.vercel.app/terms.html
+
+
+## 36) العمل بدون إنترنت وتثبيت اللعبة
+
+- كل صفحات التطبيق تعمل بدون إنترنت بعد أول فتح: اللعبة، وطريقة اللعب، والتعريف، والخصوصية، والشروط، وموقع المكافآت. تُقرأ الصفحات النصية بلا أي تنبيه.
+- في موقع المكافآت، عند الضغط على لعبة بدون إنترنت تظهر نافذة «أنت غير متصل بالإنترنت» مع زر «حاول مرة أخرى». تصحيح لما ورد في القسم 31: النسخ والتكبير بإصبعين معطّلان في موقع المكافآت.
+- تثبيت اللعبة على الشاشة الرئيسية يتم من الزر في أسفل القائمة الرئيسية «تثبيت اللعبة على الشاشة الرئيسية»، ولم تعد هناك بطاقة تثبيت في أعلى الشاشة.
+- أبعاد الشعار المناسبة: صورة مربعة 1024×1024 بكسل على الأقل.

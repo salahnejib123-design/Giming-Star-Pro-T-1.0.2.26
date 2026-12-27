@@ -94,6 +94,8 @@ h2{font-size:15px;margin:22px 4px 10px;color:#5b6b8c;font-weight:700}
 .gain span{background:#f4f8ff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:16px}
 .pop2 p{margin:0;color:#5b6b8c;font-size:14px;line-height:1.6}
 .go{margin-top:16px;display:block;width:100%;background:#1f6fe0;color:#fff;border-radius:14px;padding:13px;font-weight:800;text-decoration:none;font-size:15px}
+.offb{margin-top:16px;width:100%;background:#1f6fe0;color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:16px;box-shadow:0 4px 0 #1550a8}
+.wifi{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:#fff1d6;display:grid;place-items:center;font-size:40px;box-shadow:0 0 0 10px #fff8e8}
 .foot{text-align:center;color:#9aa7c2;font-size:12px;margin:26px 0 8px}
 [hidden]{display:none!important}
 </style>
@@ -148,6 +150,13 @@ h2{font-size:15px;margin:22px 4px 10px;color:#5b6b8c;font-weight:700}
   <a class="go" href="../" data-t="openGame2"></a>
 </div></div>
 
+<div class="ov" id="off"><div class="pop2">
+  <button class="x" id="offx" aria-label="X">✕</button>
+  <div class="wifi">📡</div>
+  <h4 data-t="offT"></h4><p data-t="offX"></p>
+  <button class="offb" id="offb" data-t="retry"></button>
+</div></div>
+
 <script>
 (function(){
 'use strict';
@@ -160,21 +169,21 @@ ar:{back:'العودة إلى اللعبة',backList:'رجوع',coins:'العم�
 level:'المستوى',left:'متبقٍ',done:'أنجزتها',needTitle:'سجّل الدخول أولاً',needText:'هذه الصفحة تعمل مع حسابك الأونلاين. افتح اللعبة وسجّل الدخول من قسم الأونلاين ثم ارجع إلى هنا.',openGame:'افتح اللعبة',openGame2:'العودة إلى اللعبة',
 back2:'ارجع إلى التطبيق وستجد كل شيء في انتظارك.',right:'إجابة صحيحة!',wrong:'إجابة خاطئة',next:'التالي',finish:'إنهاء',noMoreQ:'أنهيت كل أسئلة اليوم هنا. عُد غداً لأسئلة جديدة.',qOf:'سؤال',rights:'الصحيحة اليوم',roundDone:'أنهيت الجولة!',
 tru:'صح',fal:'خطأ',gTitle:'خمّن الرقم السري',gText:'فكّرت في رقم من 1 إلى 20. لديك 4 محاولات.',gGo:'خمّن',up:'الرقم أكبر ⬆',down:'الرقم أصغر ⬇',gWin:'أصبت!',gLose:'انتهت المحاولات. جرّب غداً.',gOver:'لعبتها اليوم. عُد غداً.',
-spin:'ادر العجلة',spun:'دُرتها اليوم. عُد غداً.',spinning:'...',wonT:'مبروك!',errT:'تعذّر الاتصال',errX:'تحقق من الإنترنت وأعد المحاولة.',
+spin:'ادر العجلة',spun:'دُرتها اليوم. عُد غداً.',spinning:'...',wonT:'مبروك!',offT:'أنت غير متصل بالإنترنت',offX:'اتصل بالإنترنت ثم حاول مرة أخرى.',retry:'حاول مرة أخرى',errT:'تعذّر الاتصال',errX:'تحقق من الإنترنت وأعد المحاولة.',
 p_c:'20 عملة',p_c2:'50 عملة',p_c3:'100 عملة',p_x:'30 خبرة',p_d:'ألماسة',p_d2:'ألماستان',p_s:'قطعة مجانية',p_x2:'60 خبرة',
 info:'كل سؤال يُحتسب مرة واحدة في اليوم، والجوائز تنتظرك داخل اللعبة. حد الألماس اليومي 10.',done2:'تم اليوم',open:'متاح'},
 en:{back:'Back to game',backList:'Back',coins:'Coins',dia:'Diamonds',xp:'XP',games:'Games',quiz:'Quiz',quizD:'General knowledge',tf:'True or False',tfD:'Decide fast',guess:'Guess the number',guessD:'From 1 to 20',wheel:'Spin wheel',wheelD:'A prize every day',daily:'Today',
 level:'Level',left:'left',done:'Done',needTitle:'Sign in first',needText:'This page works with your online account. Open the game, sign in from the Online section, then come back here.',openGame:'Open the game',openGame2:'Back to the game',
 back2:'Return to the app and everything will be waiting for you.',right:'Correct!',wrong:'Wrong answer',next:'Next',finish:'Finish',noMoreQ:'You finished all of today\'s questions here. Come back tomorrow for more.',qOf:'Question',rights:'Correct today',roundDone:'Round complete!',
 tru:'True',fal:'False',gTitle:'Guess the secret number',gText:'I picked a number from 1 to 20. You have 4 tries.',gGo:'Guess',up:'Higher ⬆',down:'Lower ⬇',gWin:'You got it!',gLose:'Out of tries. Try tomorrow.',gOver:'You played it today. Come back tomorrow.',
-spin:'Spin the wheel',spun:'You spun today. Come back tomorrow.',spinning:'...',wonT:'Congratulations!',errT:'Connection problem',errX:'Check your internet and try again.',
+spin:'Spin the wheel',spun:'You spun today. Come back tomorrow.',spinning:'...',wonT:'Congratulations!',offT:'You are offline',offX:'Connect to the internet and try again.',retry:'Try again',errT:'Connection problem',errX:'Check your internet and try again.',
 p_c:'20 coins',p_c2:'50 coins',p_c3:'100 coins',p_x:'30 XP',p_d:'1 diamond',p_d2:'2 diamonds',p_s:'Free piece',p_x2:'60 XP',
 info:'Each question counts once a day, and prizes wait for you inside the game. Daily diamond limit: 10.',done2:'Done today',open:'Open'},
 fr:{back:'Retour au jeu',backList:'Retour',coins:'Pièces',dia:'Diamants',xp:'XP',games:'Jeux',quiz:'Quiz',quizD:'Culture générale',tf:'Vrai ou faux',tfD:'Décide vite',guess:'Devine le nombre',guessD:'De 1 à 20',wheel:'Roue',wheelD:'Un cadeau par jour',daily:'Aujourd\'hui',
 level:'Niveau',left:'restant',done:'Fait',needTitle:'Connecte-toi d\'abord',needText:'Cette page utilise ton compte en ligne. Ouvre le jeu, connecte-toi dans la section En ligne, puis reviens ici.',openGame:'Ouvrir le jeu',openGame2:'Retour au jeu',
 back2:'Retourne dans l\'application, tout t\'attend.',right:'Bonne réponse !',wrong:'Mauvaise réponse',next:'Suivant',finish:'Terminer',noMoreQ:'Tu as fini les questions du jour. Reviens demain.',qOf:'Question',rights:'Bonnes aujourd\'hui',roundDone:'Manche terminée !',
 tru:'Vrai',fal:'Faux',gTitle:'Devine le nombre secret',gText:'J\'ai choisi un nombre de 1 à 20. Tu as 4 essais.',gGo:'Deviner',up:'Plus grand ⬆',down:'Plus petit ⬇',gWin:'Bravo !',gLose:'Plus d\'essais. Demain.',gOver:'Déjà joué aujourd\'hui. Reviens demain.',
-spin:'Tourner la roue',spun:'Déjà tourné aujourd\'hui. Reviens demain.',spinning:'...',wonT:'Félicitations !',errT:'Problème de connexion',errX:'Vérifie internet et réessaie.',
+spin:'Tourner la roue',spun:'Déjà tourné aujourd\'hui. Reviens demain.',spinning:'...',wonT:'Félicitations !',offT:'Vous êtes hors ligne',offX:'Connectez-vous à internet puis réessayez.',retry:'Réessayer',errT:'Problème de connexion',errX:'Vérifie internet et réessaie.',
 p_c:'20 pièces',p_c2:'50 pièces',p_c3:'100 pièces',p_x:'30 XP',p_d:'1 diamant',p_d2:'2 diamants',p_s:'Pièce gratuite',p_x2:'60 XP',
 info:'Chaque question compte une fois par jour, les cadeaux t\'attendent dans le jeu. Limite de diamants : 10 par jour.',done2:'Fait',open:'Disponible'}
 };
@@ -254,9 +263,13 @@ $('dailyInfo').style.whiteSpace='pre-line';
 
 function call(name,args){
   return fetch('../api/call',{method:'POST',cache:'no-store',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify(Object.assign({name:name},args||{}))})
-  .then(function(r){return r.json().catch(function(){return null}).then(function(d){if(!r.ok)throw new Error((d&&d.error)||('http_'+r.status));return d})});
+  .then(function(r){return r.json().catch(function(){return null}).then(function(d){if(!r.ok)throw new Error((d&&d.error)||('http_'+r.status));return d})},function(){throw new Error('offline')});
 }
-function fail(e){$('ovt').textContent=t('errT');$('ovg').innerHTML='';$('ovg').textContent=t('errX')+' ('+String(e&&e.message||e).slice(0,40)+')';show('ov',true,true)}
+var retryFn=null;
+function offPop(fn){retryFn=fn||null;show('off',true)}
+$('offx').onclick=function(){show('off',false)};
+$('offb').onclick=function(){show('off',false);if(retryFn)retryFn()};
+function fail(e,again){if(String(e&&e.message)==='offline'||navigator.onLine===false){offPop(again);return}$('ovt').textContent=t('errT');$('ovg').innerHTML='';$('ovg').textContent=t('errX')+' ('+String(e&&e.message||e).slice(0,40)+')';show('ov',true,true)}
 function show(id,on,bad){var o=$(id);o.classList.toggle('on',on);if(id==='ov')document.querySelector('.chk').style.display=bad?'none':''}
 function addPend(c,d,x){pend.c+=c||0;pend.d+=d||0;pend.x+=x||0;paint()}
 function reward(title,c,d,x,extra){
@@ -345,19 +358,23 @@ function playWheel(){
     }).catch(function(e){sb.disabled=false;sb.textContent=t('spin');fail(e)})};
 }
 
-document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
-  if(!S)return;var g=b.dataset.go;
+function loadState(){return call('xp_state').then(function(r){var a=r[0];S={done:a.done||[],right_n:a.right_n,dia:a.dia,spun:a.spun,guessed:a.guessed,tries:a.tries};
+    pend={c:a.wait_coins,d:a.wait_dia,x:a.wait_xp};paint()})}
+function openGame(g){
   if(g==='quiz'){go('v-quiz');playQ('v-quiz',QZ,t('quiz'),false)}
   else if(g==='tf'){go('v-tf');playQ('v-tf',TF,t('tf'),true)}
   else if(g==='guess'){go('v-guess');playGuess()}
-  else{go('v-wheel');playWheel()}}});
+  else{go('v-wheel');playWheel()}}
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
+  var g=b.dataset.go;
+  if(S){openGame(g);return}
+  function tryOpen(){loadState().then(function(){openGame(g)}).catch(function(e){if(String(e.message)==='not_authenticated'){$('login').hidden=false;$('home').hidden=true}else fail(e,tryOpen)})}
+  tryOpen()}});
 
 function init(){
   paint();
   if(!tok||!sess||sess.guest){$('login').hidden=false;$('home').hidden=true;return}
-  call('xp_state').then(function(r){var a=r[0];S={done:a.done||[],right_n:a.right_n,dia:a.dia,spun:a.spun,guessed:a.guessed,tries:a.tries};
-    pend={c:a.wait_coins,d:a.wait_dia,x:a.wait_xp};paint()
-  }).catch(function(e){if(String(e.message)==='not_authenticated'){$('login').hidden=false;$('home').hidden=true}else fail(e)});
+  loadState().catch(function(e){if(String(e.message)==='not_authenticated'){$('login').hidden=false;$('home').hidden=true}})
 }
 init();
 })();

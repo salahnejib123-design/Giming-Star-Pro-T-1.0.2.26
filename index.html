@@ -1330,6 +1330,7 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 /* main menu: the small buttons at the bottom get breathing room */
 #s-menu .tiles.t4{gap:20px 12px;margin-top:12px;padding-inline:2px}
 #s-menu .tiles.t4 .tile{min-height:92px}
+#btnInstall{margin-top:22px;margin-bottom:8px;width:100%;padding-block:15px}
 </style>
 </head>
 <body>
@@ -1694,6 +1695,13 @@ html[dir="rtl"] .fly-bat{left:auto;right:8px}
 <li><b>Maker:</b> developer Salah.Nejib.650; updates by Master Ludo WS, managed by Taqi.nejib.660; contact Salahnejib123@gmail.com.</li>
 <li><b>Technical documentation:</b> docs/ARCHITECTURE.md, docs/PARAMETERS.md, docs/API.md and docs/POLICY.md in the repository <a href="https://github.com/salahnejib123-design/Giming-Star-Pro-T-1.0.2.26" rel="noopener">https://github.com/salahnejib123-design/Giming-Star-Pro-T-1.0.2.26</a> , and the sections 30 to 34 above.</li>
 <li><b>Official pages:</b> <a href="https://master-ludo-w-seven.vercel.app/about.html" rel="noopener">https://master-ludo-w-seven.vercel.app/about.html</a> , <a href="https://master-ludo-w-seven.vercel.app/how-to-play.html" rel="noopener">https://master-ludo-w-seven.vercel.app/how-to-play.html</a> , <a href="https://master-ludo-w-seven.vercel.app/privacy.html" rel="noopener">https://master-ludo-w-seven.vercel.app/privacy.html</a> , <a href="https://master-ludo-w-seven.vercel.app/terms.html" rel="noopener">https://master-ludo-w-seven.vercel.app/terms.html</a></li>
+</ul>
+<h2>36) العمل بدون إنترنت وتثبيت اللعبة</h2>
+<ul>
+<li>كل صفحات التطبيق تعمل بدون إنترنت بعد أول فتح: اللعبة، وطريقة اللعب، والتعريف، والخصوصية، والشروط، وموقع المكافآت. تُقرأ الصفحات النصية بلا أي تنبيه.</li>
+<li>في موقع المكافآت، عند الضغط على لعبة بدون إنترنت تظهر نافذة «أنت غير متصل بالإنترنت» مع زر «حاول مرة أخرى». تصحيح لما ورد في القسم 31: النسخ والتكبير بإصبعين معطّلان في موقع المكافآت.</li>
+<li>تثبيت اللعبة على الشاشة الرئيسية يتم من الزر في أسفل القائمة الرئيسية «تثبيت اللعبة على الشاشة الرئيسية»، ولم تعد هناك بطاقة تثبيت في أعلى الشاشة.</li>
+<li>أبعاد الشعار المناسبة: صورة مربعة 1024×1024 بكسل على الأقل.</li>
 </ul>
 </main></noscript>
 <!--/ml-text-->
@@ -10337,6 +10345,7 @@ $('btnInstall').addEventListener('click', async () => {
 syncInstallBtn();
 /* install banner: on every entry from a web address (not installed, not in a frame) a slim card slides down from the top with the logo and the name, like the browser's own install bar */
 (function installBar() {
+  return;   // the top install card is switched off: installing is done from the button at the bottom of the main menu
   if (!/^https?:$/.test(location.protocol) || inFrame || INSTALLED || inNativeShell) return;
   const st = document.createElement('style');
   st.textContent = '#instBar{position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:10px;right:10px;margin:0 auto;max-width:480px;z-index:99990;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;direction:rtl;color:#fff;font-family:var(--f-body);background:linear-gradient(135deg,rgba(10,53,144,.96),rgba(6,36,104,.96));border:1px solid rgba(176,215,255,.55);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 3px rgba(92,192,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform:translateY(-140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),opacity .3s}#instBar.on{transform:none;opacity:1}#instBar img{width:46px;height:46px;border-radius:12px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}#instBar b{flex:1;min-width:0;font:700 16px/1.2 var(--f-head);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#instBar .ib-go{flex:none;border:0;border-radius:999px;padding:10px 20px;font:700 14px var(--f-body);color:#3a2600;background:linear-gradient(180deg,#ffe27a,#ffc21a);box-shadow:0 4px 0 #d98e00,0 8px 16px rgba(255,194,26,.35);cursor:pointer}#instBar .ib-go:active{transform:translateY(2px);box-shadow:0 2px 0 #d98e00}#instBar .ib-x{flex:none;width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;color:#c3dcff;background:rgba(255,255,255,.12);font:400 18px/1 var(--f-body);cursor:pointer;padding:0}@media (prefers-reduced-motion:reduce){#instBar{transition:opacity .2s}}';
