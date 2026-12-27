@@ -38,6 +38,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Master Ludo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="image" href="assets/bg-main.webp" fetchpriority="low">
 <link rel="preload" as="image" href="assets/logo2.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/shop/tent.webp" fetchpriority="low">
 <link rel="manifest" href="manifest.webmanifest">
@@ -626,11 +627,13 @@ html[data-theme=night] .glass,html[data-theme=night] .modal .card{background:lin
     radial-gradient(60% 50% at 8% 90%,rgba(255,90,160,.28),transparent 70%),
     linear-gradient(180deg,#0b1240 0%,#0a0f33 55%,#060822 100%)}
 /* the game's own background: the Ludo board pattern, with a soft dark veil so the texts stay clear */
-body,#s-game,#s-chess{background-color:#0a1f5c;background-image:linear-gradient(180deg,rgba(4,10,40,.2),rgba(4,10,40,.5)),url(assets/bg-board.webp);background-size:cover;background-position:center;background-attachment:fixed}
+#s-game,#s-chess{background-color:#0a1f5c;background-image:linear-gradient(180deg,rgba(4,10,40,.2),rgba(4,10,40,.5)),url(assets/bg-board.webp);background-size:cover;background-position:center;background-attachment:fixed}
+/* every other screen (login, menu, arcade hall, online, settings...) uses the new purple board artwork; Ludo, chess and the arcade games keep their own */
+body{background-color:#1a1250;background-image:linear-gradient(180deg,rgba(6,4,34,.12),rgba(6,4,34,.34)),url(assets/bg-main.webp);background-size:cover;background-position:center;background-attachment:fixed}
 body::before{opacity:.2}body::after{opacity:.35}
 /* Ludo screens use the game's general background (the Ludo board pattern); the coloured starfield layer is switched off */
 .turn-stars{display:none}
-.splash{background-color:#0a1f5c;background-image:linear-gradient(180deg,rgba(4,10,40,.2),rgba(4,10,40,.5)),url(assets/bg-board.webp);background-size:cover;background-position:center}
+.splash{background-color:#1a1250;background-image:linear-gradient(180deg,rgba(6,4,34,.12),rgba(6,4,34,.34)),url(assets/bg-main.webp);background-size:cover;background-position:center}
 .splash::before{opacity:.2}.splash::after{opacity:.35}
 html[data-theme=night] .splash{background-color:#04061a}
 .btn.small,.btn.big{box-shadow:0 6px 18px rgba(2,6,40,.38),inset 0 1px 0 rgba(255,255,255,.55)}
@@ -908,7 +911,7 @@ button.pcard.ok:hover{transform:translateY(-14px)}
 .splash::after{content:"";position:absolute;width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(120,160,255,.28),transparent 65%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
 html[data-theme=night] .splash{background-color:#04061a}
 /* start screen: same Ludo-board background (placed after the aurora rules so it wins) */
-.splash{background-color:#0a1f5c;background-image:linear-gradient(180deg,rgba(4,10,40,.2),rgba(4,10,40,.5)),url(assets/bg-board.webp);background-size:cover;background-position:center}
+.splash{background-color:#1a1250;background-image:linear-gradient(180deg,rgba(6,4,34,.12),rgba(6,4,34,.34)),url(assets/bg-main.webp);background-size:cover;background-position:center}
 html[data-theme=night] .splash{background-color:#04061a}
 .splash::before{opacity:.35}.splash::after{opacity:.35}
 .splash .sp-rays{display:none}
