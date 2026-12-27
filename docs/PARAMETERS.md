@@ -22,11 +22,13 @@ Free: classic pawn, glossy ball, cone.
 ## XP site (https://master-ludo-w-seven.vercel.app/xp/), day = UTC day
 | Item | Value |
 |---|---|
-| Quiz | 16 questions (ids 1-16), 5 per round |
-| True or false | 12 statements (ids 101-112) |
+| Quiz | bank of 40 questions (ids 1-40) plus server-made multiplication questions (ids from 1000: 1000 + a*100 + b); 10 + 5 chosen per player per day, 5 per round, 20 seconds each |
+| True or false | bank of 30 statements (ids 101-130); 10 chosen per player per day |
 | Right answer | 10 XP + 5 coins; at most 20 rewarded right answers a day |
 | Every 5th right answer of the day | 2 diamonds |
 | Guess the number | 1-20, 4 tries, once a day; win = 20 XP + 15 coins + 1 diamond |
 | Diamond cap from the site | 10 a day |
-| Wheel | once a day; slots 0 to 7: 20 coins (30%), 50 coins (22%), 100 coins (12%), 30 XP (16%), 1 diamond (10%), 2 diamonds (5%), free piece moon/flame/clover (2%), 60 XP (3%) |
+| Wheel | twice a day; slots 0 to 7: 20 coins (30%), 50 coins (22%), 100 coins (12%), 30 XP (16%), 1 diamond (10%), 2 diamonds (5%), free piece moon/flame/clover (2%), 60 XP (3%) |
 | Owned free piece | converted to 100 coins |
+
+Questions already seen are not repeated until the bank is used up (table `xp_hist`). Migration: `0031_xp_rotating_questions.sql`.

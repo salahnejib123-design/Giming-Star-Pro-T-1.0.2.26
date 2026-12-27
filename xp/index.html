@@ -96,6 +96,11 @@ h2{font-size:15px;margin:22px 4px 10px;color:#5b6b8c;font-weight:700}
 .go{margin-top:16px;display:block;width:100%;background:#1f6fe0;color:#fff;border-radius:14px;padding:13px;font-weight:800;text-decoration:none;font-size:15px}
 .offb{margin-top:16px;width:100%;background:#1f6fe0;color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:16px;box-shadow:0 4px 0 #1550a8}
 .wifi{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:#fff1d6;display:grid;place-items:center;font-size:40px;box-shadow:0 0 0 10px #fff8e8}
+.wm{position:fixed;inset:-50%;z-index:30;pointer-events:none;display:flex;flex-wrap:wrap;align-content:flex-start;gap:34px 50px;transform:rotate(-24deg);opacity:.07;font-weight:800;font-size:15px;color:#14213d;overflow:hidden}
+.wm span{white-space:nowrap}
+.shield{position:fixed;inset:0;z-index:40;background:#fff;display:none;align-items:center;justify-content:center;font-weight:800;color:#5b6b8c}
+body.hid .shield{display:flex}
+@media print{body{display:none!important}}
 .foot{text-align:center;color:#9aa7c2;font-size:12px;margin:26px 0 8px}
 [hidden]{display:none!important}
 </style>
@@ -150,6 +155,7 @@ h2{font-size:15px;margin:22px 4px 10px;color:#5b6b8c;font-weight:700}
   <a class="go" href="../" data-t="openGame2"></a>
 </div></div>
 
+<div class="wm" id="wm"></div><div class="shield" id="shield">Master Ludo</div>
 <div class="ov" id="off"><div class="pop2">
   <button class="x" id="offx" aria-label="X">✕</button>
   <div class="wifi">📡</div>
@@ -165,27 +171,27 @@ var $=function(i){return document.getElementById(i)};
 var settings=ST.get('gs_settings',{})||{};
 var LANG=({ar:1,en:1,fr:1})[settings.lang]?settings.lang:(settings.lang?'en':'ar');
 var TX={
-ar:{back:'العودة إلى اللعبة',backList:'رجوع',coins:'العملات',dia:'الألماس',xp:'نقاط الخبرة',games:'الألعاب',quiz:'سؤال وجواب',quizD:'أسئلة عامة',tf:'صح أم خطأ',tfD:'قرّر بسرعة',guess:'خمّن الرقم',guessD:'من 1 إلى 20',wheel:'العجلة الدوارة',wheelD:'جائزة كل يوم',daily:'اليوم',
+ar:{back:'العودة إلى اللعبة',backList:'رجوع',coins:'العملات',dia:'الألماس',xp:'نقاط الخبرة',games:'الألعاب',quiz:'سؤال وجواب',quizD:'أسئلة عامة',tf:'صح أم خطأ',tfD:'قرّر بسرعة',guess:'خمّن الرقم',guessD:'من 1 إلى 20',wheel:'العجلة الدوارة',wheelD:'دورتان كل يوم',daily:'اليوم',
 level:'المستوى',left:'متبقٍ',done:'أنجزتها',needTitle:'سجّل الدخول أولاً',needText:'هذه الصفحة تعمل مع حسابك الأونلاين. افتح اللعبة وسجّل الدخول من قسم الأونلاين ثم ارجع إلى هنا.',openGame:'افتح اللعبة',openGame2:'العودة إلى اللعبة',
 back2:'ارجع إلى التطبيق وستجد كل شيء في انتظارك.',right:'إجابة صحيحة!',wrong:'إجابة خاطئة',next:'التالي',finish:'إنهاء',noMoreQ:'أنهيت كل أسئلة اليوم هنا. عُد غداً لأسئلة جديدة.',qOf:'سؤال',rights:'الصحيحة اليوم',roundDone:'أنهيت الجولة!',
 tru:'صح',fal:'خطأ',gTitle:'خمّن الرقم السري',gText:'فكّرت في رقم من 1 إلى 20. لديك 4 محاولات.',gGo:'خمّن',up:'الرقم أكبر ⬆',down:'الرقم أصغر ⬇',gWin:'أصبت!',gLose:'انتهت المحاولات. جرّب غداً.',gOver:'لعبتها اليوم. عُد غداً.',
 spin:'ادر العجلة',spun:'دُرتها اليوم. عُد غداً.',spinning:'...',wonT:'مبروك!',offT:'أنت غير متصل بالإنترنت',offX:'اتصل بالإنترنت ثم حاول مرة أخرى.',retry:'حاول مرة أخرى',errT:'تعذّر الاتصال',errX:'تحقق من الإنترنت وأعد المحاولة.',
 p_c:'20 عملة',p_c2:'50 عملة',p_c3:'100 عملة',p_x:'30 خبرة',p_d:'ألماسة',p_d2:'ألماستان',p_s:'قطعة مجانية',p_x2:'60 خبرة',
-info:'كل سؤال يُحتسب مرة واحدة في اليوم، والجوائز تنتظرك داخل اللعبة. حد الألماس اليومي 10.',done2:'تم اليوم',open:'متاح'},
-en:{back:'Back to game',backList:'Back',coins:'Coins',dia:'Diamonds',xp:'XP',games:'Games',quiz:'Quiz',quizD:'General knowledge',tf:'True or False',tfD:'Decide fast',guess:'Guess the number',guessD:'From 1 to 20',wheel:'Spin wheel',wheelD:'A prize every day',daily:'Today',
+info:'أسئلة جديدة كل يوم ولكل لاعب، لكل سؤال 20 ثانية، والجوائز تنتظرك داخل اللعبة. حد الألماس اليومي 10.',done2:'تم اليوم',open:'متاح'},
+en:{back:'Back to game',backList:'Back',coins:'Coins',dia:'Diamonds',xp:'XP',games:'Games',quiz:'Quiz',quizD:'General knowledge',tf:'True or False',tfD:'Decide fast',guess:'Guess the number',guessD:'From 1 to 20',wheel:'Spin wheel',wheelD:'Two spins a day',daily:'Today',
 level:'Level',left:'left',done:'Done',needTitle:'Sign in first',needText:'This page works with your online account. Open the game, sign in from the Online section, then come back here.',openGame:'Open the game',openGame2:'Back to the game',
 back2:'Return to the app and everything will be waiting for you.',right:'Correct!',wrong:'Wrong answer',next:'Next',finish:'Finish',noMoreQ:'You finished all of today\'s questions here. Come back tomorrow for more.',qOf:'Question',rights:'Correct today',roundDone:'Round complete!',
 tru:'True',fal:'False',gTitle:'Guess the secret number',gText:'I picked a number from 1 to 20. You have 4 tries.',gGo:'Guess',up:'Higher ⬆',down:'Lower ⬇',gWin:'You got it!',gLose:'Out of tries. Try tomorrow.',gOver:'You played it today. Come back tomorrow.',
 spin:'Spin the wheel',spun:'You spun today. Come back tomorrow.',spinning:'...',wonT:'Congratulations!',offT:'You are offline',offX:'Connect to the internet and try again.',retry:'Try again',errT:'Connection problem',errX:'Check your internet and try again.',
 p_c:'20 coins',p_c2:'50 coins',p_c3:'100 coins',p_x:'30 XP',p_d:'1 diamond',p_d2:'2 diamonds',p_s:'Free piece',p_x2:'60 XP',
-info:'Each question counts once a day, and prizes wait for you inside the game. Daily diamond limit: 10.',done2:'Done today',open:'Open'},
-fr:{back:'Retour au jeu',backList:'Retour',coins:'Pièces',dia:'Diamants',xp:'XP',games:'Jeux',quiz:'Quiz',quizD:'Culture générale',tf:'Vrai ou faux',tfD:'Décide vite',guess:'Devine le nombre',guessD:'De 1 à 20',wheel:'Roue',wheelD:'Un cadeau par jour',daily:'Aujourd\'hui',
+info:'New questions every day for every player, 20 seconds per question, and prizes wait for you inside the game. Daily diamond limit: 10.',done2:'Done today',open:'Open'},
+fr:{back:'Retour au jeu',backList:'Retour',coins:'Pièces',dia:'Diamants',xp:'XP',games:'Jeux',quiz:'Quiz',quizD:'Culture générale',tf:'Vrai ou faux',tfD:'Décide vite',guess:'Devine le nombre',guessD:'De 1 à 20',wheel:'Roue',wheelD:'Deux tours par jour',daily:'Aujourd\'hui',
 level:'Niveau',left:'restant',done:'Fait',needTitle:'Connecte-toi d\'abord',needText:'Cette page utilise ton compte en ligne. Ouvre le jeu, connecte-toi dans la section En ligne, puis reviens ici.',openGame:'Ouvrir le jeu',openGame2:'Retour au jeu',
 back2:'Retourne dans l\'application, tout t\'attend.',right:'Bonne réponse !',wrong:'Mauvaise réponse',next:'Suivant',finish:'Terminer',noMoreQ:'Tu as fini les questions du jour. Reviens demain.',qOf:'Question',rights:'Bonnes aujourd\'hui',roundDone:'Manche terminée !',
 tru:'Vrai',fal:'Faux',gTitle:'Devine le nombre secret',gText:'J\'ai choisi un nombre de 1 à 20. Tu as 4 essais.',gGo:'Deviner',up:'Plus grand ⬆',down:'Plus petit ⬇',gWin:'Bravo !',gLose:'Plus d\'essais. Demain.',gOver:'Déjà joué aujourd\'hui. Reviens demain.',
 spin:'Tourner la roue',spun:'Déjà tourné aujourd\'hui. Reviens demain.',spinning:'...',wonT:'Félicitations !',offT:'Vous êtes hors ligne',offX:'Connectez-vous à internet puis réessayez.',retry:'Réessayer',errT:'Problème de connexion',errX:'Vérifie internet et réessaie.',
 p_c:'20 pièces',p_c2:'50 pièces',p_c3:'100 pièces',p_x:'30 XP',p_d:'1 diamant',p_d2:'2 diamants',p_s:'Pièce gratuite',p_x2:'60 XP',
-info:'Chaque question compte une fois par jour, les cadeaux t\'attendent dans le jeu. Limite de diamants : 10 par jour.',done2:'Fait',open:'Disponible'}
+info:'De nouvelles questions chaque jour pour chaque joueur, 20 secondes par question, les cadeaux t\'attendent dans le jeu. Limite de diamants : 10 par jour.',done2:'Fait',open:'Disponible'}
 };
 var t=function(k){return (TX[LANG]&&TX[LANG][k])||TX.en[k]||k};
 document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
@@ -210,6 +216,31 @@ var QZ=[
 [14,{ar:'أيّ هذه الحيوانات من الثدييات؟',en:'Which of these is a mammal?',fr:'Lequel est un mammifère ?'},{ar:['القرش','النسر','الدلفين','السلمون'],en:['Shark','Eagle','Dolphin','Salmon'],fr:['Requin','Aigle','Dauphin','Saumon']}],
 [15,{ar:'ما عاصمة موريتانيا؟',en:'What is the capital of Mauritania?',fr:'Quelle est la capitale de la Mauritanie ?'},{ar:['نواذيبو','نواكشوط','أطار','كيفه'],en:['Nouadhibou','Nouakchott','Atar','Kiffa'],fr:['Nouadhibou','Nouakchott','Atar','Kiffa']}],
 [16,{ar:'ما ناتج 7 × 8؟',en:'What is 7 × 8?',fr:'Combien font 7 × 8 ?'},{ar:['54','48','64','56'],en:['54','48','64','56'],fr:['54','48','64','56']}]
+
+,[17,{ar:'ما عاصمة مصر؟',en:'What is the capital of Egypt?',fr:'Quelle est la capitale de l\'Égypte ?'},{ar:['القاهرة','الإسكندرية','الجيزة','الأقصر'],en:['Cairo','Alexandria','Giza','Luxor'],fr:['Le Caire','Alexandrie','Gizeh','Louxor']}]
+,[18,{ar:'كم يوماً في السنة الكبيسة؟',en:'How many days are in a leap year?',fr:'Combien de jours compte une année bissextile ?'},{ar:['365','366','364','367'],en:['365','366','364','367'],fr:['365','366','364','367']}]
+,[19,{ar:'ما الكوكب الأحمر؟',en:'Which planet is called the Red Planet?',fr:'Quelle planète est appelée la planète rouge ?'},{ar:['المريخ','الزهرة','زحل','عطارد'],en:['Mars','Venus','Saturn','Mercury'],fr:['Mars','Vénus','Saturne','Mercure']}]
+,[20,{ar:'ما أكبر حيوان ثديي؟',en:'What is the largest mammal?',fr:'Quel est le plus grand mammifère ?'},{ar:['الفيل','الحوت الأزرق','الزرافة','فرس النهر'],en:['Elephant','Blue whale','Giraffe','Hippo'],fr:['Éléphant','Baleine bleue','Girafe','Hippopotame']}]
+,[21,{ar:'ما رمز الذهب الكيميائي؟',en:'What is the chemical symbol of gold?',fr:'Quel est le symbole chimique de l\'or ?'},{ar:['Ag','Au','Gd','Go'],en:['Ag','Au','Gd','Go'],fr:['Ag','Au','Gd','Go']}]
+,[22,{ar:'ما أصغر عدد أولي؟',en:'What is the smallest prime number?',fr:'Quel est le plus petit nombre premier ?'},{ar:['1','2','3','0'],en:['1','2','3','0'],fr:['1','2','3','0']}]
+,[23,{ar:'كم مربعاً في رقعة الشطرنج؟',en:'How many squares are on a chessboard?',fr:'Combien de cases a un échiquier ?'},{ar:['64','60','72','81'],en:['64','60','72','81'],fr:['64','60','72','81']}]
+,[24,{ar:'ما عاصمة المملكة العربية السعودية؟',en:'What is the capital of Saudi Arabia?',fr:'Quelle est la capitale de l\'Arabie saoudite ?'},{ar:['جدة','الرياض','مكة','الدمام'],en:['Jeddah','Riyadh','Mecca','Dammam'],fr:['Djeddah','Riyad','La Mecque','Dammam']}]
+,[25,{ar:'أي عضو يضخ الدم في الجسم؟',en:'Which organ pumps blood?',fr:'Quel organe pompe le sang ?'},{ar:['الرئتان','الكبد','القلب','الكلية'],en:['Lungs','Liver','Heart','Kidney'],fr:['Poumons','Foie','Cœur','Rein']}]
+,[26,{ar:'كم ساعة في اليوم؟',en:'How many hours are in a day?',fr:'Combien d\'heures dans une journée ?'},{ar:['12','24','36','48'],en:['12','24','36','48'],fr:['12','24','36','48']}]
+,[27,{ar:'ما أكبر دولة في العالم مساحة؟',en:'Which country is the largest by area?',fr:'Quel est le plus grand pays par sa superficie ?'},{ar:['الصين','الولايات المتحدة','روسيا','كندا'],en:['China','United States','Russia','Canada'],fr:['Chine','États-Unis','Russie','Canada']}]
+,[28,{ar:'أي حيوان يسمى سفينة الصحراء؟',en:'Which animal is called the ship of the desert?',fr:'Quel animal est appelé le vaisseau du désert ?'},{ar:['الحصان','الجمل','الحمار','النعامة'],en:['Horse','Camel','Donkey','Ostrich'],fr:['Cheval','Chameau','Âne','Autruche']}]
+,[29,{ar:'عند أي درجة مئوية يتجمد الماء؟',en:'At what °C does water freeze?',fr:'À combien de °C l\'eau gèle-t-elle ?'},{ar:['0','10','-10','32'],en:['0','10','-10','32'],fr:['0','10','-10','32']}]
+,[30,{ar:'ما عاصمة المغرب؟',en:'What is the capital of Morocco?',fr:'Quelle est la capitale du Maroc ?'},{ar:['الدار البيضاء','الرباط','مراكش','فاس'],en:['Casablanca','Rabat','Marrakesh','Fez'],fr:['Casablanca','Rabat','Marrakech','Fès']}]
+,[31,{ar:'ماذا يصنع النحل؟',en:'What do bees make?',fr:'Que produisent les abeilles ?'},{ar:['العسل','الحليب','السكر','الزيت'],en:['Honey','Milk','Sugar','Oil'],fr:['Du miel','Du lait','Du sucre','De l\'huile']}]
+,[32,{ar:'كم دقيقة في الساعة؟',en:'How many minutes are in an hour?',fr:'Combien de minutes dans une heure ?'},{ar:['30','60','90','100'],en:['30','60','90','100'],fr:['30','60','90','100']}]
+,[33,{ar:'أي حاسة نستعمل بها الأنف؟',en:'Which sense do we use the nose for?',fr:'Quel sens utilise le nez ?'},{ar:['البصر','السمع','الشم','التذوق'],en:['Sight','Hearing','Smell','Taste'],fr:['Vue','Ouïe','Odorat','Goût']}]
+,[34,{ar:'ما عاصمة إسبانيا؟',en:'What is the capital of Spain?',fr:'Quelle est la capitale de l\'Espagne ?'},{ar:['برشلونة','مدريد','إشبيلية','فالنسيا'],en:['Barcelona','Madrid','Seville','Valencia'],fr:['Barcelone','Madrid','Séville','Valence']}]
+,[35,{ar:'ما ناتج 15 + 27؟',en:'What is 15 + 27?',fr:'Combien font 15 + 27 ?'},{ar:['42','41','43','40'],en:['42','41','43','40'],fr:['42','41','43','40']}]
+,[36,{ar:'أي كوكب تشتهر حلقاته الساطعة؟',en:'Which planet is famous for its bright rings?',fr:'Quelle planète est célèbre pour ses anneaux ?'},{ar:['المشتري','زحل','المريخ','الزهرة'],en:['Jupiter','Saturn','Mars','Venus'],fr:['Jupiter','Saturne','Mars','Vénus']}]
+,[37,{ar:'أي فصل يأتي بعد الشتاء؟',en:'Which season comes after winter?',fr:'Quelle saison vient après l\'hiver ?'},{ar:['الصيف','الخريف','الربيع','الشتاء'],en:['Summer','Autumn','Spring','Winter'],fr:['Été','Automne','Printemps','Hiver']}]
+,[38,{ar:'كم حرفاً في الأبجدية العربية؟',en:'How many letters are in the Arabic alphabet?',fr:'Combien de lettres compte l\'alphabet arabe ?'},{ar:['28','26','30','32'],en:['28','26','30','32'],fr:['28','26','30','32']}]
+,[39,{ar:'ما الجذر التربيعي للعدد 81؟',en:'What is the square root of 81?',fr:'Quelle est la racine carrée de 81 ?'},{ar:['7','8','9','10'],en:['7','8','9','10'],fr:['7','8','9','10']}]
+,[40,{ar:'ما عاصمة الجزائر؟',en:'What is the capital of Algeria?',fr:'Quelle est la capitale de l\'Algérie ?'},{ar:['وهران','الجزائر','قسنطينة','عنابة'],en:['Oran','Algiers','Constantine','Annaba'],fr:['Oran','Alger','Constantine','Annaba']}]
 ];
 var TF=[
 [101,{ar:'الشمس كوكب.',en:'The Sun is a planet.',fr:'Le Soleil est une planète.'}],
@@ -224,6 +255,25 @@ var TF=[
 [110,{ar:'للمثلث ثلاثة أضلاع.',en:'A triangle has three sides.',fr:'Un triangle a trois côtés.'}],
 [111,{ar:'الذهب أخف من الماء.',en:'Gold is lighter than water.',fr:'L\'or est plus léger que l\'eau.'}],
 [112,{ar:'القلب يضخ الدم.',en:'The heart pumps blood.',fr:'Le cœur pompe le sang.'}]
+
+,[113,{ar:'للأرض قمر واحد.',en:'The Earth has one moon.',fr:'La Terre a une seule lune.'}]
+,[114,{ar:'أسماك القرش من الثدييات.',en:'Sharks are mammals.',fr:'Les requins sont des mammifères.'}]
+,[115,{ar:'الأسبوع سبعة أيام.',en:'A week has 7 days.',fr:'Une semaine compte 7 jours.'}]
+,[116,{ar:'الصحراء الكبرى في آسيا.',en:'The Sahara is in Asia.',fr:'Le Sahara est en Asie.'}]
+,[117,{ar:'الجليد هو الماء في حالته الصلبة.',en:'Ice is water in its solid form.',fr:'La glace est de l\'eau à l\'état solide.'}]
+,[118,{ar:'تشرق الشمس من الغرب.',en:'The Sun rises in the west.',fr:'Le Soleil se lève à l\'ouest.'}]
+,[119,{ar:'للمربع أربعة أضلاع متساوية.',en:'A square has four equal sides.',fr:'Un carré a quatre côtés égaux.'}]
+,[120,{ar:'للإنسان أربعة قلوب.',en:'Humans have four hearts.',fr:'Les humains ont quatre cœurs.'}]
+,[121,{ar:'إفرست أعلى جبل على اليابسة.',en:'Mount Everest is the highest mountain on land.',fr:'L\'Everest est la plus haute montagne terrestre.'}]
+,[122,{ar:'البطريق يستطيع الطيران.',en:'Penguins can fly.',fr:'Les manchots peuvent voler.'}]
+,[123,{ar:'نهر النيل في أفريقيا.',en:'The Nile is a river in Africa.',fr:'Le Nil est un fleuve d\'Afrique.'}]
+,[124,{ar:'5 × 5 = 20.',en:'5 × 5 = 20.',fr:'5 × 5 = 20.'}]
+,[125,{ar:'تحتاج النباتات إلى الضوء لتنمو.',en:'Plants need light to grow.',fr:'Les plantes ont besoin de lumière pour pousser.'}]
+,[126,{ar:'العناكب حشرات.',en:'Spiders are insects.',fr:'Les araignées sont des insectes.'}]
+,[127,{ar:'تتنفس الأسماك بالخياشيم.',en:'Fish breathe with gills.',fr:'Les poissons respirent avec des branchies.'}]
+,[128,{ar:'القمر أكبر من الأرض.',en:'The Moon is bigger than the Earth.',fr:'La Lune est plus grande que la Terre.'}]
+,[129,{ar:'الدزينة تساوي اثني عشر.',en:'A dozen means twelve.',fr:'Une douzaine veut dire douze.'}]
+,[130,{ar:'الصيف أبرد فصول السنة.',en:'Summer is the coldest season.',fr:'L\'été est la saison la plus froide.'}]
 ];
 var L=function(o){return o[LANG]||o.en};
 
@@ -244,6 +294,9 @@ var online=ST.get('gs_online_names',{});
 try{if(!(sess&&sess.google)){var ol=online[String(uname).toLowerCase()];if(ol&&ol.nick)nm=ol.nick;else if(typeof ol==='string')nm=ol}}catch(e){}
 $('nm').textContent=nm;
 
+(function(){var w=$('wm'),tx=(nm||'Master Ludo')+' · '+new Date().toISOString().slice(0,10);for(var k=0;k<240;k++){var sp=document.createElement('span');sp.textContent=tx;w.appendChild(sp)}
+  function chk(){document.body.classList.toggle('hid',document.hidden||!document.hasFocus())}
+  document.addEventListener('visibilitychange',chk);window.addEventListener('blur',chk);window.addEventListener('focus',chk);window.addEventListener('pagehide',function(){document.body.classList.add('hid')})})();
 var shown={c:null,d:null,x:null};
 function anim(id,to,key){var el=$(id),from=shown[key]==null?to:shown[key];shown[key]=to;if(from===to){el.textContent=to;return}
   var t0=performance.now(),dur=900;(function f(n){var p=Math.min(1,(n-t0)/dur);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);
@@ -253,9 +306,9 @@ function paint(){
   var x=baseXp()+pend.x,Lv=lvl(x);anim('v-x',x,'x');
   $('lvt').textContent=t('level')+' '+Lv.l;$('lvx').textContent=(x-Lv.lo)+' / '+(Lv.hi-Lv.lo);
   $('xb').style.width=Math.round((x-Lv.lo)/(Lv.hi-Lv.lo)*100)+'%';
-  if(S){var q=S.done||[],dq=0,dt=0;q.forEach(function(i){if(i<100)dq++;else dt++});
-    badge('b-quiz',QZ.length-dq,QZ.length);badge('b-tf',TF.length-dt,TF.length);
-    setB('b-guess',!(S.guessed||S.tries>=4));setB('b-wheel',!S.spun);
+  if(S){var qa=S.qset.filter(function(i){return i<100||i>=1000}),ta=S.qset.filter(function(i){return i>100&&i<1000});
+    badge('b-quiz',qa.filter(function(i){return S.done.indexOf(i)<0}).length,qa.length);badge('b-tf',ta.filter(function(i){return S.done.indexOf(i)<0}).length,ta.length);
+    setB('b-guess',!(S.guessed||S.tries>=4));var sl=2-S.spins;var wb=$('b-wheel');wb.textContent=sl>0?(sl+' '+t('left')):t('done2');wb.className='badge'+(sl>0?'':' o');
     $('dailyInfo').textContent=t('rights')+': '+S.right_n+'  ·  '+t('dia')+': '+S.dia+' / 10\n'+t('info')}}
 function setB(id,open){var b=$(id);b.textContent=open?t('open'):t('done2');b.className='badge'+(open?'':' o')}
 function badge(id,left,all){var b=$(id);b.textContent=left>0?(left+' '+t('left')):t('done2');b.className='badge'+(left>0?'':' o')}
@@ -283,29 +336,47 @@ $('ov').onclick=function(e){if(e.target===$('ov'))show('ov',false)};
 
 function go(v){['home','v-quiz','v-tf','v-guess','v-wheel'].forEach(function(i){$(i).classList.toggle('on',i===v||(v==='home'&&i==='home'))});window.scrollTo(0,0)}
 function head(el,title,sub){el.innerHTML='';var h=document.createElement('div');h.className='vh';
-  var b=document.createElement('button');b.innerHTML='<b>'+(LANG==='ar'?'›':'‹')+'</b> ';b.appendChild(document.createTextNode(t('backList')));b.onclick=function(){go('home');paint()};
+  var b=document.createElement('button');b.innerHTML='<b>'+(LANG==='ar'?'›':'‹')+'</b> ';b.appendChild(document.createTextNode(t('backList')));b.onclick=function(){clearInterval(window._qt);go('home');paint()};
   var h3=document.createElement('h3');h3.textContent=title;h.appendChild(b);h.appendChild(h3);if(sub){var s=document.createElement('small');s.textContent=sub;h.appendChild(s)}el.appendChild(h)}
 
 /* quiz and true/false share one player */
-function playQ(vid,list,title,isTF){
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function byId(list,id){for(var i=0;i<list.length;i++)if(list[i][0]===id)return list[i];return null}
+function mathQ(id){var a=Math.floor((id-1000)/100),b=(id-1000)%100,r=a*b,set={},o=[r];set[r]=1;
+  [a,b,10,2,1,3,5].forEach(function(d){[r+d,r-d].forEach(function(v){if(o.length<4&&v>0&&!set[v]){set[v]=1;o.push(v)}})});
+  return [id,{ar:a+' × '+b+' = ؟',en:a+' × '+b+' = ?',fr:a+' × '+b+' = ?'},null,o]}
+var TIMEOUT=20;
+function playQ(vid,kind,title){
   var el=$(vid);head(el,title,t('rights')+': '+S.right_n);
-  var todo=list.filter(function(q){return S.done.indexOf(q[0])<0}).slice(0,5);
+  var isTF=kind==='tf';
+  var ids=S.qset.filter(function(i){return (isTF?(i>100&&i<1000):(i<100||i>=1000))&&S.done.indexOf(i)<0}).slice(0,5);
+  var todo=ids.map(function(id){return id>=1000?mathQ(id):byId(isTF?TF:QZ,id)}).filter(Boolean);
   if(!todo.length){var n=document.createElement('div');n.className='card note';n.textContent=t('noMoreQ');el.appendChild(n);return}
-  var i=0,tot={c:0,d:0,x:0,n:0};
+  var i=0,tot={c:0,d:0,x:0,n:0},timer=null;
   function one(){
+    clearInterval(timer);
     var q=todo[i],box=document.createElement('div');box.className='card q';
-    var pg=document.createElement('div');pg.className='prog';pg.innerHTML='<span>'+t('qOf')+' '+(i+1)+' / '+todo.length+'</span>';box.appendChild(pg);
+    var pg=document.createElement('div');pg.className='prog';pg.innerHTML='<span>'+t('qOf')+' '+(i+1)+' / '+todo.length+'</span><span id="tl"></span>';box.appendChild(pg);
+    var tb=document.createElement('div');tb.className='bar';tb.style.marginBottom='14px';tb.innerHTML='<i style="width:100%;transition:none"></i>';box.appendChild(tb);
     var p=document.createElement('p');p.className='qt';p.textContent=L(q[1]);box.appendChild(p);
-    var opts=isTF?[t('tru'),t('fal')]:L(q[2]),btns=[];
-    opts.forEach(function(o,k){var b=document.createElement('button');b.className='opt';b.textContent=o;btns.push(b);
-      b.onclick=function(){btns.forEach(function(x){x.disabled=true});
-        call('xp_answer',{qid:q[0],choice:k}).then(function(r){var a=r[0];S.done.push(q[0]);if(a.ok)S.right_n++;S.dia+=a.dia||0;
-          btns[a.right_ans].classList.add('ok');if(!a.ok)b.classList.add('no');
-          var nx=document.createElement('button');nx.className='next';nx.textContent=i+1<todo.length?t('next'):t('finish');
-          nx.onclick=function(){i++;if(i<todo.length)one();else{go('home');paint();if(tot.n)reward(t('roundDone'),tot.c,tot.d,tot.x)}};box.appendChild(nx);
-          if(a.ok){tot.c+=a.coins;tot.d+=a.dia;tot.x+=a.xp;tot.n++;addPend(a.coins,a.dia,a.xp)}else paint();
-        }).catch(function(e){btns.forEach(function(x){x.disabled=false});fail(e)})}
-      box.appendChild(b)});
+    // answers appear in a new random order each time; the server is told which one by its original number (or by the number itself for math)
+    var items;
+    if(isTF)items=[[t('tru'),0],[t('fal'),1]];
+    else if(q[3])items=shuf(q[3].map(function(v){return [String(v),v]}));
+    else items=shuf(L(q[2]).map(function(o,k){return [o,k]}));
+    var btns=[],done=false;
+    function send(choice,btn){
+      if(done)return;done=true;clearInterval(timer);btns.forEach(function(x){x.disabled=true});
+      call('xp_answer',{qid:q[0],choice:choice}).then(function(r){var a=r[0];S.done.push(q[0]);if(a.ok)S.right_n++;S.dia+=a.dia||0;
+        btns.forEach(function(x){if(x._v===a.right_ans)x.classList.add('ok')});if(!a.ok&&btn)btn.classList.add('no');
+        var nx=document.createElement('button');nx.className='next';nx.textContent=i+1<todo.length?t('next'):t('finish');
+        nx.onclick=function(){i++;if(i<todo.length)one();else{go('home');paint();if(tot.n)reward(t('roundDone'),tot.c,tot.d,tot.x)}};box.appendChild(nx);
+        if(a.ok){tot.c+=a.coins;tot.d+=a.dia;tot.x+=a.xp;tot.n++;addPend(a.coins,a.dia,a.xp)}else paint();
+      }).catch(function(e){done=false;btns.forEach(function(x){x.disabled=false});fail(e)})}
+    items.forEach(function(it){var b=document.createElement('button');b.className='opt';b.textContent=it[0];b._v=it[1];btns.push(b);b.onclick=function(){send(it[1],b)};box.appendChild(b)});
+    var left=TIMEOUT,t0=Date.now(),bar=tb.firstChild,tl=box.querySelector('#tl');tl.textContent=left+'s';
+    timer=window._qt=setInterval(function(){var e=(Date.now()-t0)/1000;left=Math.max(0,Math.ceil(TIMEOUT-e));tl.textContent=left+'s';bar.style.width=Math.max(0,100-e/TIMEOUT*100)+'%';if(left<=5)tl.style.color='#e5534b';
+      if(e>=TIMEOUT){clearInterval(timer);send(-1,null)}},200);
     var old=el.querySelector('.q');if(old)old.remove();el.appendChild(box)}
   one()}
 
@@ -339,8 +410,9 @@ function playWheel(){
   svg+='<circle r="96" fill="none" stroke="#c7d3ea" stroke-width="2"/></g></svg></div>';
   box.innerHTML=svg+'<button class="next gold" id="spinB"></button>';
   var sb=$('spinB'),wh=$('wh'),ptr=$('ptr');wh.setAttribute('transform','rotate('+rot+')');
-  if(S.spun){sb.textContent=t('spun');sb.disabled=true;sb.style.opacity=.6;return}
-  sb.textContent=t('spin');
+  function lab(){var l=2-S.spins;if(l<=0){sb.textContent=t('spun');sb.disabled=true;sb.style.opacity=.6}else{sb.textContent=t('spin')+' ('+l+')';sb.disabled=false;sb.style.opacity=1}}
+  if(S.spins>=2){lab();return}
+  lab();
   function bez(x1,y1,x2,y2){return function(x){var lo=0,hi=1,m,u;for(var n=0;n<30;n++){m=(lo+hi)/2;u=3*m*(1-m)*(1-m)*x1+3*m*m*(1-m)*x2+m*m*m;if(u<x)lo=m;else hi=m}m=(lo+hi)/2;return 3*m*(1-m)*(1-m)*y1+3*m*m*(1-m)*y2+m*m*m}}
   var ease=bez(.22,.08,.08,1);
   function spinTo(a,done){
@@ -352,17 +424,17 @@ function playWheel(){
       if(p<1)requestAnimationFrame(f);else{rot=target%360;wh.setAttribute('transform','rotate('+rot+')');ptr.style.transform='translateX(-50%)';done()}}
     requestAnimationFrame(f)}
   sb.onclick=function(){sb.disabled=true;sb.textContent=t('spinning');
-    call('xp_spin').then(function(r){var a=r[0];S.spun=true;S.dia+=a.dia||0;
-      spinTo(a,function(){sb.textContent=t('spun');sb.style.opacity=.6;addPend(a.coins,a.dia,a.xp);
+    call('xp_spin').then(function(r){var a=r[0];S.spins++;S.dia+=a.dia||0;
+      spinTo(a,function(){lab();addPend(a.coins,a.dia,a.xp);
         setTimeout(function(){reward(t('wonT'),a.coins,a.dia,a.xp,a.skin?'🎁 '+t('p_s'):null)},450)});
-    }).catch(function(e){sb.disabled=false;sb.textContent=t('spin');fail(e)})};
+    }).catch(function(e){sb.disabled=false;lab();fail(e)})};
 }
 
-function loadState(){return call('xp_state').then(function(r){var a=r[0];S={done:a.done||[],right_n:a.right_n,dia:a.dia,spun:a.spun,guessed:a.guessed,tries:a.tries};
+function loadState(){return call('xp_state').then(function(r){var a=r[0];S={done:a.done||[],right_n:a.right_n,dia:a.dia,spins:a.spins,guessed:a.guessed,tries:a.tries,qset:a.qset||[]};
     pend={c:a.wait_coins,d:a.wait_dia,x:a.wait_xp};paint()})}
 function openGame(g){
-  if(g==='quiz'){go('v-quiz');playQ('v-quiz',QZ,t('quiz'),false)}
-  else if(g==='tf'){go('v-tf');playQ('v-tf',TF,t('tf'),true)}
+  if(g==='quiz'){go('v-quiz');playQ('v-quiz','quiz',t('quiz'))}
+  else if(g==='tf'){go('v-tf');playQ('v-tf','tf',t('tf'))}
   else if(g==='guess'){go('v-guess');playGuess()}
   else{go('v-wheel');playWheel()}}
 document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
