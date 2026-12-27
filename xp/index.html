@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon-48.png">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
 html,body{touch-action:pan-x pan-y}
 html,body{margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;background:#f6f8fc;color:#14213d;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
@@ -360,7 +361,7 @@ function init(){
 }
 init();
 })();
-document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',function(e){e.preventDefault()});document.addEventListener('copy',function(e){e.preventDefault()});document.addEventListener('selectstart',function(e){if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName||''))e.preventDefault()});document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
 </script>
 </body>
 </html>
