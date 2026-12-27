@@ -78,7 +78,7 @@ def page(name, title, desc, body):
 <meta property="og:title" content="%s — Master Ludo">
 <meta property="og:type" content="website">
 <meta property="og:url" content="%s/%s">
-<meta property="og:image" content="%s/og-share.jpg">
+<meta property="og:image" content="%s/og-share.jpg?v=2">
 <style>
 %s
 </style>
