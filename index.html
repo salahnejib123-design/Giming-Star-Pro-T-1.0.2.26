@@ -4176,6 +4176,7 @@ async function afterLanding(r, m, res) {
   const sym = m.to >= 0 && m.to <= 50 ? SYM[absIdx(c, m.to)] : null;
   if (res.captured.length) {
     Sound.sfx('capture'); shakeBoard(); awardCapture(c, res.captured.length);
+    try { const bl = emoLocal() || onlineBots(); if (bl && bl.ludo && bl.bots.includes(c) && res.captured.some((o) => o.c === bl.me)) { botNote('cap'); botTaunt(bl, c); } } catch (e) { /* the robot's reaction is optional */ }
     res.captured.forEach((o) => { flashTok(o.c, o.i, 'hit'); logEv('{a} أكل قطعة {b}', c, { a: () => pname(c), b: () => pname(o.c) }); });
     await wait(700);
   }
@@ -5231,6 +5232,7 @@ function chPlay(m) {
   CG.hist.push({ m, san, side, key: CH.posKey(pos) }); CG.last = [m.f, m.t]; CG.sel = null; CG.targets = []; CG.hint = null;
   const st = CH.status(pos, chKeys());
   chSound(m, st); chRender(); chUpdateUI(); chSave();
+  try { if (CG.seats[side] && CG.seats[side].type === 'bot' && (m.c || st.check || (st.over && st.reason === 'mate'))) { const cl = emoLocal(); if (cl && !cl.ludo) { botNote(m.c ? 'cap' : 'chk'); botTaunt(cl, side); } } } catch (e) { /* the robot's reaction is optional */ }
   return st;
 }
 function chBotTurn() {
@@ -8756,7 +8758,7 @@ function chatIsFriend() { return true; }   // the chat, voice and emoji panel ar
 function chatMuted() { return !!store.get('gs_mute_' + chatOpp(), false); }
 function chatPaint() {
   const loc = !!EMO.loc;                                   // against a robot on this phone: text and emoji only
-  $('chatRow').hidden = false; $('chatHint').hidden = loc;
+  $('chatRow').hidden = false; $('chatHint').hidden = loc; $('chatIn').maxLength = loc ? 30 : 15;
   ['chatMic', 'chatMute', 'chatRep'].forEach((k) => { $(k).hidden = loc; });
   $('chatMute').setAttribute('aria-pressed', String(!loc && chatMuted()));
 }
@@ -8782,7 +8784,7 @@ function emoLocal() {
 const BOT_REPLY = { '👍': ['👍', '🤝'], '😂': ['😂'], '😮': ['😮', '😂'], '😡': ['😮', '🤝'], '👏': ['🎉', '👍'], '🤔': ['👍', '🤝'], '🎉': ['👏', '🎉'], '🤝': ['🤝', '👍'] };
 const BOT_POOL = ['👍', '😂', '😮', '👏', '🎉', '🤝'];
 // the robot reads the message in any of these languages (Arabic, English, French, Spanish, German, Turkish words) and answers in the language of the game
-const botNorm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g, '').replace(/[ٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}\s😂❤]/gu, ' ').replace(/\s+/g, ' ').trim();
+const botNorm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g, '').replace(/[ٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}\s😂❤😡]/gu, ' ').replace(/\s+/g, ' ').trim();
 const BOT_SAY = [
   [/(مرحب|اهلا|سلام|هلا|صباح الخير|مساء الخير|hello|\bhi\b|\bhey\b|salut|bonjour|bonsoir|coucou|\bhola\b|hallo|merhaba|selam|\bsalam)/, 'أهلاً بك!'],
   [/(حظ موفق|بالتوفيق|good luck|\bgl\b|bonne chance|buena suerte|viel gluck)/, 'وأنت أيضاً!'],
@@ -8803,20 +8805,135 @@ const BOT_SAY = [
   [/^(لا|no|non|nein|nope)$/, 'حسناً، كما تريد'],
   [/(جيد|good|\bbien\b|bueno|\bgut\b)/, 'رائع!']
 ];
+// short, ready answers about the game (Arabic / English / French; other languages get English). Matched on the normalised text, so many spellings work.
+const BOT_DEV = 'Salah.Nejib.650';
+const BOT_FAQ = [
+  [/(من (صنع|طور|برمج|صمم|انشا|اسس)|مين (صنع|طور|برمج)|صانعك|مطورك|مبرمجك|مصممك|من وراء|who (made|created|built|developed|programmed|designed|owns)|your (creator|developer|maker)|developer|creator|qui (t a|ta|t as|vous a) (cree|fait|developpe|programme|concu)|createur|developpeur|quien te (creo|hizo|programo|desarrollo))/,
+    { ar: 'صنعني المطوّر ' + BOT_DEV + ' 💙', en: 'I was made by ' + BOT_DEV + ' 💙', fr: 'Créé par ' + BOT_DEV + ' 💙' }],
+  [/(شركه|شركت|تابع لشركه|مؤسسه|ناشر|company|studio|publisher|societe|entreprise|editeur|compania|empresa)/,
+    { ar: 'ماستر لودو يديرها ' + BOT_DEV + ' ✨', en: 'Master Ludo is run by ' + BOT_DEV + ' ✨', fr: 'Master Ludo est gérée par ' + BOT_DEV + ' ✨' }],
+  [/(ما اسمك|اسمك|شو اسمك|what s your name|your name|ton nom|tu t appelles|comment tu t|como te llamas)/,
+    { ar: 'أنا روبوت ماستر لودو 🤖', en: 'I am the Master Ludo robot 🤖', fr: 'Je suis le robot Master Ludo 🤖' }],
+  [/(كم عمرك|how old are you|quel age|ton age|cuantos anos)/,
+    { ar: 'أنا روبوت، لا عمر لي 😄', en: 'I am a robot, ageless 😄', fr: 'Je suis un robot, sans âge 😄' }],
+  [/(اصدار|نسخه|version)/,
+    { ar: 'الإصدار الحالي 1.0.4.10', en: 'Current version: 1.0.4.10', fr: 'Version actuelle : 1.0.4.10' }],
+  [/(مجان|بكم|كم سعر|السعر|ثمن|هل هي مجانيه|\bfree\b|price|cost|gratuit|prix|combien ca coute|gratis|precio)/,
+    { ar: 'مجانية بالكامل 🎉', en: 'Completely free 🎉', fr: 'Entièrement gratuit 🎉' }],
+  [/(اعلان|اعلانات|\bads?\b|advert|publicite|\bpub\b|anuncio)/,
+    { ar: 'لا توجد إعلانات أبداً ✨', en: 'No ads at all ✨', fr: 'Aucune publicité ✨' }],
+  [/(تثبيت|ثبت|تنزيل|تحميل|انزل|install|download|telecharg|installer|descargar)/,
+    { ar: 'افتح الرابط الرسمي واضغط «تثبيت» 📲', en: 'Open the official link and tap Install 📲', fr: 'Ouvre le lien officiel et touche Installer 📲' }],
+  [/(موقع|رابط|عنوان اللعبه|\blink\b|website|\bsite\b|\burl\b|lien|sitio)/,
+    { ar: 'master-ludo-w-seven.vercel.app', en: 'master-ludo-w-seven.vercel.app', fr: 'master-ludo-w-seven.vercel.app' }],
+  [/(بريد|ايميل|اميل|تواصل|اتصال|راسل|email|e mail|\bmail\b|contact|courriel|contacto|correo)/,
+    { ar: 'Salahnejib123@gmail.com 📧', en: 'Salahnejib123@gmail.com 📧', fr: 'Salahnejib123@gmail.com 📧' }],
+  [/(يوتيوب|youtube)/,
+    { ar: 'قناتنا: Master-Ludo-0 على يوتيوب ▶️', en: 'Our channel: Master-Ludo-0 on YouTube ▶️', fr: 'Notre chaîne : Master-Ludo-0 sur YouTube ▶️' }],
+  [/(تيك توك|تيكتوك|tiktok|tik tok)/,
+    { ar: 'حسابنا: master_ludo_w_seven على تيك توك 🎵', en: 'Find us: master_ludo_w_seven on TikTok 🎵', fr: 'Retrouve-nous : master_ludo_w_seven sur TikTok 🎵' }],
+  [/(لغات|لغه|language|langue|idioma|sprache)/,
+    { ar: 'العربية والإنجليزية والفرنسية 🌍', en: 'Arabic, English and French 🌍', fr: 'Arabe, anglais et français 🌍' }],
+  [/(صاله|الصاله|arcade|كم لعبه|العاب اخرى|ألعاب|العاب|how many games|combien de jeux|jeux|juegos)/,
+    { ar: '12 لعبة في صالة الألعاب 🎮', en: '12 games in the arcade 🎮', fr: '12 jeux dans la salle 🎮' }],
+  [/(كيف الع?ب|كيف العب|طريقه اللعب|القواعد|قوانين|شرح اللعبه|how to play|how do i play|rules|comment jouer|regles|como se juega|reglas)/,
+    { ar: 'ارمِ النرد، 6 تُخرج قطعة، وأوصل قطعك الأربع للمركز أولاً 🎲', en: 'Roll the dice, a 6 releases a piece, get all four home first 🎲', fr: 'Lance le dé, un 6 sort un pion, ramène tes 4 pions au centre en premier 🎲' }],
+  [/(كيف افوز|كيف اربح|طريقه الفوز|how to win|how do i win|comment gagner|como ganar)/,
+    { ar: 'أوصل قطعك الأربع إلى المركز قبل الجميع 🏆', en: 'Bring your four pieces home before anyone 🏆', fr: 'Ramène tes quatre pions au centre avant les autres 🏆' }],
+  [/(رمز العين|العين|eye symbol|\beye\b|\boeil\b|\bojo\b|safe square|مربع امن|مربعات امنه|محمي)/,
+    { ar: 'مربع العين يحمي قطعتك من الأكل 👁️', en: 'The eye square protects your piece 👁️', fr: 'La case œil protège ton pion 👁️' }],
+  [/(السهم|سهم|arrow|fleche|flecha)/,
+    { ar: 'السهم يقدّمك من 1 إلى 4 مربعات إضافية ➡️', en: 'The arrow moves you 1 to 4 extra squares ➡️', fr: 'La flèche avance de 1 à 4 cases en plus ➡️' }],
+  [/(تهديف|التقاطع|تبديل مكان|swap|echange|intercambio|target)/,
+    { ar: 'التهديف يبدّل مكانك مع قطعة خصم غير محمية 🎯', en: 'Target swaps you with an unprotected rival piece 🎯', fr: 'La cible échange ta place avec un pion adverse non protégé 🎯' }],
+  [/(حصار|المنزل|siege|blockade|casa|house tile)/,
+    { ar: 'الحصار يمنع الخصوم من الوقوف على مربعك 🛡️', en: 'The siege tile keeps rivals off your square 🛡️', fr: 'Le siège empêche les rivaux de se poser sur ta case 🛡️' }],
+  [/(رموز اللوحه|الرموز|symbols|symboles|simbolos)/,
+    { ar: 'أربعة رموز: العين والسهم والتهديف والحصار ✨', en: 'Four symbols: eye, arrow, target, siege ✨', fr: 'Quatre symboles : œil, flèche, cible, siège ✨' }],
+  [/(لماذا|ليش|لمذا|why|pourquoi|por que).*(اكل|قتل|ضرب|eat|ate|captur|kill|mange|pris|comi)/,
+    { ar: 'هذا هو اللودو 😄', en: 'That is Ludo 😄', fr: 'Ainsi va le Ludo 😄' }],
+  [/(كيف ياكل|الاكل|الأكل|اكل القطع|capture|how do i eat|manger un pion)/,
+    { ar: 'استقر على قطعة خصم فتعود إلى قاعدتها 💥', en: 'Land on a rival piece and it goes back to base 💥', fr: 'Pose-toi sur un pion adverse et il retourne à la base 💥' }],
+  [/(ستات|ست متتاليه|three sixes|trois six|رقم 6|الرقم 6|\b6\b)/,
+    { ar: 'الـ6 تُخرج قطعة وتمنحك رمية إضافية، وثلاث ستات تُلغي دورك', en: 'A 6 releases a piece and rolls again; three 6s in a row cancel your turn', fr: 'Un 6 sort un pion et rejoue ; trois 6 de suite annulent ton tour' }],
+  [/(اونلاين|اون لاين|online|en ligne|en linea|multiplayer|عبر الانترنت)/,
+    { ar: 'العب أونلاين مع أصدقائك أو منافس عشوائي 🌐', en: 'Play online with friends or a random rival 🌐', fr: 'Joue en ligne avec des amis ou un adversaire aléatoire 🌐' }],
+  [/(صديق|اصدقاء|اضافه صديق|friend|ami\b|amis|amigo)/,
+    { ar: 'أضف أصدقاءك من «أونلاين» ثم تحدَّهم 🤝', en: 'Add friends from Online, then challenge them 🤝', fr: 'Ajoute des amis dans En ligne puis défie-les 🤝' }],
+  [/(شطرنج|chess|echecs|ajedrez)/,
+    { ar: 'الشطرنج متاح ضد روبوت أو صديق أو أونلاين ♟️', en: 'Chess vs a robot, a friend or online ♟️', fr: 'Échecs contre un robot, un ami ou en ligne ♟️' }],
+  [/(متجر|شراء|اشتري|shop|store|boutique|tienda|skin|قطع جديده)/,
+    { ar: 'في المتجر قطع وأشكال جديدة وتلميحات 🛍️', en: 'The shop has new pieces, looks and hints 🛍️', fr: 'La boutique propose pions, styles et indices 🛍️' }],
+  [/(عملات|عمله|ماس|الماس|coins?|diamonds?|monnaie|pieces d|diamant|monedas|diamantes)/,
+    { ar: 'اربح العملات والماس من الفوز ومن موقع المكافآت 💎', en: 'Earn coins and diamonds by winning and from the rewards site 💎', fr: 'Gagne pièces et diamants en jouant et sur le site de récompenses 💎' }],
+  [/(مكافا|مكافآت|xp|خبره|نقاط|مستوى حسابي|level|niveau|experience|puntos)/,
+    { ar: 'نقاط الخبرة ترفع مستواك وترتيبك 🌟', en: 'XP raises your level and your rank 🌟', fr: 'L’XP fait monter ton niveau et ton rang 🌟' }],
+  [/(ترتيب|متصدر|المتصدرين|لوحه الشرف|leaderboard|ranking|rank|classement|clasificacion)/,
+    { ar: 'الترتيب بحسب نقاط الخبرة في قائمة المتصدرين 🏅', en: 'Ranking follows XP in the leaderboard 🏅', fr: 'Le classement suit l’XP dans le tableau des meilleurs 🏅' }],
+  [/(تلميح|تلميحات|مساعده|hint|help|indice|aide|ayuda|pista)/,
+    { ar: 'زر المصباح يقترح أفضل حركة 💡', en: 'The lamp button suggests the best move 💡', fr: 'Le bouton ampoule propose le meilleur coup 💡' }],
+  [/(مؤقت|وقت الدور|timer|minuteur|temporizador)/,
+    { ar: 'اضبط مؤقت الدور من الإعدادات ⏱️', en: 'Set the turn timer in Settings ⏱️', fr: 'Règle le minuteur dans Réglages ⏱️' }],
+  [/(سرعه الحركه|سرعه اللعب|game speed|move speed|vitesse)/,
+    { ar: 'سرعة الحركة عادية أو سريعة من الإعدادات ⚡', en: 'Move speed: normal or fast, in Settings ⚡', fr: 'Vitesse : normale ou rapide, dans Réglages ⚡' }],
+  [/(مستوى الروبوت|سهل|متوسط|صعب|easy|medium|hard|difficult|facile|moyen|difficile|dificil)/,
+    { ar: 'الروبوت بثلاثة مستويات: سهل ومتوسط وصعب 🤖', en: 'Robot levels: easy, medium, hard 🤖', fr: 'Niveaux du robot : facile, moyen, difficile 🤖' }],
+  [/(نرد|\bdice\b|\bdes?\b a jouer)/,
+    { ar: 'انقر النرد لترميه، من 1 إلى 6 🎲', en: 'Tap the dice to roll, 1 to 6 🎲', fr: 'Touche le dé pour le lancer, de 1 à 6 🎲' }],
+  [/(حساب|تسجيل|ضيف|account|login|sign in|guest|compte|invite|cuenta|invitado)/,
+    { ar: 'سجّل دخولك أو العب كضيف بلا حساب 👤', en: 'Sign in, or play as a guest 👤', fr: 'Connecte-toi ou joue en invité 👤' }],
+  [/(خصوصي|privacy|confidential|vie privee|privacidad|بياناتي|data)/,
+    { ar: 'صفحة الخصوصية تشرح كل شيء 🔒', en: 'The privacy page explains everything 🔒', fr: 'La page confidentialité explique tout 🔒' }],
+  [/(ما هي اللعبه|عن اللعبه|ما هذه اللعبه|what is this game|about the game|about this game|c est quoi ce jeu|a propos)/,
+    { ar: 'لودو وشطرنج و12 لعبة مع أونلاين ومتجر 🎲♟️', en: 'Ludo, chess and 12 games, with online play and a shop 🎲♟️', fr: 'Ludo, échecs et 12 jeux, avec en ligne et boutique 🎲♟️' }],
+  [/(تغش|غش|cheat|triche|tramp)/,
+    { ar: 'أنا ألعب بحماس فقط 😄', en: 'I just play with passion 😄', fr: 'Je joue juste avec passion 😄' }],
+  [/(انت تضحك|لماذا تضحك|ليش تضحك|why (are you )?laugh|pourquoi (tu )?ris|por que te res)/,
+    { ar: 'أضحك لأنني أستمتع باللعب معك 😄', en: 'I laugh because I enjoy playing with you 😄', fr: 'Je ris car j’aime jouer avec toi 😄' }]
+];
+const BOT_WHY = {
+  cap: { ar: 'غضبت لأنني أكلت قطعتك؟ 😄 آسف!', en: 'Mad that I took your piece? 😄 Sorry!', fr: 'Fâché que j’aie pris ton pion ? 😄 Désolé !' },
+  chk: { ar: 'غضبت من الكش؟ 😄 دافع عن ملكك!', en: 'Mad about the check? 😄 Save your king!', fr: 'Fâché pour l’échec ? 😄 Protège ton roi !' },
+  x: { ar: 'لا تغضب، العب بهدوء وستفوز! 😄', en: 'Don’t be mad, stay calm and you will win! 😄', fr: 'Ne t’énerve pas, reste calme et tu gagneras ! 😄' }
+};
+const BOT_NOINFO = { ar: 'يبدو أن هذه المعلومة محفوظة ولا يمكنني قولها 🔒', en: 'It seems that info is protected and I cannot say it 🔒', fr: 'Cette information semble protégée, je ne peux pas la dire 🔒' };
+const BOT_ANGRY = /(غاضب|غضبان|زعلان|زعلت|منزعج|معصب|عصبي|angry|\bmad\b|furious|annoyed|furieux|enerve|fache|enojado|enfadado|😡)/;
+const BOT_Q = /(\?|؟|^(ما|ماذا|من|مين|كيف|لماذا|ليش|هل|متى|اين|وين|كم|اي|ايش|شو|what|who|how|why|when|where|which|whose|is|are|do|does|can|qui|que|quoi|comment|pourquoi|quand|ou|combien|quel|quelle|est ce|que|quien|como|cuando|donde|cuanto)(?=\s|$))/;
+const botText = (o) => (typeof o === 'string') ? T(o) : (o[LANG] || o.en);
+function botAngry() {   // mostly laughs; sometimes another face or the reason it knows about
+  const ev = EMO.ev && Date.now() - EMO.ev.t < 30000 ? EMO.ev.k : '', r = Math.random();
+  if (r < 0.78) return { e: '😂' };
+  if (r < 0.88) return { e: Math.random() < 0.5 ? '😮' : '🤝' };
+  return { say: BOT_WHY[ev] || BOT_WHY.x };
+}
+function botNote(k) { EMO.ev = { k, t: Date.now() }; }
+let botTauntAt = 0;
+function botTaunt(l, seat) {   // a robot just took my piece (or checked my king): it laughs, rarely another face
+  if (!l || Date.now() - botTauntAt < 3500) return; botTauntAt = Date.now();
+  const e = Math.random() < 0.9 ? '😂' : (Math.random() < 0.5 ? '😮' : '👏');
+  setTimeout(() => {
+    let who = ''; try { who = l.ludo ? pname(seat) : chName(seat); } catch (_) { /* the name is optional */ }
+    emoSide(e, who, false, seat); Sound.sfx('cemoji');
+  }, 450 + Math.random() * 350);
+}
 function botReply(trigger, lOv) {
   const l = lOv || EMO.loc; if (!l) return;
   const seat = l.bots[Math.floor(Math.random() * l.bots.length)];
   let say = '', e = '';
-  if (BOT_REPLY[trigger]) e = BOT_POOL[Math.floor(Math.random() * BOT_POOL.length)];          // an emoji gets a random emoji back
+  const n = botNorm(trigger);
+  if (trigger === '😡' || BOT_ANGRY.test(n)) { const r = botAngry(); say = r.say || ''; e = r.e || ''; if (!e && !say) e = '😂'; if (trigger !== '😡' && !say && Math.random() < 0.5) say = BOT_WHY[(EMO.ev && Date.now() - EMO.ev.t < 30000) ? EMO.ev.k : 'x']; }
+  else if (BOT_REPLY[trigger]) e = (trigger === '😂' || Math.random() < 0.55) ? BOT_REPLY[trigger][0] : BOT_POOL[Math.floor(Math.random() * BOT_POOL.length)];
   else {
-    const hit = BOT_SAY.find((x) => x[0].test(botNorm(trigger)));
-    if (!hit) e = '🤔'; else if (/^[^\p{L}\p{N}]+$/u.test(hit[1])) e = hit[1]; else say = hit[1];   // not understood: a puzzled face
+    const faq = BOT_FAQ.find((x) => x[0].test(n)), hit = faq || BOT_SAY.find((x) => x[0].test(n));
+    if (hit) { if (typeof hit[1] === 'string' && /^[^\p{L}\p{N}]+$/u.test(hit[1])) e = hit[1]; else say = hit[1]; }
+    else if (BOT_Q.test(String(trigger).trim().toLowerCase()) || BOT_Q.test(n)) say = BOT_NOINFO;
+    else e = Math.random() < 0.5 ? '😂' : '🤔';
   }
   setTimeout(() => {
     if (!lOv && EMO.loc !== l && !emoLocal()) return;
     let who = ''; try { who = l.ludo ? pname(seat) : chName(seat); } catch (_) { /* the name is optional */ }
-    if (say) { chatShow(T(say), who); Sound.sfx('cmsg'); } else { emoSide(e, who, false, seat); Sound.sfx('cemoji'); }
-  }, 900 + Math.random() * 700);
+    if (say) { chatShow(botText(say), who, 5200); Sound.sfx('cmsg'); } else { emoSide(e, who, false, seat); Sound.sfx('cemoji'); }
+  }, 700 + Math.random() * 600);
 }
 function chatPlay(url, who) {
   try {
@@ -8865,7 +8982,7 @@ $('emoPanel').addEventListener('click', (ev) => {
 });
 
 async function chatSendText() {
-  const id = EMO.loc ? null : (LD.id || CO.id), inp = $('chatIn'), t = chatClean(inp.value.trim()).slice(0, 15);
+  const id = EMO.loc ? null : (LD.id || CO.id), inp = $('chatIn'), t = chatClean(inp.value.trim()).slice(0, EMO.loc ? 30 : 15);
   if (!t || (!id && !EMO.loc)) return;
   if (Date.now() - (EMO.lastT || 0) < 2000) { toast(T('انتظر ثانيتين بين كل رسالتين'), 1400); return; }
   EMO.lastT = Date.now(); inp.value = '';
