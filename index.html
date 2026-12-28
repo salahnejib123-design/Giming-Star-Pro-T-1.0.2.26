@@ -412,7 +412,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 @keyframes bump{30%{transform:scale(1.25)}100%{transform:scale(1)}}
 .winc{color:var(--gold);font-weight:700;text-shadow:0 2px 0 var(--ink)}
 /* ---- tent shop ---- */
-#m-shop{padding:14px 12px;--fw:min(100vw - 24px,470px,calc((100dvh - 28px)*.48))}
+#m-shop{padding:14px 12px;--fw:min(100vw - 24px,470px,calc((100dvh - 28px)*.5))}
 .shopframe{position:relative;width:var(--fw);height:min(calc(100dvh - 28px),calc(var(--fw)/.4346*1.06));padding:5px;border-radius:26px;background:linear-gradient(145deg,#8cc4ff,#2f74e6 40%,#173f9e 70%,#5aa6ff);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 2px #0a1a5c,inset 0 0 0 1px rgba(255,255,255,.55);animation:pop .14s ease-out}
 .tent{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;container-type:inline-size;background:#2a1a40 url(assets/shop/tent.webp) center/100% 100% no-repeat;direction:ltr;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .tent img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
@@ -9371,18 +9371,41 @@ async function rtJoin(matchId) {
     if (!RT.client) RT.client = sb.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
     if (RT.ch) { try { RT.client.removeChannel(RT.ch); } catch (e) { /* ignore */ } RT.ch = null; }
     RT.ch = RT.client.channel('match:' + matchId, { config: { broadcast: { self: false } } })
-      .on('broadcast', { event: 'move' }, () => rtPing(matchId))
+      .on('broadcast', { event: 'move' }, (m) => rtPing(matchId, m && m.payload))
       .subscribe();
   } catch (e) { /* offline or blocked: the polling still brings the moves */ }
 }
-function rtPing(matchId) {
+// 1.0.4.10 (silent): the signal now carries the new position, so the other phone shows the move at once instead of asking the server first;
+// the server is asked right after anyway, and if it disagrees its answer wins
+function rtPing(matchId, pl) {
   if (RT.id !== matchId) return;
+  const fast = pl && pl.s && Number.isInteger(pl.v);
+  if (fast && LD.id === matchId && G && G.online && !LD.busy && pl.v === LD.version + 1 && Array.isArray(pl.s.pos)) {
+    ldApply({ id: matchId, version: pl.v, updated_at: new Date(Date.now() + OL_SKEW).toISOString(), state: { ludo: pl.s }, status: 'active', left_by: LD.leftBy || null, winner: null }, false);
+    rtConfirm(matchId, 'l', pl.v); return;
+  }
+  if (fast && CO.id === matchId && CG && CG.online && !CO.busy && pl.v === CO.version + 1) {
+    coApply({ id: matchId, version: pl.v, updated_at: new Date(Date.now() + OL_SKEW).toISOString(), state: pl.s, status: 'active', winner: null }, false);
+    rtConfirm(matchId, 'c', pl.v); return;
+  }
   if (CO.id === matchId && CG) coFetch(false);
   if (LD.id === matchId && G) ldSync(false);
 }
-function rtSend() {
+// the server has the last word: when it holds an older version than the signal claimed, the board goes back to the server's state
+async function rtConfirm(matchId, kind, v) {
+  try {
+    const rows = await olCall('rpc/get_match', { p_match_id: matchId });
+    const row = rows[0]; if (!row) return;
+    if (row.version < v) {
+      if (kind === 'l' && LD.id === matchId) { LD.version = row.version - 1; ldApply(row, true); }
+      else if (kind === 'c' && CO.id === matchId) { CO.version = row.version - 1; coApply(row, true); }
+    } else if (kind === 'l' && LD.id === matchId) ldApply(row, false);
+    else if (kind === 'c' && CO.id === matchId) coApply(row, false);
+  } catch (e) { /* offline: the polling goes on */ }
+}
+function rtSend(pl) {
   if (!RT.ch) return;
-  try { RT.ch.send({ type: 'broadcast', event: 'move', payload: {} }); } catch (e) { /* ignore */ }
+  try { RT.ch.send({ type: 'broadcast', event: 'move', payload: pl || {} }); } catch (e) { /* ignore */ }
 }
 // opens the online match on the normal chess screen (the local player is always at the bottom)
 function coOpen(row) {
@@ -9441,8 +9464,9 @@ async function coSave(result, tries) {
   if (CO.busy) { setTimeout(() => coSave(result, tries), 300); return; }
   CO.busy = true;
   try {
-    const row = await olCall('chess-save', { match_id: CO.id, expected_version: CO.version, state: coPack(), result });
-    CO.busy = false; coApply(row, true); rtSend();
+    const pk = coPack();
+    const row = await olCall('chess-save', { match_id: CO.id, expected_version: CO.version, state: pk, result });
+    CO.busy = false; coApply(row, true); rtSend(result ? {} : { v: row.version, s: pk });
   } catch (e) {
     CO.busy = false;
     const code = String((e && e.message) || e);
@@ -9812,7 +9836,7 @@ async function ldFlush() {
   let next = 'ok';
   try {
     const row = await olCall('ludo-save', body);
-    LD.version = row.version; LD.updated = row.updated_at; LD.needInit = false; LD.kickedVer = null; rtSend();
+    LD.version = row.version; LD.updated = row.updated_at; LD.needInit = false; LD.kickedVer = null; rtSend(body.result ? {} : { v: row.version, s: body.state });
   } catch (e) {
     const code = String((e && e.message) || e);
     next = (code === 'offline' || code === 'server_error' || /^http_/.test(code)) ? 'retry' : 'sync';
@@ -10331,7 +10355,7 @@ const INSTALLED = isStandalone();                     // decided once at launch,
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 // the install button belongs to a page opened directly from a web address: never inside a frame, never once the game runs as an installed app
 const inNativeShell = !!(window.Capacitor || window.cordova || /; wv\)/.test(navigator.userAgent));      // already an Android app: nothing to install
-const syncInstallBtn = () => { $('btnInstall').hidden = !(/^https?:$/.test(location.protocol) && !inFrame && !INSTALLED && !inNativeShell); };
+const syncInstallBtn = () => { $('btnInstall').hidden = true; /* the top install card is used instead of the bottom button */ };
 function showInstallHelp() {
   const ios = isIOS(), box = $('installBody'); box.innerHTML = '';
   const steps = ios
@@ -10355,7 +10379,6 @@ $('btnInstall').addEventListener('click', async () => {
 syncInstallBtn();
 /* install banner: on every entry from a web address (not installed, not in a frame) a slim card slides down from the top with the logo and the name, like the browser's own install bar */
 (function installBar() {
-  return;   // the top install card is switched off: installing is done from the button at the bottom of the main menu
   if (!/^https?:$/.test(location.protocol) || inFrame || INSTALLED || inNativeShell) return;
   const st = document.createElement('style');
   st.textContent = '#instBar{position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:10px;right:10px;margin:0 auto;max-width:480px;z-index:99990;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;direction:rtl;color:#fff;font-family:var(--f-body);background:linear-gradient(135deg,rgba(10,53,144,.96),rgba(6,36,104,.96));border:1px solid rgba(176,215,255,.55);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 3px rgba(92,192,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform:translateY(-140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),opacity .3s}#instBar.on{transform:none;opacity:1}#instBar img{width:46px;height:46px;border-radius:12px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}#instBar b{flex:1;min-width:0;font:700 16px/1.2 var(--f-head);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#instBar .ib-go{flex:none;border:0;border-radius:999px;padding:10px 20px;font:700 14px var(--f-body);color:#3a2600;background:linear-gradient(180deg,#ffe27a,#ffc21a);box-shadow:0 4px 0 #d98e00,0 8px 16px rgba(255,194,26,.35);cursor:pointer}#instBar .ib-go:active{transform:translateY(2px);box-shadow:0 2px 0 #d98e00}#instBar .ib-x{flex:none;width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;color:#c3dcff;background:rgba(255,255,255,.12);font:400 18px/1 var(--f-body);cursor:pointer;padding:0}@media (prefers-reduced-motion:reduce){#instBar{transition:opacity .2s}}';
