@@ -437,9 +437,9 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pack{font-size:.82rem}
 .pack b{font-family:var(--f-head);font-weight:400;font-size:1.3rem;display:block;line-height:1.1}
-.item svg,.slotbtn svg{animation:shsoft 5.5s ease-in-out infinite alternate}
-.item:nth-child(2n) svg{animation-delay:-1.4s}.item:nth-child(3n) svg{animation-delay:-2.7s}
-@keyframes shsoft{from{transform:translateY(0)}to{transform:translateY(-1px)}}
+.item svg,.slotbtn svg{animation:shsoft 2.3s ease-in-out infinite alternate}
+.item:nth-child(2n) svg{animation-delay:-.8s}.item:nth-child(3n) svg{animation-delay:-1.5s}.slotbtn:nth-child(2n) svg{animation-delay:-1s}
+@keyframes shsoft{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 .earn{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:.88rem}
 
 /* ---- themes + extras ---- */
