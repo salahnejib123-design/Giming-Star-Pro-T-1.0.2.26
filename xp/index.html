@@ -308,7 +308,7 @@ function paint(){
   var x=baseXp()+pend.x,Lv=lvl(x);anim('v-x',x,'x');
   $('lvt').textContent=t('level')+' '+Lv.l;$('lvx').textContent=(x-Lv.lo)+' / '+(Lv.hi-Lv.lo);
   $('xb').style.width=Math.round((x-Lv.lo)/(Lv.hi-Lv.lo)*100)+'%';
-  if(S){var qa=S.qset.filter(function(i){return i<100||i>=1000}),ta=S.qset.filter(function(i){return i>100&&i<1000});
+  if(S){var qa=S.qset.filter(isQuizId),ta=S.qset.filter(isTFId);
     badge('b-quiz',qa.filter(function(i){return S.done.indexOf(i)<0}).length,qa.length);badge('b-tf',ta.filter(function(i){return S.done.indexOf(i)<0}).length,ta.length);
     setB('b-guess',!(S.guessed||S.tries>=4));var sl=2-S.spins;var wb=$('b-wheel');wb.textContent=sl>0?(sl+' '+t('left')):t('done2');wb.className='badge'+(sl>0?'':' o');
     $('dailyInfo').textContent=t('rights')+': '+S.right_n+'  ·  '+t('dia')+': '+S.dia+' / 10\n'+t('info')}}
@@ -344,6 +344,32 @@ function head(el,title,sub){el.innerHTML='';var h=document.createElement('div');
 /* quiz and true/false share one player */
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
 function byId(list,id){for(var i=0;i<list.length;i++)if(list[i][0]===id)return list[i];return null}
+function isTFId(i){return (i>100&&i<1000)||i>=20000000}
+function isQuizId(i){return i<100||(i>=1000&&i<20000000)}
+// questions made from their number (the server builds the same number and checks the answer): new ones every day, harder as the days pass
+function genAns(id){var r;
+  if(id>=7000000){r=id-7000000;return Math.floor(r/1000)*(r%1000)}
+  if(id>=6000000){r=id-6000000;return r*r}
+  if(id>=5000000){r=id-5000000;return Math.floor(r/100)*Math.pow(r%100,4)}
+  if(id>=4000000){r=id-4000000;return Math.floor(r/10000)+4*(Math.floor(r/100)%100)}
+  if(id>=3000000){r=id-3000000;return Math.floor(r/1000)-(r%1000)}
+  if(id>=2000000){r=id-2000000;return Math.floor(r/1000)+(r%1000)}
+  r=id-1000000;return Math.floor(r/1000)*(r%1000)}
+function genQ(id){var ans=genAns(id),txt,k=Math.floor(id/1000000),r=id%1000000,a=Math.floor(r/1000),b=r%1000;
+  if(k===1)txt=a+' × '+b+' = ?';
+  else if(k===2)txt=a+' + '+b+' = ?';
+  else if(k===3)txt=a+' − '+b+' = ?';
+  else if(k===4){var x=Math.floor(r/10000),d=Math.floor(r/100)%100;txt=[x,x+d,x+2*d,x+3*d].join(' ، ')+' ، ?'}
+  else if(k===5){var s=Math.floor(r/100),q=r%100;txt=[s,s*q,s*q*q,s*q*q*q].join(' ، ')+' ، ?'}
+  else if(k===6)txt=r+'² = ?';
+  else txt=(a*5)+'% × '+(b*20)+' = ?';
+  if(k===7)txt=(a*5)+'% ⟶ '+(b*20)+' = ?';
+  var set={},o=[ans];set[ans]=1;var st=Math.max(1,Math.round(ans/20));
+  [1,2,10,st,2*st,3,5,100].forEach(function(d){[ans+d,ans-d].forEach(function(v){if(o.length<4&&v>0&&!set[v]){set[v]=1;o.push(v)}})});
+  var ar=k===7?(a*5)+'% من '+(b*20)+' = ؟':txt.replace('?','؟');
+  return [id,{ar:ar,en:k===7?(a*5)+'% of '+(b*20)+' = ?':txt,fr:k===7?(a*5)+' % de '+(b*20)+' = ?':txt},null,o]}
+function genTF(id){var r=id-20000000,code=Math.floor(r/1000000),a=Math.floor((r%1000000)/1000),b=r%1000,c=a*b+(code===0?0:code<=9?code:-(code-9));
+  var s=a+' × '+b+' = '+c;return [id,{ar:s+' ؟',en:s+' ?',fr:s+' ?'},null,null]}
 function mathQ(id){var a=Math.floor((id-1000)/100),b=(id-1000)%100,r=a*b,set={},o=[r];set[r]=1;
   [a,b,10,2,1,3,5].forEach(function(d){[r+d,r-d].forEach(function(v){if(o.length<4&&v>0&&!set[v]){set[v]=1;o.push(v)}})});
   return [id,{ar:a+' × '+b+' = ؟',en:a+' × '+b+' = ?',fr:a+' × '+b+' = ?'},null,o]}
@@ -351,8 +377,8 @@ var TIMEOUT=20;
 function playQ(vid,kind,title){
   var el=$(vid);head(el,title,t('rights')+': '+S.right_n);
   var isTF=kind==='tf';
-  var ids=S.qset.filter(function(i){return (isTF?(i>100&&i<1000):(i<100||i>=1000))&&S.done.indexOf(i)<0}).slice(0,5);
-  var todo=ids.map(function(id){return id>=1000?mathQ(id):byId(isTF?TF:QZ,id)}).filter(Boolean);
+  var ids=S.qset.filter(function(i){return (isTF?isTFId(i):isQuizId(i))&&S.done.indexOf(i)<0}).slice(0,5);
+  var todo=ids.map(function(id){return id>=20000000?genTF(id):id>=1000000?genQ(id):id>=1000?mathQ(id):byId(isTF?TF:QZ,id)}).filter(Boolean);
   if(!todo.length){var n=document.createElement('div');n.className='card note';n.textContent=t('noMoreQ');el.appendChild(n);return}
   var i=0,tot={c:0,d:0,x:0,n:0},timer=null;
   function one(){
