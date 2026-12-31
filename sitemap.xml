@@ -28,6 +28,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://master-ludo-w-seven.vercel.app/trust.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://master-ludo-w-seven.vercel.app/terms.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>

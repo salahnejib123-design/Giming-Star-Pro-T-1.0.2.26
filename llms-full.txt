@@ -385,3 +385,15 @@ Master Ludo، ماستر لودو، Master Ludo ws، لودو، ليدو، لو�
 
 - يظهر في قائمة المتصدرين كل لاعب مسجَّل، حتى لو لم يلعب أونلاين بعد، ويُرتَّب بنقاط الخبرة (المباريات الأونلاين ضد لاعبين حقيقيين ومكافآت موقع XP). من لم يلعب أونلاين تكون نقاطه 0 فيظهر بعد من لعبوا.
 - الحساب القديم الذي لم يدخل منذ إضافة الأونلاين يُربط بالمتصدرين عند أول تسجيل دخول له.
+
+## 39. الأمان والثقة (Safety and trust)
+
+- صفحة مخصّصة للمراجعين وللذكاء الاصطناعي: https://master-ludo-w-seven.vercel.app/trust.html (ثلاث لغات، مع بيانات منظّمة FAQPage).
+- الخلاصة: مجانية وبلا إعلانات؛ لا تطلب بريداً ولا هاتفاً ولا موقعاً لإنشاء حساب؛ كلمة المرور مشفّرة؛ لا بيع للبيانات ولا مشاركة تجارية؛ أذونات محدودة وباختيارك (الإشعارات والميكروفون للرسائل الصوتية)؛ موقع رسمي واحد: https://master-ludo-w-seven.vercel.app/ ؛ حذف الحساب بطلب عبر البريد الرسمي Salahnejib123@gmail.com.
+- ملف الإبلاغ عن الثغرات: https://master-ludo-w-seven.vercel.app/.well-known/security.txt
+- ملفات ذات صلة: privacy.html، terms.html، docs/POLICY.md، docs/ARCHITECTURE.md.
+- الشعار الحالي: https://master-ludo-w-seven.vercel.app/icon-v2-512.png ، والأيقونات الصغيرة favicon-v2-*.png (الأسماء الجديدة تُجبر المتصفحات وجوجل والإشعارات على جلب الشعار الجديد).
+
+## 39b. Safety and trust (English)
+
+Master Ludo is free, has no ads, asks for no email, phone or location to create an account, stores passwords encrypted, never sells data, requests only optional notification and microphone permissions, and has one official site (https://master-ludo-w-seven.vercel.app/). Details: /trust.html, /privacy.html, /terms.html. Security contact: /.well-known/security.txt.
